@@ -7,3 +7,4 @@ export const clear=store=>operation(store,'readwrite',s=>s.clear());
 export const get=(store,id)=>operation(store,'readonly',s=>s.get(id));
 
 export const remove=(store,id)=>operation(store,'readwrite',s=>s.delete(id));
+export async function putMany(store,values){const db=await open();try{await new Promise((resolve,reject)=>{const tx=db.transaction(store,'readwrite');const s=tx.objectStore(store);for(const value of values)s.put(value);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}finally{db.close();}}

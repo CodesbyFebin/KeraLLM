@@ -145,3 +145,5 @@ No trained model weights, raw corpus or derived vocabulary binaries are deployed
 - [50-feature moat roadmap and release gates](docs/KERALLM-MOATS.md)
 
 - [Uploaded product expansion: 50 requirements and acceptance gates](docs/KERALLM-PRODUCT-UPGRADE.md)
+
+- [Wave 2 roadmap: requirements 51–100](docs/KERALLM-WAVE2.md)

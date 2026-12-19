@@ -4,21 +4,21 @@ export const capabilities=()=>({wasm:typeof WebAssembly!=='undefined',webgpu:!!n
 export async function transformers(){const t=await import('@huggingface/transformers');t.env.allowLocalModels=false;t.env.useBrowserCache=true;t.env.backends.onnx.wasm.numThreads=1;t.env.backends.onnx.wasm.wasmPaths=new URL('./ort/',document.baseURI).href;return t;}
 async function cached(key,load){if(!models.has(key)){const p=load();models.set(key,p);p.catch(()=>models.delete(key));}return models.get(key);}
 const check=(signal)=>signal.throwIfAborted();
-export async function generate(provider,messages,opts){const {signal,onText,onProgress,token,gguf,gpuModel,cloudSession}=opts;check(signal);
+export async function generate(provider,messages,opts){const {signal,onText,onProgress,token,gguf,gpuModel,cloudSession,maxTokens=128}=opts;check(signal);if(!Number.isInteger(maxTokens)||maxTokens<1||maxTokens>256)throw Error('Invalid output token cap');
  if(provider==='transformers'){
   const t=await transformers();const pipe=await cached('transformers',()=>t.pipeline('text-generation','onnx-community/SmolLM2-135M-Instruct-ONNX',{device:'wasm',dtype:'q4',progress_callback:p=>onProgress(p.status==='progress'?`Model: ${Math.round(p.progress)}%`:p.status)}));check(signal);
   const stop=new t.InterruptableStoppingCriteria();const abort=()=>stop.interrupt();signal.addEventListener('abort',abort,{once:true});let count=0;const start=performance.now();
-  try{await pipe(messages,{max_new_tokens:128,do_sample:false,stopping_criteria:[stop],streamer:new t.TextStreamer(pipe.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:onText,token_callback_function:ids=>{count+=ids.length;}})});check(signal);return {tokens:count,tokensPerSecond:count/Math.max(.001,(performance.now()-start)/1000)};}finally{signal.removeEventListener('abort',abort);models.delete('transformers');await pipe.dispose();}
+  try{await pipe(messages,{max_new_tokens:maxTokens,do_sample:false,stopping_criteria:[stop],streamer:new t.TextStreamer(pipe.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:onText,token_callback_function:ids=>{count+=ids.length;}})});check(signal);return {tokens:count,tokensPerSecond:count/Math.max(.001,(performance.now()-start)/1000)};}finally{signal.removeEventListener('abort',abort);models.delete('transformers');await pipe.dispose();}
  }
  if(provider==='webllm'){
   if(!navigator.gpu)throw Error('WebGPU unavailable on this browser');
   const w=await import('@mlc-ai/web-llm');if(!w.prebuiltAppConfig.model_list.some(m=>m.model_id===gpuModel))throw Error('Unknown WebLLM catalog model ID');
-  const engine=await cached('webllm:'+gpuModel,()=>w.CreateMLCEngine(gpuModel,{initProgressCallback:p=>onProgress(p.text)}));check(signal);const abort=()=>engine.interruptGenerate();signal.addEventListener('abort',abort,{once:true});try{const stream=await engine.chat.completions.create({messages,stream:true,stream_options:{include_usage:true},max_tokens:256});let usage;for await(const chunk of stream){check(signal);onText(chunk.choices[0]?.delta?.content||'');if(chunk.usage)usage=chunk.usage;}return Number.isInteger(usage?.completion_tokens)?{tokens:usage.completion_tokens,tokensPerSecond:usage.extra?.decode_tokens_per_s}:{};}finally{signal.removeEventListener('abort',abort);}
+  const engine=await cached('webllm:'+gpuModel,()=>w.CreateMLCEngine(gpuModel,{initProgressCallback:p=>onProgress(p.text)}));check(signal);const abort=()=>engine.interruptGenerate();signal.addEventListener('abort',abort,{once:true});try{const stream=await engine.chat.completions.create({messages,stream:true,stream_options:{include_usage:true},max_tokens:maxTokens});let usage;for await(const chunk of stream){check(signal);onText(chunk.choices[0]?.delta?.content||'');if(chunk.usage)usage=chunk.usage;}return Number.isInteger(usage?.completion_tokens)?{tokens:usage.completion_tokens,tokensPerSecond:usage.extra?.decode_tokens_per_s}:{};}finally{signal.removeEventListener('abort',abort);}
  }
  if(provider==='wllama'){
   if(!gguf)throw Error('Select a GGUF file in settings first');const {Wllama}=await import('@wllama/wllama');const {default:wasm}=await import('@wllama/wllama/esm/wasm/wllama.wasm?url');
   const engine=await cached(gguf,async()=>{const e=new Wllama({default:wasm});try{await e.loadModel([gguf],{n_threads:1,n_ctx:2048});return e;}catch(err){await e.exit();throw err;}});check(signal);
-  const stream=await engine.createChatCompletion({messages,max_tokens:128,stream:true,abortSignal:signal});for await(const part of stream){check(signal);onText(part.choices[0]?.delta?.content||'');}return {};
+  const stream=await engine.createChatCompletion({messages,max_tokens:maxTokens,stream:true,abortSignal:signal});for await(const part of stream){check(signal);onText(part.choices[0]?.delta?.content||'');}return {};
  }
  if(provider==='chrome'){
   const api=globalThis.LanguageModel;if(!api)throw Error('Chrome Prompt API unavailable');const availability=await api.availability();if(availability==='unavailable')throw Error('Native model unavailable');

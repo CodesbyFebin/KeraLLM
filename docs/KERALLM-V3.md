@@ -99,3 +99,13 @@ remaining release gates. KeraTools provides deterministic local utilities,
 document drafts, diagnostics, shaping inspection and speech controls. This
 does not certify output correctness, legal/clinical advice, device latency,
 actual model downloads or government integrations.
+
+## Wave 2 expansion
+
+[Wave 2 audit](KERALLM-WAVE2.md) preserves all fifty numbered requirements and
+their external acceptance gates. KeraWave implements local-only donation
+drafts, notebook round-trip, explicit output caps, recovery of local chat
+turns, dated source warnings, word analysis, a bounded digest check, elder
+controls, and sourced offline emergency contacts. No live external service,
+verified model quality, official filing, new audio collection or certification
+is claimed.

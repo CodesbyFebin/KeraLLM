@@ -23,14 +23,14 @@ async function probe(){
   catch{}
  }
  $('deviceResult').textContent+=' Exact download size is unavailable; approval in Settings is still required.';
- $('applyRecommendation').disabled=false;$('applyRecommendation').onclick=()=>{$('provider').value=r.provider;if(r.provider==='webllm'){$('gpuModel').value=r.model;$('gpuModel').dispatchEvent(new Event('change'));}updateModelCard();$('deviceResult').textContent+=' Selected; no model download started.';};
+ $('applyRecommendation').disabled=false;$('applyRecommendation').onclick=()=>{if($('lowMemory').checked){$('deviceResult').textContent='Disable low-memory mode before changing engines.';return;}$('provider').value=r.provider;if(r.provider==='webllm'){$('gpuModel').value=r.model;$('gpuModel').dispatchEvent(new Event('change'));}updateModelCard();$('deviceResult').textContent+=' Selected; no model download started.';};
 }
 function updateModelCard(){const provider=$('provider').value;$('activeModel').textContent=modelDetails(provider,$('gpuModel').value);if(provider==='webllm')$('activeModel').textContent+=' Selected ID: '+$('gpuModel').value;}
 function stopSpeech(){speechRun++;globalThis.speechSynthesis?.cancel();$('speechHighlight').textContent='Stopped.';}
 function speak(text){stopSpeech();const run=speechRun;const synth=globalThis.speechSynthesis, voice=synth?.getVoices().find(v=>v.localService&&v.lang.toLowerCase().startsWith('ml'));if(!voice){$('speechHighlight').textContent='No on-device Malayalam voice installed. Audio was not sent to a service.';return;}
  const sentences=[...new Intl.Segmenter('ml',{granularity:'sentence'}).segment(text)].map(x=>x.segment.trim()).filter(Boolean);
  if(!sentences.length){$('speechHighlight').textContent='Enter text to read.';return;}
- function next(i){if(speechRun!==run)return;if(i===sentences.length){$('speechHighlight').textContent='Finished.';return;}const u=new SpeechSynthesisUtterance(sentences[i]);u.lang='ml-IN';u.voice=voice;u.rate=Number($('speechRate').value);u.onstart=()=>{if(speechRun===run)$('speechHighlight').textContent=sentences[i];};u.onend=()=>next(i+1);u.onerror=e=>{if(speechRun===run)$('speechHighlight').textContent='Speech unavailable: '+e.error;};synth.speak(u);}next(0);
+ function next(i){if(speechRun!==run)return;if(i===sentences.length){$('speechHighlight').textContent='Finished.';return;}const u=new SpeechSynthesisUtterance(sentences[i]);u.lang='ml-IN';u.voice=voice;u.rate=Number($('speechRate').value)*(document.body.classList.contains('elder')?.75:1);u.onstart=()=>{if(speechRun===run)$('speechHighlight').textContent=sentences[i];};u.onend=()=>next(i+1);u.onerror=e=>{if(speechRun===run)$('speechHighlight').textContent='Speech unavailable: '+e.error;};synth.speak(u);}next(0);
 }
 export function initTools({stage,latestChat}){
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;$('installApp').disabled=false;});
