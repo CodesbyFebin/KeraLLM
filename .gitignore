@@ -15,3 +15,6 @@ data/
 !training/data/
 checkpoints/
 reports/
+
+apps/web/public/studio/
+apps/web/test-results/

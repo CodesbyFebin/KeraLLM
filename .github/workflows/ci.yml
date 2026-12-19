@@ -4,6 +4,12 @@ on:
     branches: [main, 'feat/**']
   pull_request:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      live_browser:
+        description: Run real CPU model download and generation
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -38,6 +44,10 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      - run: pnpm --filter @kerallm/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @kerallm/web test:browser
+        env:
+          KERALLM_LIVE_BROWSER: ${{ inputs.live_browser && '1' || '0' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
