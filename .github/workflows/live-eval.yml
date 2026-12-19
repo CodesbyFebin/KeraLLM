@@ -37,7 +37,7 @@ jobs:
           python-version: '3.12'
       - run: pip install -e .
       - run: python -m training.eval.run_evals --input "$EVAL_INPUT" --output reports/eval.jsonl
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: live-evaluation

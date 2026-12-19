@@ -49,7 +49,7 @@ jobs:
           mkdir -p release
           (cd apps/web/.next/pages-preview && zip -q -r "$GITHUB_WORKSPACE/release/kerallm-browser-$TAG.zip" KeraLLM)
           (cd release && sha256sum "kerallm-browser-$TAG.zip" > SHA256SUMS)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: browser-release
           path: release/
