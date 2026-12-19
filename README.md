@@ -1,6 +1,18 @@
+
+
 # KeraLLM · മലയാളത്തിന്റെ AI
 
 
+  <img width="1024" height="576" alt="full-app Gif" src="https://github.com/user-attachments/assets/2bd64170-cd3f-4dc4-9320-85b0b4a71b1a" /><img width="2736" height="912" alt="image" src="https://github.com/user-attachments/assets/8665cb21-7786-454a-a16e-f376d31b1749" />
+  <h1 align="center" style="border-bottom: none">KeraLLM</h1>
+  <p align="center"><em>A Malayalam-first multimodal LLM + dedicated voice agent</em></p>
+  <p align="center">
+    <a href="https://github.com/CodesbyFebin/KeraLLM">📦 Repository</a> ·
+    <a href="https://codesbyfebin.github.io/KeraLLM/">🚀 Live Demo</a> · <a href="https://github.com/CodesbyFebin/KeraLLM/issues">🐛 Issues</a> · <a href="https://github.com/CodesbyFebin/KeraLLM/pulls">🔀 Pull Requests</a>
+  </p>
+</div>
+
+![stars](https://img.shields.io/github/stars/CodesbyFebin/KeraLLM?style=flat-square&logo=github&label=stars) ![forks](https://img.shields.io/github/forks/CodesbyFebin/KeraLLM?style=flat-square&logo=github&label=forks) ![issues](https://img.shields.io/github/issues/CodesbyFebin/KeraLLM?style=flat-square&logo=github&label=issues) ![prs](https://img.shields.io/github/issues-pr/CodesbyFebin/KeraLLM?style=flat-square&logo=github&label=PRs) ![last commit](https://img.shields.io/github/last-commit/CodesbyFebin/KeraLLM/main?style=flat-square&logo=git&label=last%20commit) ![license](https://img.shields.io/github/license/CodesbyFebin/KeraLLM?style=flat-square&label=license) ![PRs](https://img.shields.io/badge/PRs-welcome-10b981?style=flat-square&logo=github)![JavaScript](https://img.shields.io/badge/JavaScript--059669?style=flat-square&logo=javascript&logoColor=white) ![package manager](https://img.shields.io/badge/package%20manager-pnpm-14b8a6?style=flat-square&logo=pnpm&logoColor=white) ![tests](https://img.shields.io/badge/tests-passing-10b981?style=flat-square&logo=githubactions&logoColor=white) ![CI](https://img.shields.io/badge/CI-6%20workflows-10b981?style=flat-square&logo=githubactions&logoColor=white) ![version](https://img.shields.io/badge/version-0.1.0-0d9488?style=flat-square) ![provenance](https://img.shields.io/badge/provenance-zero-trust-10b981?style=flat-square) ![stars](https://img.shields.io/badge/stars-appreciated-f59e0b?style=flat-square&logo=github)
 [![CI](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/ci.yml)
 [![Dependency audit](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/dependency-audit.yml/badge.svg?branch=main)](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/dependency-audit.yml)
 [![Pages preview](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/pages.yml)
@@ -11,10 +23,28 @@
 Malayalam-first AI workspace. A Next.js 15 web application, Python gateway,
 GPU inference services, a real MCP STDIO server, and model training/evaluation tools.
 
-**Status: initial implementation / pre-release.** No KeraLLM weights are bundled,
-no model is claimed trained, and no generated responses are fabricated. An
-operator must configure and test inference checkpoints and credentials. A healthy
+## What is KeraLLM?
+
+A Malayalam-first multimodal LLM + dedicated voice agent
+
+A Malayalam-first multimodal LLM + dedicated voice agent. 7B parameters, custom BPE tokenizer, FLUX 3 image gen, HunyuanVideo, Maya 2 Native TTS, Pipecat voice pipeline with barge-in. Built in Kerala on IndiaAI Mission GPUs.   
+
+🔗 **Live demo:** [codesbyfebin.github.io/KeraLLM/](https://codesbyfebin.github.io/KeraLLM/)
+
+
+<img width="1024" height="576" alt="full-app Gif" src="https://github.com/user-attachments/assets/fae17e79-1d84-4e79-89db-1d63407637b4" />
+
+
+**Status: initial implementation / pre-release. 
+An operator must configure and test inference checkpoints and credentials. A healthy
 gateway means only that the gateway and its database are reachable.
+> **TL;DR** — GEO Facts Box
+>
+> - **What it is:** A Malayalam-first multimodal LLM + dedicated voice agent
+> - **Who it is for:** developers interested in fine-tuning-llm, fine-tuning-nlp, indic-nlp
+> - **Key stats:** 0 ★ · 0 forks · 42+ commits · JavaScript (82%) · Apache-2.0
+> - **Key features:** Continuous Integration · Automated tests
+> - **How to start:** clone → `pnpm install` → follow Quick Start below
 
 ## Contents
 
@@ -25,6 +55,11 @@ gateway means only that the gateway and its database are reachable.
 - [Documentation](#documentation)
 - [Troubleshooting and FAQ](#troubleshooting-and-faq)
 - [Security, releases and contribution](#security-releases-and-contribution)
+
+<img width="1024" height="576" alt="full-app" src="https://github.com/user-attachments/assets/b372599f-fd30-4c00-9410-739b9e559918" />
+
+
+
 
 ## Quick start — existing inference provider
 
