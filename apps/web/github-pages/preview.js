@@ -10,6 +10,7 @@ const modules=[
  ['KeraBench','gauge','studio/index.html#bench','Recorded evaluation results'],
  ['KeraHub','globe','studio/index.html#models','Models and browser runtime'],
  ['Document AI','file-text','studio/index.html#cowork','Local document indexing and RAG'],
+ ['KeraDocs','file-text','studio/docs/index.html','Search guides, tutorials and API reference'],
  ['Cloud services','shield','server.html','Authenticated server required'],
 ];
 const el=id=>document.getElementById(id);

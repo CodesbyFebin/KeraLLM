@@ -10,6 +10,8 @@ const config: NextConfig = {
       {key:"Permissions-Policy",value:"microphone=(self), camera=(), geolocation=()"}
     ]},{source:"/studio/learn/:path*",headers:[
       {key:"Content-Security-Policy",value:"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; media-src 'self'; img-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"}
+    ]},{source:"/studio/docs/:path*",headers:[
+      {key:"Content-Security-Policy",value:"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; img-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"}
     ]},{source:"/studio/tour/:path*",headers:[
       {key:"Content-Security-Policy",value:"default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; font-src 'self'; manifest-src 'self'; media-src 'self'; img-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"}
     ]},{source:"/studio/lab-sandbox.html",headers:[

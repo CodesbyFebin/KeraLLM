@@ -13,6 +13,7 @@ const modules=[
  {name:"KeraTrain",label:"Train",desc:"Training evidence & configurations",href:studio+"#train",icon:"cpu"},
  {name:"KeraBench",label:"Bench",desc:"Benchmarks & task results",href:studio+"#bench",icon:"gauge"},
  {name:"KeraHub",label:"Hub",desc:"Models & upstream catalog",href:studio+"#models",icon:"globe"},
+ {name:"KeraDocs",label:"Docs",desc:"Guides, tutorials & API reference",href:"/studio/docs/index.html",icon:"file-text"},
  {name:"Cowork",label:"Cowork",desc:"Projects, skills and scheduled local work",href:studio+"#cowork",icon:"layout-grid"},
  {name:"Sarvam API",label:"Sarvam API",desc:"Authenticated Malayalam inference",href:studio+"#sarvam",icon:"bot"},
  {name:"Voice Agents",label:"Voice agents",desc:"Transcription, chat and speech pipeline",href:studio+"#sarvam",icon:"audio-lines"},
@@ -55,7 +56,7 @@ export default function EcosystemHome(){
  return <div className="ecosystem-layout">
    <aside className="ecosystem-sidebar">
      <a className="ecosystem-brand" href="/" aria-label="KeraLLM home"><img className="ecosystem-mark" src="/studio/brand/logo.svg" alt=""/><span><strong>KeraLLM</strong><small lang="ml">മലയാളം AI</small></span></a>
-     <nav aria-label="Ecosystem navigation"><a className="eco-active" aria-current="page" href="/"><img src="/studio/brand/icons/house.svg" alt=""/> Home</a>{modules.slice(0,10).map(m=><a key={m.name} href={m.href}><img src={"/studio/brand/icons/"+m.icon+".svg"} alt=""/> {m.label}</a>)}</nav>
+     <nav aria-label="Ecosystem navigation"><a className="eco-active" aria-current="page" href="/"><img src="/studio/brand/icons/house.svg" alt=""/> Home</a>{modules.slice(0,11).map(m=><a key={m.name} href={m.href}><img src={"/studio/brand/icons/"+m.icon+".svg"} alt=""/> {m.label}</a>)}</nav>
      <div className="eco-storage"><strong><i/> Browser storage</strong><small>{storage?size(storage.usage)+" / "+size(storage.quota):storageChecked?"Estimate unavailable":"Checking…"}</small>{storage&&storage.quota>0&&<progress value={Math.min(storage.usage,storage.quota)} max={storage.quota} aria-label="Estimated origin storage used"/>}</div>
      <a className="eco-cloud" href="/cloud">Cloud workspace →</a>
    </aside>

@@ -10,6 +10,15 @@ for(const f of ['duckdb-browser-eh.worker.js','duckdb-eh.wasm'])await copyFile(r
 const fontDir=dirname(req.resolve('@fontsource/noto-sans-malayalam/package.json'));
 await copyFile(resolve(fontDir,'files/noto-sans-malayalam-malayalam-400-normal.woff2'),resolve(dist,'learn/malayalam.woff2'));
 await copyFile(resolve(fontDir,'LICENSE'),resolve(dist,'learn/font-license.txt'));
+// Bundle a narrow allowlist of repository-owned documentation for offline reading.
+const {references}=await import('./public/docs/catalog.mjs');
+const docsSource=new URL('../../../docs/',import.meta.url);
+const refDir=resolve(dist,'docs/reference');await mkdir(refDir,{recursive:true});
+for(const {file} of references){
+ if(!/^[A-Z0-9_-]+\.md$/.test(file))throw Error('Invalid documentation filename');
+ await copyFile(new URL(file,docsSource),resolve(refDir,file));
+}
+
 async function walk(dir,prefix=''){const entries=await readdir(dir,{withFileTypes:true});return (await Promise.all(entries.map(e=>e.isDirectory()?walk(resolve(dir,e.name),prefix+e.name+'/'):prefix+e.name))).flat();}
 await writeFile(resolve(dist,'keracore.wasm'),await compileKeraCore());
 const bootstrap=await readFile(new URL('./sandbox-bootstrap.js',import.meta.url),'utf8');

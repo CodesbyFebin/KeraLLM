@@ -66,7 +66,7 @@ const files=(await walk(out)).filter(f=>f!=='.nojekyll'&&f!=='studio/sw.js');
 const precache=files.filter(f=>!/^studio\/(?:ort|python|duckdb)\//.test(f)&&(!f.endsWith('.wasm')||f.startsWith('studio/assets/wllama-')||f==='studio/keracore.wasm'));
 // Essential shell files must be available before a new version activates;
 // other assets, including pronunciation recordings, are independently repairable.
-const requiredFiles=['index.html','server.html','preview.css','preview.js','ecosystem-home.css','manifest.json','studio/index.html',...precache.filter(f=>/^studio\/assets\/index-.*\.(?:js|css)$/.test(f)),...precache.filter(f=>/^studio\/(?:learn|tour)\/[^/]+\.(?:html|js|mjs|css)$/.test(f))];
+const requiredFiles=['index.html','server.html','preview.css','preview.js','ecosystem-home.css','manifest.json','studio/index.html',...precache.filter(f=>/^studio\/assets\/index-.*\.(?:js|css)$/.test(f)),...precache.filter(f=>/^studio\/(?:learn|tour|docs)\/[^/]+\.(?:html|js|mjs|css)$/.test(f))];
 for(const f of requiredFiles)if(!precache.includes(f))throw Error('Missing essential preview file: '+f);
 const required=[base,...new Set(requiredFiles.map(f=>base+f))];
 const optional=precache.filter(f=>!requiredFiles.includes(f)).map(f=>base+f);

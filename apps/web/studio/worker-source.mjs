@@ -8,6 +8,7 @@ self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=
 self.addEventListener('fetch',event=>{
  const req=event.request,u=new URL(req.url);
  if(req.method!=='GET'||u.origin!==location.origin||req.headers.has('authorization')||u.pathname.startsWith('/api/'))return;
+ if(req.mode==='navigate'&&u.pathname==='/docs'){event.respondWith(Response.redirect(new URL('/studio/docs/index.html',location.origin).href,302));return;}
  if(req.mode==='navigate'&&u.pathname==='/'){
   event.respondWith(fetch(req).catch(()=>Response.redirect(new URL('/studio/index.html',location.origin).href,302)));return;
  }

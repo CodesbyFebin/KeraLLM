@@ -50,9 +50,23 @@ try{
   assert.deepEqual(dimensions,[size,size]);
  }
  console.log('PASS: scoped favicon and installed app icon dimensions');
- assert.equal(await page.locator('#cards a').count(),12);
+ assert.equal(await page.locator('#cards a').count(),13);
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.locator('#cards a').filter({hasText:'KeraDocs'}).click();
+ await page.locator('#cards a').first().waitFor();
+ assert.equal(await page.locator('#cards a').count(),8);
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.locator('#docs-search').fill('API');
+ await page.locator('#cards a').filter({hasText:'Real endpoints, authentication'}).click();
+ await page.waitForFunction(()=>document.querySelector('.reference-text')?.textContent.includes('# Gateway API'));
+ await page.getByRole('button',{name:'Back to results'}).click();
+ await page.locator('[data-category="Tutorials"]').click();
+ assert.equal(await page.locator('#cards a').count(),8);
+ await page.locator('#cards a').filter({hasText:'Your First KeraLab Notebook'}).click();
+ await page.waitForFunction(()=>document.querySelector('#article-body').textContent.includes('Expected total is 42'));
+ await page.goto(base);
+ console.log('PASS: KeraDocs searchable guides, tutorials, bundled API reference and mobile layout');
  await page.setViewportSize({width:1200,height:800});
  await page.locator('#cards a').filter({hasText:'KeraChat'}).click();
  await page.locator('#settings').waitFor();
@@ -117,7 +131,14 @@ try{
  assert.deepEqual(outside,[]);
  assert.deepEqual(errors,[]);
  assert.deepEqual(consoleErrors,[]);
- console.log('PASS: offline SQL, Malayalam lessons, home, tour, server notice; no out-of-scope requests, console errors or page exceptions');
+ await page.goto(base+'studio/docs/index.html#security-reference');
+ await page.waitForFunction(()=>document.querySelector('.reference-text')?.textContent.length>100);
+ assert.equal(await page.locator('#article-title').textContent(),'Security & Privacy');
+ await page.reload();
+ await page.waitForFunction(()=>document.querySelector('.reference-text')?.textContent.length>100);
+ assert.equal(await page.locator('#article-title').textContent(),'Security & Privacy');
+ assert.deepEqual(outside,[]);assert.deepEqual(errors,[]);assert.deepEqual(consoleErrors,[]);
+ console.log('PASS: offline SQL, Malayalam lessons, home, tour, server notice and KeraDocs references; no out-of-scope requests, console errors or page exceptions');
  await context.setOffline(false);
  // A forbidden origin must produce an actual CSP violation rather than a DNS failure.
  async function assertBlocked(url){

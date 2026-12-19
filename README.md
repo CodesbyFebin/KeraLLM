@@ -93,6 +93,8 @@ This is a strict live test and fails if an expected service is unavailable.
 
 ## Documentation
 
+[**KeraDocs — searchable offline guides, tutorials and references**](https://codesbyfebin.github.io/KeraLLM/studio/docs/index.html) · [GitHub Wiki](https://github.com/CodesbyFebin/KeraLLM/wiki) · [Source documents](docs/)
+
 [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) ·
 [Deployment](docs/DEPLOYMENT.md) · [Training](docs/TRAINING.md) ·
 [Voice](docs/VOICE_AGENT.md) · [Model card](docs/MODEL_CARD.md) ·
