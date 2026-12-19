@@ -2,7 +2,7 @@
 # for --dry-run, which run on the standard library plus numpy/pyyaml.
 
 # --- data pipeline + tokenizer ---
-numpy>=1.26
+numpy>=2.5.5
 PyYAML>=6.0
 tokenizers>=0.20          # 1.x also works; the scripts detect the API differences
 
