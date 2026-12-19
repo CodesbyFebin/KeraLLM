@@ -2,22 +2,28 @@ import {chromium} from '@playwright/test';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {rename} from 'node:fs/promises';
+import {resolve} from 'node:path';
 const root=fileURLToPath(new URL('../.next/pages-preview/',import.meta.url));
-const port=4189,origin='http://127.0.0.1:'+port,base=origin+'/KeraLLM/';
-const server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1','--directory',root],{stdio:'ignore'});
+const port=4189,live=process.env.KERALLM_PREVIEW_URL,base=live||'http://127.0.0.1:'+port+'/KeraLLM/';
+if(new URL(base).pathname!=='/KeraLLM/'||(live&&new URL(base).protocol!=='https:'))throw Error('Preview URL must be an HTTPS /KeraLLM/ project root');
+const server=live?null:spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1','--directory',root],{stdio:'ignore'});
 let browser;
 try{
- for(let i=0;i<100;i++){
+ if(!live)for(let i=0;i<100;i++){
   try{if((await fetch(base)).ok)break;}catch{}
   if(i===99)throw Error('Preview server unavailable');
   await new Promise(r=>setTimeout(r,100));
  }
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
  const context=await browser.newContext({viewport:{width:1200,height:800}});
- const page=await context.newPage(),errors=[],outside=[];
+ const page=await context.newPage(),errors=[],consoleErrors=[],outside=[];
+ page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});
+ page.setDefaultTimeout(30000);
  page.on('pageerror',e=>errors.push(e.message));
  context.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))outside.push(r.url());});
  await page.goto(base);
+ assert.equal(await page.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]')!==null),true);
  await page.waitForFunction(()=>document.querySelector('#offline-state').textContent==='App cache installed',null,{timeout:90000});
  console.log('PASS: cache installation');
  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
@@ -37,12 +43,21 @@ try{
  assert.equal(await page.locator('#cloudConsent').isChecked(),false);
  await page.locator('#close').click();
  await page.goto(base+'studio/index.html#lab');
+ assert.equal(await page.evaluate(()=>crossOriginIsolated),false);
+ console.log('PASS: Studio initialized and preview credentials gated');
  await page.locator('#datasetInput').setInputFiles({name:'local.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([{district:'കൊച്ചി',n:7},{district:'കൊച്ചി',n:35}]))});
  await page.locator('#sqlQuery').fill('SELECT CAST(sum(n) AS INTEGER) AS total FROM dataset');
  await page.locator('#sqlRun').click();
  await page.waitForFunction(()=>document.querySelector('#sqlStatus').textContent.includes('1 result rows'),null,{timeout:90000});
  assert.equal(JSON.parse(await page.locator('#sqlOutput').textContent())[0].total,42);
  console.log('PASS: real DuckDB WASM SQL, subpath, mobile, cloud gates');
+ await page.getByRole('textbox',{name:'Python cell 1'}).fill('print(sum(row["n"] for row in dataset))');
+ await page.getByRole('textbox',{name:'Python cell 2'}).fill('import sys\nprint(sys.implementation.name)');
+ page.on('dialog',d=>d.accept());
+ await page.locator('#runNotebook').click();
+ await page.waitForFunction(()=>document.querySelector('#labResult').textContent.includes('Completed'),null,{timeout:90000});
+ assert.match(await page.locator('#labOutput').textContent(),/42[\s\S]*cpython/);
+ console.log('PASS: real Pyodide Python under preview CSP');
  await context.setOffline(true);
  await page.reload();
  await page.locator('#sqlQuery').fill('SELECT CAST(count(*) AS INTEGER) AS n FROM dataset');
@@ -62,5 +77,52 @@ try{
  await page.getByRole('heading',{name:'Connected services'}).waitFor();
  assert.deepEqual(outside,[]);
  assert.deepEqual(errors,[]);
- console.log('PASS: offline SQL, Malayalam lessons, home, tour, server notice; no out-of-scope requests or page errors');
-}finally{await browser?.close();server.kill();}
+ assert.deepEqual(consoleErrors,[]);
+ console.log('PASS: offline SQL, Malayalam lessons, home, tour, server notice; no out-of-scope requests, console errors or page exceptions');
+ await context.setOffline(false);
+ // A forbidden origin must produce an actual CSP violation rather than a DNS failure.
+ async function assertBlocked(url){
+  await page.goto(url);
+  const blocked=await page.evaluate(async()=>{
+   const violation=new Promise(resolve=>{addEventListener('securitypolicyviolation',e=>{if(e.effectiveDirective==='connect-src'&&e.blockedURI.startsWith('https://example.invalid'))resolve(true);},{once:true});});
+   await fetch('https://example.invalid/kerallm-csp-probe').catch(()=>{});
+   return Promise.race([violation,new Promise(resolve=>setTimeout(()=>resolve(false),3000))]);
+  });
+  assert.equal(blocked,true);
+ }
+ await assertBlocked(base);await assertBlocked(base+'studio/index.html#chat');
+ assert.deepEqual(outside,[]);
+ console.log('PASS: browser CSP blocks an unapproved external fetch in Home and Studio');
+ await context.close();
+ if(!live){
+  // Exercise the actual server/worker lifecycle using a missing optional file;
+  // restore the file and check that a user-initiated repair clears the warning.
+  async function missingFile(relative,run){
+   const path=resolve(root,'KeraLLM',relative),backup=path+'.test-missing';
+   await rename(path,backup);let restored=false;
+   const restore=async()=>{if(!restored){await rename(backup,path);restored=true;}};
+   try{await run(restore);}finally{await restore();}
+  }
+  await missingFile('studio/learn/font-license.txt',async restore=>{
+   const degraded=await browser.newContext(),p=await degraded.newPage();
+   try{
+    await p.goto(base);
+    await p.waitForFunction(()=>document.querySelector('#offline-state').textContent==='Offline shell ready · 1 optional files missing',null,{timeout:90000});
+    assert.ok(await p.evaluate(()=>navigator.serviceWorker.controller!==null));
+    await degraded.setOffline(true);await p.reload();await p.locator('#cards a').first().waitFor();
+    await degraded.setOffline(false);await restore();
+    await p.locator('#repair-cache').click();
+    await p.waitForFunction(()=>document.querySelector('#offline-state').textContent==='App cache installed',null,{timeout:90000});
+   }finally{await degraded.close();}
+  });
+  await missingFile('studio/index.html',async()=>{
+   const incomplete=await browser.newContext(),p=await incomplete.newPage();
+   try{
+    await p.goto(base);
+    await p.waitForFunction(()=>document.querySelector('#offline-state').textContent.includes('installation failed'),null,{timeout:90000});
+    assert.equal(await p.evaluate(()=>navigator.serviceWorker.controller),null);
+   }finally{await incomplete.close();}
+  });
+  console.log('PASS: optional asset 404 reported and repaired; missing essential shell prevented activation');
+ }
+}finally{await browser?.close();server?.kill();}

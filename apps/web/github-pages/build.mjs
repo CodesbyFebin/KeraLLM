@@ -1,7 +1,9 @@
 import {cp, mkdir, readFile, readdir, rm, writeFile, copyFile} from 'node:fs/promises';
-import {resolve, dirname} from 'node:path';
+import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
+import {workerSource} from './worker.mjs';
+import {injectPolicy} from './policies.mjs';
 
 const web=fileURLToPath(new URL('../',import.meta.url));
 const out=resolve(web,'.next/pages-preview/KeraLLM');
@@ -29,13 +31,14 @@ function projectPaths(text){
    .replace(/href=(["'])\/cloud\1/g,(_,q)=>'href='+q+base+'server.html#cloud'+q)
    .replace(/href:\s*'\/'/g,"href:'"+base+"'")
    .replace(/href:\s*'\/lab#(datasets|competitions)'/g,(_,section)=>"href:'"+base+"server.html#"+section+"'")
-   .replace(/scope:\s*(['"])\/\1/g,(_,q)=>'scope:'+q+base+q);
+   .replace(/scope:\s*(['"`])\/\1/g,(_,q)=>'scope:'+q+base+q);
 }
 for(const f of await walk(resolve(out,'studio'),'studio/')){
  // Vendor runtime files are copied untouched. Rewrite compiled app literals and local navigation.
  if(!/\.(?:html|js|mjs|css)$/.test(f)||/studio\/(?:ort|python|duckdb|licenses)\//.test(f))continue;
  const file=resolve(out,f);
  let text=projectPaths(await readFile(file,'utf8'));
+ if(f.endsWith('.html'))text=injectPolicy(text,f==='studio/index.html');
  if(f==='studio/index.html'){
   text=text.replace('</head>','<meta name="kerallm-static-preview" content="true"><meta name="referrer" content="no-referrer"></head>')
     .replace('Hybrid · consented cloud / local WASM','Hybrid · local WASM only')
@@ -49,27 +52,24 @@ for(const f of await walk(resolve(out,'studio'),'studio/')){
  if(f==='studio/tour/steps.mjs')text=text.replace('or consented cloud engine','engine').replace('and open the authenticated media workspace','; media generation requires a server').replace('Authenticate to upload, inspect and manage private datasets.','Private dataset management requires a server.').replace('Authenticate to publish challenges or submit predictions for real exact-match scoring.','Competitions require a server.');
  await writeFile(file,text);
 }
+for(const f of ['index.html','server.html']){const file=resolve(out,f);await writeFile(file,injectPolicy(await readFile(file,'utf8')));}
 const manifest=JSON.parse(await readFile(resolve(source,'manifest.json'),'utf8'));
 Object.assign(manifest,{id:base,start_url:base,scope:base,description:'KeraLLM local browser preview; authenticated services require a separate server.'});
 for(const icon of manifest.icons)icon.src=base+icon.src.slice(1);
 for(const f of ['manifest.json','studio/manifest.webmanifest'])await writeFile(resolve(out,f),JSON.stringify(manifest));
 const files=(await walk(out)).filter(f=>f!=='.nojekyll'&&f!=='studio/sw.js');
 const precache=files.filter(f=>!/^studio\/(?:ort|python|duckdb)\//.test(f)&&(!f.endsWith('.wasm')||f.startsWith('studio/assets/wllama-')||f==='studio/keracore.wasm'));
+// Essential shell files must be available before a new version activates;
+// other assets, including pronunciation recordings, are independently repairable.
+const requiredFiles=['index.html','server.html','preview.css','preview.js','ecosystem-home.css','manifest.json','studio/index.html',...precache.filter(f=>/^studio\/assets\/index-.*\.(?:js|css)$/.test(f)),...precache.filter(f=>/^studio\/(?:learn|tour)\/[^/]+\.(?:html|js|mjs|css)$/.test(f))];
+for(const f of requiredFiles)if(!precache.includes(f))throw Error('Missing essential preview file: '+f);
+const required=[base,...new Set(requiredFiles.map(f=>base+f))];
+const optional=precache.filter(f=>!requiredFiles.includes(f)).map(f=>base+f);
 const hash=createHash('sha256');
 for(const f of files.sort())hash.update(await readFile(resolve(out,f)));
+// Include worker logic, policy and the precise cache inventory in the revision.
+hash.update(await readFile(new URL('./worker.mjs',import.meta.url)));
+hash.update(JSON.stringify({required,optional}));
 const version=hash.digest('hex').slice(0,16);
-const worker=`const PREFIX=${JSON.stringify(base)},CACHE='kerallm-pages-${version}',FILES=${JSON.stringify([...precache.map(f=>base+f),base])},PUBLIC=new Set(${JSON.stringify(files.map(f=>base+f))});
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kerallm-pages-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{
- const r=e.request,u=new URL(r.url);
- if(r.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith(PREFIX)||r.headers.has('authorization')||u.search||(!PUBLIC.has(u.pathname)&&u.pathname!==PREFIX))return;
- e.respondWith(caches.open(CACHE).then(async c=>{
-  const cached=await c.match(r);if(cached)return cached;
-  const response=await fetch(r);
-  if(response.ok&&!response.headers.get('cache-control')?.includes('no-store'))await c.put(r,response.clone());
-  return response;
- }));
-});`;
-await writeFile(resolve(out,'kerallm-sw.js'),worker);
-console.log('Built GitHub Pages preview:',out,'('+precache.length+' precache files)');
+await writeFile(resolve(out,'kerallm-sw.js'),workerSource({base,version,required,optional,files:files.map(f=>base+f)}));
+console.log('Built GitHub Pages preview:',out,'('+required.length+' required, '+optional.length+' optional)');
