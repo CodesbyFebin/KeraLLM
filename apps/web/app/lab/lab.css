@@ -5,3 +5,6 @@
 .lab-shell{overflow-wrap:anywhere}.lab-shell .lab-panel,.lab-shell .lab-nav,.lab-shell .lab-top>*{min-width:0}.lab-shell .lab-chip{max-width:100%;white-space:normal}
 @media(max-width:850px){.lab-shell{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:550px){.lab-shell .lab-roadmap{grid-template-columns:minmax(0,1fr)}.lab-top{flex-wrap:wrap}.lab-shell .lab-chip{overflow-wrap:anywhere}}
+.lab-publication-body{white-space:pre-wrap;overflow-wrap:anywhere}.lab-reply{border-top:1px solid var(--lab-line);padding:12px 0}.lab-shell dl{display:block}.lab-shell dd{margin:4px 0 14px}.lab-shell dt{font-weight:600;font-size:13px}
+
+.lab-control-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}.lab-control-grid .lab-check{align-items:flex-start;margin:12px 0}.lab-control-grid .lab-check input{flex-shrink:0}

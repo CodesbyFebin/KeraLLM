@@ -163,3 +163,13 @@ The new public roadmap view preserves and audits the uploaded 100-feature JSON
 without conflating it with the differently numbered Wave 2 PDF. See
 [master integration](docs/MASTER-INTEGRATION.md),
 [feature registry](docs/roadmap/feature-registry.json) and [API](docs/API.md).
+
+## Combined master integration
+
+The uploaded master seed library is available offline in KeraTools, master
+dataset catalog in KeraData, and actual seed comparison in KeraBench. KeraLab
+now includes authenticated discussions, replies, votes and contributor-supplied
+model cards. See [final integration](docs/FINAL-INTEGRATION.md), the
+[contribution guide](CONTRIBUTING.md) and [privacy checklist](docs/DPDP_COMPLIANCE.md).
+All source status labels and source-archive hashes are retained. No unauthenticated
+prototype records API or demo inference is deployed.

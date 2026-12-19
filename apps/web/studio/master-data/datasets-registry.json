@@ -1,0 +1,43 @@
+{
+  "status": "registry_of_planned_and_seed_datasets",
+  "note": "Entries describe intended datasets. Licence and provenance must be verified per dataset before training use.",
+  "datasets": [
+    {
+      "id": "ultimate-malayalam",
+      "name": "Ultimate Malayalam Corpus",
+      "type": "text"
+    },
+    {
+      "id": "manglish-pairs",
+      "name": "Manglish ↔ Malayalam Pairs",
+      "type": "text",
+      "seed_file": "data/manglish-pairs.jsonl"
+    },
+    {
+      "id": "dialect-atlas",
+      "name": "Dialect Atlas: 5 Districts",
+      "type": "speech"
+    },
+    {
+      "id": "voice-bank",
+      "name": "Kerala Voice Bank",
+      "type": "speech"
+    },
+    {
+      "id": "panchayat-forms",
+      "name": "Panchayat Forms & Circulars",
+      "type": "ocr"
+    },
+    {
+      "id": "archive-ocr",
+      "name": "Archive Newspaper OCR",
+      "type": "ocr"
+    },
+    {
+      "id": "chillu-pairs",
+      "name": "Chillu Normalisation Pairs",
+      "type": "text",
+      "seed_file": "data/normalisation-pairs.jsonl"
+    }
+  ]
+}

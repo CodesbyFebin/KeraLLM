@@ -23,6 +23,11 @@ export function allowed(path, method) {
   const uuid = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
   const labItem = new RegExp("^lab/(datasets|notebooks|competitions)/"+uuid+"$","i");
   const labList = /^lab\/(datasets|notebooks|competitions)$/;
+  const communityList = /^lab\/community\/(discussions|models)$/;
+  const communityItem = new RegExp("^lab/community/(discussions|models)/"+uuid+"$","i");
+  if (method === "GET" && (communityList.test(path)||communityItem.test(path))) return true;
+  if (method === "POST" && (communityList.test(path)||new RegExp("^lab/community/(discussions|models)/"+uuid+"/(vote|replies)$","i").test(path))) return true;
+  if (method === "DELETE" && (communityItem.test(path)||new RegExp("^lab/community/(discussions|models)/"+uuid+"/replies/"+uuid+"$","i").test(path))) return true;
   if (method === "GET" && (labList.test(path)||labItem.test(path))) return true;
   if (method === "POST" && (labList.test(path)||new RegExp("^lab/notebooks/"+uuid+"$","i").test(path)||new RegExp("^lab/competitions/"+uuid+"/(submit|close)$","i").test(path))) return true;
   if (method === "DELETE" && labItem.test(path)) return true;

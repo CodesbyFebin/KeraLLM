@@ -111,9 +111,9 @@
       "group_name": "Data Moats",
       "namespace": "moat",
       "audit": {
-        "status": "planned",
-        "evidence": "No completed integration claimed. Intended scope: Roman Malayalam to Malayalam script pairs with speaker-reviewed normalization.",
-        "remaining": "Rights-cleared adult submissions, review agreement, held-out dialect-balanced evaluation."
+        "status": "partial",
+        "evidence": "Six uploaded seed pairs explicitly labeled unreviewed, browsable offline with actual known-word transliteration comparison. No corpus acquisition or training admission.",
+        "remaining": "Native-reviewed, consented, licensed corpus, dialect coverage and held-out quality evaluation."
       },
       "proposal": {
         "id": 3,
@@ -2124,9 +2124,9 @@
       "group_name": "Low-Hanging Fruit",
       "namespace": "execution",
       "audit": {
-        "status": "planned",
-        "evidence": "Prompt library exists; no recent-template widget.",
-        "remaining": "Persisted usage history and UI."
+        "status": "partial",
+        "evidence": "Master prompt library remembers up to six template IDs locally after explicit staging; visible recent-template controls, clear and workspace reset. No entered field values persisted by this feature.",
+        "remaining": "Promote to home widget and native review of all template wording."
       }
     },
     {

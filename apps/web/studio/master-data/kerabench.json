@@ -1,0 +1,20 @@
+{
+  "version": "0.1-proposed",
+  "status": "targets_not_results",
+  "dialects": [
+    "Malabar",
+    "Kochi",
+    "Travancore",
+    "Palakkad",
+    "Kasaragod"
+  ],
+  "suites": [
+    "dialect_qa",
+    "manglish_transliteration",
+    "chillu_repair",
+    "form_filling",
+    "circular_explainer",
+    "refusal_appropriateness"
+  ],
+  "rule": "No score is published without dataset version, split, prompts, decoding settings and a committed report."
+}

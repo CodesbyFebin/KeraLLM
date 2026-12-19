@@ -20,7 +20,7 @@ Release gates are mandatory. Health, child speech, identity and voice require se
 |---:|---|---|---|---|
 | 1 | Correction flywheel | local-foundation | Local opt-in text pairs with export and revocation; no auto-capture or training admission. | Authenticated native review, consent validation, license review and deletion lineage before training. |
 | 2 | Dialect atlas | planned | District and dialect coverage catalog with opt-in coarse geography. | Consented recordings, native annotation and minimum group sizes; never require precise location. |
-| 3 | Manglish corpus | planned | Roman Malayalam to Malayalam script pairs with speaker-reviewed normalization. | Rights-cleared adult submissions, review agreement, held-out dialect-balanced evaluation. |
+| 3 | Manglish corpus | local-foundation | Six uploaded, explicitly unreviewed seed pairs; offline inspection and actual known-word diagnostic only. | Licensed/consented reviewed corpus, dialect coverage and held-out evaluation. |
 | 4 | Archive OCR exclusives | partner-gated | OCR ingestion with page-level provenance for manuscripts, newspapers and libraries. | Written digitization and AI-use rights, preservation workflow, OCR evaluation. |
 | 5 | Form and exam corpus | partner-gated | Versioned public forms, syllabus and PSC instruction data with citations. | Verify reuse rights, official source revisions and answer validity; exclude filled forms and personal records. |
 | 6 | Kerala voice bank | partner-gated | Opt-in voice collection with purpose and retention restrictions. | Verified adult speaker identity, recording and synthesis-specific rights, withdrawal and access controls. |

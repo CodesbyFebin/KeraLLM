@@ -63,3 +63,18 @@ An authenticated participant chooses a display name and explicitly consents to
 publishing the score; no individual predictions are stored. The host must check
 all non-label fields for label leakage and publication rights. This is not a
 closed-data competition sandbox or identity certification.
+
+### Authenticated community routes
+
+- GET/POST `/lab/community/discussions` — list shared threads, create with title, body, display_name and publish_confirmed.
+- GET/POST `/lab/community/models` — list/publish model metadata, same fields plus artifact_url (HTTPS, no credentials/query/fragment), revision and license. No fetch or artifact verification.
+- GET/DELETE `/lab/community/{discussions|models}/{uuid}` — read shared record with replies/counts or owner-delete (cascades).
+- POST `/lab/community/{kind}/{uuid}/vote` — set `active: true|false`; unique per account, no self-vote.
+- POST `/lab/community/{kind}/{uuid}/replies` — body, display_name, publish_confirmed.
+- DELETE `/lab/community/{kind}/{uuid}/replies/{reply_uuid}` — reply-author delete.
+
+All are bearer-authenticated and share only explicitly published content with
+other authenticated accounts. Limits: 25 posts per account per category, 200
+replies and 500 active votes per account. Newest 100 posts/replies are shown.
+Display names, artifact links and license assertions are unverified metadata.
+No model scores or credentials are accepted through the card schema.

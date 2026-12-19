@@ -1,0 +1,76 @@
+[
+  {
+    "id": "dpdp",
+    "title": "Research privacy documentation",
+    "items": [
+      "Define research purpose and necessity",
+      "Document purpose boundaries and prohibited uses",
+      "Review individual-decision and personalization boundaries",
+      "Record dataset lineage, sources and licences",
+      "Review public-data provenance for each source",
+      "Inventory personal data categories",
+      "Review minimisation and PII scrubbing",
+      "Document accuracy and correction process",
+      "Review retention and deletion schedule",
+      "Review security safeguards and processor contracts",
+      "Perform memorisation and re-identification testing",
+      "Document erasure and model remediation",
+      "Review incident response and notification duties",
+      "Identify accountable privacy owner",
+      "Review when purpose, datasets or deployment changes"
+    ]
+  },
+  {
+    "id": "ip",
+    "title": "Founder and contributor IP review",
+    "items": [
+      "Identify parties and recitals",
+      "Define background, company and prior IP",
+      "Review assignment of existing works",
+      "Review future-work assignment",
+      "Identify works, rights, duration and territory",
+      "Review moral rights and permitted consents",
+      "Review invention and patent rights",
+      "Review trademark, domain and handle transfer",
+      "Review third-party dataset and model artifact rights",
+      "Review open-source compliance",
+      "Review confidentiality",
+      "Review conflicting obligations",
+      "Review employee and contractor obligations",
+      "Document actual consideration",
+      "Review warranties",
+      "Review governing law and jurisdiction"
+    ]
+  },
+  {
+    "id": "adaption",
+    "title": "Training workspace release gates",
+    "items": [
+      "Create and identify training workspace",
+      "Verify starter corpus row count against manifest",
+      "Review base model and tokenizer selection",
+      "Verify context configuration against design",
+      "Set and verify budget guardrail",
+      "Download and load actual checkpoint locally",
+      "Verify GGUF export and checksum",
+      "Run held-out evaluation and record actual results"
+    ]
+  },
+  {
+    "id": "blockers",
+    "title": "Before public claims",
+    "items": [
+      "Measure Malayalam and English tokenizer fertility on same prompts",
+      "Confirm base-model licence from source",
+      "Check name and handle availability",
+      "Document dataset provenance and consent",
+      "Agree Manglish orthography guide",
+      "Recruit native Malayalam and dialect reviewers",
+      "Keep evaluation prompts out of training",
+      "Define English-regression slice",
+      "Verify compute eligibility and costs",
+      "Measure local GGUF memory requirements",
+      "Draft model card that accurately distinguishes planned and trained models"
+    ]
+  }
+]

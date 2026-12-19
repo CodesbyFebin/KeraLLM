@@ -1,0 +1,529 @@
+{
+  "assets": [
+    {
+      "file": "kerallm-master.zip",
+      "bytes": 1763163,
+      "sha256": "67d5f4de8d88592fbc3e4996dd6e6cf074a2f63d2f37e399b00715a98fc6de5a",
+      "members": [
+        {
+          "name": "kerallm-master/.env.example",
+          "bytes": 183,
+          "sha256": "01f02c26e1b9fe8747d304882c7cdb0759f50189184975e1fe6d9556cc71c23c"
+        },
+        {
+          "name": "kerallm-master/.gitignore",
+          "bytes": 71,
+          "sha256": "c9acb8764bed5e8bdfa40532aba1404713292ee3d1cb5fe645eaa164cee3cc2a"
+        },
+        {
+          "name": "kerallm-master/CONTRIBUTING.md",
+          "bytes": 1984,
+          "sha256": "1a5d3f9468fb8992a7ccb6a294508497c9014c5ea478a148eb55c7eba452014a"
+        },
+        {
+          "name": "kerallm-master/Makefile",
+          "bytes": 236,
+          "sha256": "39469ebe8b25efbc7a3ac4d435200c1bd96db58c0ecda93077ccc60e4c4f8d89"
+        },
+        {
+          "name": "kerallm-master/README.md",
+          "bytes": 2911,
+          "sha256": "c42382acdd9b7b69ccdf37a7ff0c69dd5c3373513000d52b5a0f68d5d7f9719d"
+        },
+        {
+          "name": "kerallm-master/assets/social-preview.png",
+          "bytes": 820471,
+          "sha256": "23d5ffafd0f5142409409f4fdc9ad8d486aec621c54666f6da89a33ee4679c9b"
+        },
+        {
+          "name": "kerallm-master/backend/Dockerfile",
+          "bytes": 128,
+          "sha256": "9681bfa6ebae6b313c0a54a86c9326d53e586f4e2a2e0950deab26bbfc6f6271"
+        },
+        {
+          "name": "kerallm-master/backend/data/db.json",
+          "bytes": 45,
+          "sha256": "7e0c8bf9db978b8d466a7bdeffd4b9b835b5b5511905d2a3c1f579159d8dbca2"
+        },
+        {
+          "name": "kerallm-master/backend/package.json",
+          "bytes": 293,
+          "sha256": "5ed64313ec0442a44fbd996c2fcab7630cb9768d34a65361b68e177f78e85a2b"
+        },
+        {
+          "name": "kerallm-master/backend/server.js",
+          "bytes": 6150,
+          "sha256": "c5252bc9b9175408de931a384811b1f1ccf21aa2849f3023334ab88279c4b879"
+        },
+        {
+          "name": "kerallm-master/data/datasets-registry.json",
+          "bytes": 1040,
+          "sha256": "a73e4f662adc43fbd7fe4414586011fb8ad37f27fc003e3a7340ae2f6f1b1884"
+        },
+        {
+          "name": "kerallm-master/data/kerabench.json",
+          "bytes": 450,
+          "sha256": "3fdb37fad0947a0ee03b8d074515884647f9c31e1ab4b2906d8c0bcfbf9b0e0c"
+        },
+        {
+          "name": "kerallm-master/data/manglish-pairs.jsonl",
+          "bytes": 978,
+          "sha256": "5fdb59ba4ce67c0e62a99cbc5e8c55218cf4e1c57de6467c2147efa6fd04190f"
+        },
+        {
+          "name": "kerallm-master/data/moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "kerallm-master/data/normalisation-pairs.jsonl",
+          "bytes": 7536,
+          "sha256": "25414d382edadca3748a6a01b4282e36b49b9cdefb96b1421a49312fab52bc3e"
+        },
+        {
+          "name": "kerallm-master/data/prompt-library.json",
+          "bytes": 35536,
+          "sha256": "b70852a2d4530dc2084d7a0f0fc00b652da822dcdbe932bb0ffa844f3a3e9333"
+        },
+        {
+          "name": "kerallm-master/docker-compose.yml",
+          "bytes": 351,
+          "sha256": "6d0fa0fb56333dea5a006fdd7d0c04a89fadfb25d3e078bca4d033458f38fe5e"
+        },
+        {
+          "name": "kerallm-master/docs/API.md",
+          "bytes": 2581,
+          "sha256": "7820de6bf951adb40c03364f945d183e9d6c7dc34954cf672c0efbf58e66e0a9"
+        },
+        {
+          "name": "kerallm-master/docs/ARCHITECTURE.md",
+          "bytes": 4376,
+          "sha256": "2b6eb5d7859e4f99fddca65483fe3e2b709cc2db86c78ada21271552cfe07cc1"
+        },
+        {
+          "name": "kerallm-master/docs/DPDP_COMPLIANCE.md",
+          "bytes": 961,
+          "sha256": "fcefe38571566018ba099141badcc6cbe4cfab2271b77a3fbf097c441ea93f90"
+        },
+        {
+          "name": "kerallm-master/docs/MODEL_CARD.md",
+          "bytes": 1093,
+          "sha256": "e94bf9817045433fa302aec5964395fecae405f3cae677e945126628582f09be"
+        },
+        {
+          "name": "kerallm-master/docs/REPO_README.md",
+          "bytes": 21413,
+          "sha256": "9fe7c6f1628e5072766e1fa4bc64b413ded4163e6742df59dd5a3dffca214d67"
+        },
+        {
+          "name": "kerallm-master/frontend/Dockerfile",
+          "bytes": 222,
+          "sha256": "08cd7510074f94777a709f7929e283f354b0c88ba1aa01e3ba8858f0245f3ae0"
+        },
+        {
+          "name": "kerallm-master/frontend/index.html",
+          "bytes": 854,
+          "sha256": "971e7b0918c758f84a1e02435a43493c37e348b21da9305c1993b60566b08108"
+        },
+        {
+          "name": "kerallm-master/frontend/nginx.conf",
+          "bytes": 258,
+          "sha256": "5ae4dcc1c0d92e47ffffe06a523c7e6421cbbadb036034f5e710f84c45219ff8"
+        },
+        {
+          "name": "kerallm-master/frontend/package.json",
+          "bytes": 617,
+          "sha256": "2cc2a44032b0521471844759a7a90d8a391a7f6dd835d6943295f0a28fb4d380"
+        },
+        {
+          "name": "kerallm-master/frontend/postcss.config.js",
+          "bytes": 59,
+          "sha256": "9199a4d20e13f66b8be9a348af182f4d14805b93b315db19f95be8432cd8301b"
+        },
+        {
+          "name": "kerallm-master/frontend/public/social-preview.png",
+          "bytes": 820471,
+          "sha256": "23d5ffafd0f5142409409f4fdc9ad8d486aec621c54666f6da89a33ee4679c9b"
+        },
+        {
+          "name": "kerallm-master/frontend/src/App.tsx",
+          "bytes": 310561,
+          "sha256": "72c8be480f00949532438ce1baed1f816731f693546a7f628ff527b14672099f"
+        },
+        {
+          "name": "kerallm-master/frontend/src/data/moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "kerallm-master/frontend/src/index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "kerallm-master/frontend/src/main.tsx",
+          "bytes": 219,
+          "sha256": "8e874f94b4bc9a66d917d65e28ccc1d729f46a30535f6857bb9b49b8099a557a"
+        },
+        {
+          "name": "kerallm-master/frontend/src/vite-env.d.ts",
+          "bytes": 38,
+          "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+        },
+        {
+          "name": "kerallm-master/frontend/tailwind.config.js",
+          "bytes": 138,
+          "sha256": "332cd7a9355107176782cafc702bc3c778021dfd7f7338e494341d02c2657ca8"
+        },
+        {
+          "name": "kerallm-master/frontend/tsconfig.json",
+          "bytes": 404,
+          "sha256": "d8d89857a8cf1066388b0e85efd121bff37d8326c80b11fa336d8f24df134c01"
+        },
+        {
+          "name": "kerallm-master/frontend/vite.config.ts",
+          "bytes": 212,
+          "sha256": "cd8ff00d11bb56b7f316a6184e2771496cb151691b631f55b0fde73ef4071fec"
+        },
+        {
+          "name": "kerallm-master/package.json",
+          "bytes": 443,
+          "sha256": "ac543184184343316c237bc2e8725d85b473292f83a0d49ba129cdada1f4f977"
+        },
+        {
+          "name": "kerallm-master/scripts/verify.js",
+          "bytes": 481,
+          "sha256": "b0391cdff08e5bb0797185b48f402a1a4debc837ce66e4550d297c88e198b3a6"
+        }
+      ]
+    },
+    {
+      "file": "Archive(1).zip",
+      "bytes": 366000,
+      "sha256": "ca3005d69f333e4f55b6efd2c556d72723ca5e5ed49df4fc6734b65f97126eb6",
+      "members": [
+        {
+          "name": "0f1a4e161b0bf3ad-App.tsx",
+          "bytes": 310572,
+          "sha256": "30fffb148dff0ac7e39664d6ee00095a8f02cd16831ee7d8ff8886a7f358c7a3"
+        },
+        {
+          "name": "837fb2483593e0be-0f1a4e161b0bf3ad-App.tsx",
+          "bytes": 377845,
+          "sha256": "c2c201dd33898dc705b7486c4ccd6b64b3fe808418b6b5d6a41ff6043ce04759"
+        },
+        {
+          "name": "App.tsx copy",
+          "bytes": 266801,
+          "sha256": "bc3a74aae0b4ba15fdd9b2b4eff3c3d81d2872867ea6e40c70abb918adcd78f5"
+        },
+        {
+          "name": "App.tsx copy 5",
+          "bytes": 186362,
+          "sha256": "eb38df1f8add6b0500a061ba65440bee1b9af63aa33aad29aa395fd110447ef7"
+        },
+        {
+          "name": "3eb76f2a9cc614eb-35bcb4f852bfc8c8-moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "35bcb4f852bfc8c8-moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "App.tsx copy 2",
+          "bytes": 47341,
+          "sha256": "59f873a2753a33f1e992a13e2d3558f81e40440a3df3e9bed81e57b584c4f3b8"
+        },
+        {
+          "name": "App.tsx copy 3",
+          "bytes": 54207,
+          "sha256": "ea28cafa0e28f9dde824f8ec42d3f9f9fdd387e0685951ea5f674b687d470bc5"
+        },
+        {
+          "name": "App.tsx copy 4",
+          "bytes": 47407,
+          "sha256": "fdfa0919aa67be79d25b92abe9bddc2fc42abd10fabc037413ceee49bbfb9aaa"
+        },
+        {
+          "name": "3af1d2263a6ad96c-index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "25a66c34fce9b198-index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "index copy 2.css",
+          "bytes": 1870,
+          "sha256": "8d68744aa1d4b535069479a6acdeeeda5cd9f5e2b54e2c24fec38b92e6a6bc24"
+        },
+        {
+          "name": "index copy 3.css",
+          "bytes": 1619,
+          "sha256": "bf296a46095078ac6712e8f5ddf4679094e1cdc026ca3b2b1a53ecf24785c265"
+        },
+        {
+          "name": "index copy 4.css",
+          "bytes": 3607,
+          "sha256": "64553ed034e59b1386e893daabf50da710b5e8d5158173b9ce8eed0e1d1e68c7"
+        },
+        {
+          "name": "index copy 5.css",
+          "bytes": 1384,
+          "sha256": "b476c874a0f53b9007fb5f450cf2ebf66c091f2c7be3a1997cca376c28c8f1f0"
+        },
+        {
+          "name": "index copy 6.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "index copy.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "index.css",
+          "bytes": 1616,
+          "sha256": "ed423525ec253b308653b770d46c0faac226ffb9ae812651bc94323b48aa4f9b"
+        },
+        {
+          "name": "App.tsx",
+          "bytes": 91,
+          "sha256": "6666ec62d5f27a3a9d0bbbf812e83904595ad8dccd1b289d46dfff0c473bbd6a"
+        },
+        {
+          "name": "App.tsx copy 6",
+          "bytes": 74,
+          "sha256": "6d7624a0e9b4886f695c55c8b2a9bc62f22bb3277371e03f651bcb9ee3e3074f"
+        }
+      ]
+    },
+    {
+      "file": "Kerallm+Ecosystem (1).tar.gz",
+      "bytes": 90115,
+      "sha256": "62a539ddf5562cc75298a9188c5e63d57b437e464408ae3d78da7d6df56ac326",
+      "members": [
+        {
+          "name": "App.tsx",
+          "bytes": 74,
+          "sha256": "6d7624a0e9b4886f695c55c8b2a9bc62f22bb3277371e03f651bcb9ee3e3074f"
+        },
+        {
+          "name": "assets/0f1a4e161b0bf3ad-App.tsx",
+          "bytes": 310572,
+          "sha256": "30fffb148dff0ac7e39664d6ee00095a8f02cd16831ee7d8ff8886a7f358c7a3"
+        },
+        {
+          "name": "assets/25a66c34fce9b198-index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "assets/35bcb4f852bfc8c8-moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": ".clippy/vfs-manifest.json",
+          "bytes": 39130,
+          "sha256": "8f0672a754b3c967ae0b7edb8ddb829ccb75df4b0f280b7b0dc6aa788097deaa"
+        }
+      ]
+    },
+    {
+      "file": "we.gz",
+      "bytes": 90115,
+      "sha256": "62a539ddf5562cc75298a9188c5e63d57b437e464408ae3d78da7d6df56ac326",
+      "members": [
+        {
+          "name": "App.tsx",
+          "bytes": 74,
+          "sha256": "6d7624a0e9b4886f695c55c8b2a9bc62f22bb3277371e03f651bcb9ee3e3074f"
+        },
+        {
+          "name": "assets/0f1a4e161b0bf3ad-App.tsx",
+          "bytes": 310572,
+          "sha256": "30fffb148dff0ac7e39664d6ee00095a8f02cd16831ee7d8ff8886a7f358c7a3"
+        },
+        {
+          "name": "assets/25a66c34fce9b198-index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "assets/35bcb4f852bfc8c8-moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": ".clippy/vfs-manifest.json",
+          "bytes": 39130,
+          "sha256": "8f0672a754b3c967ae0b7edb8ddb829ccb75df4b0f280b7b0dc6aa788097deaa"
+        }
+      ]
+    },
+    {
+      "file": "3af1d2263a6ad96c-index.css",
+      "bytes": 1472,
+      "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+    },
+    {
+      "file": "837fb2483593e0be-0f1a4e161b0bf3ad-App.tsx",
+      "bytes": 377845,
+      "sha256": "c2c201dd33898dc705b7486c4ccd6b64b3fe808418b6b5d6a41ff6043ce04759"
+    },
+    {
+      "file": "index(2).css",
+      "bytes": 2447,
+      "sha256": "1c17384db8a3d7b2427a76b058b76f807462492d610b1a16594da81afbd8cafb"
+    },
+    {
+      "file": "App(2).tsx",
+      "bytes": 301748,
+      "sha256": "f07595973825d26462fa71b68ac9305112b5e1a0a9090f2e48e5f8e8a4df2ba5"
+    },
+    {
+      "file": "App(1).tsx",
+      "bytes": 91,
+      "sha256": "6666ec62d5f27a3a9d0bbbf812e83904595ad8dccd1b289d46dfff0c473bbd6a"
+    },
+    {
+      "file": "index(1).css",
+      "bytes": 1616,
+      "sha256": "ed423525ec253b308653b770d46c0faac226ffb9ae812651bc94323b48aa4f9b"
+    },
+    {
+      "file": "3eb76f2a9cc614eb-35bcb4f852bfc8c8-moats-50.json",
+      "bytes": 21895,
+      "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+    },
+    {
+      "file": "Keralab+Workspace (8).tar.gz",
+      "bytes": 107443,
+      "sha256": "046fd8cece6996965d53f1385e0fc392ba85a879d54d270ea42982b736852c37",
+      "members": [
+        {
+          "name": "App.tsx",
+          "bytes": 120,
+          "sha256": "ef17741718a20b0ed51d563552c2e409fa113cb314366e71b4bf765896c35f67"
+        },
+        {
+          "name": "assets/7f3a38011a1c6768-3eb76f2a9cc614eb-35bcb4f852bfc8c8-moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "assets/b86b4bd5ffc627e1-3af1d2263a6ad96c-index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "assets/cefd7b7b47393f03-837fb2483593e0be-0f1a4e161b0bf3ad-App.tsx",
+          "bytes": 383052,
+          "sha256": "d78ef0384e8d6fd0323c6892730627c5b2c6fc643340b12cb57f2ad162e705a2"
+        },
+        {
+          "name": "index.css",
+          "bytes": 2447,
+          "sha256": "1c17384db8a3d7b2427a76b058b76f807462492d610b1a16594da81afbd8cafb"
+        },
+        {
+          "name": ".clippy/vfs-manifest.json",
+          "bytes": 2759,
+          "sha256": "85794f0784b5249693710fb9ef5b89dcbf58ade5d5e687ddca4029370077ce7f"
+        }
+      ]
+    },
+    {
+      "file": "Kerallm+Control+Center.tar.gz",
+      "bytes": 102146,
+      "sha256": "6661b6f78cb1944825c3fde2a2657eeb3b2fab0a33f20515594eb732931f5024",
+      "members": [
+        {
+          "name": "App.tsx",
+          "bytes": 501,
+          "sha256": "acbdfc0dfa73218cffd213323671abd9684128356b9e7d66d6f52f5e4e20180f"
+        },
+        {
+          "name": "assets/0034279f3059fa31-35bcb4f852bfc8c8-moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "assets/0f1916b2cf8948e8-0f1a4e161b0bf3ad-App.tsx",
+          "bytes": 348348,
+          "sha256": "130275076e90a570589dc41b94cd4cfbcca687fdd3b9df3539f09cd71ce55d17"
+        },
+        {
+          "name": "assets/ae05b74393d0106e-25a66c34fce9b198-index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "index.css",
+          "bytes": 1730,
+          "sha256": "0dad22d4dbd971dd7dca158f71a3c3253370132f5e51d2ab37ebdbcaf416ec27"
+        },
+        {
+          "name": ".clippy/vfs-manifest.json",
+          "bytes": 1549,
+          "sha256": "a095fae56606a050e8236efb6825fd8dc44cbae8b0523c0202a7ae502a6f22cd"
+        }
+      ]
+    },
+    {
+      "file": "Kerallm+Ecosystem (2).tar.gz",
+      "bytes": 97628,
+      "sha256": "a43df0cc79bccc86db30cb610c50f6b7a6d84b04aaded9202ff03f3acf7ea470",
+      "members": [
+        {
+          "name": "App.tsx",
+          "bytes": 74,
+          "sha256": "6d7624a0e9b4886f695c55c8b2a9bc62f22bb3277371e03f651bcb9ee3e3074f"
+        },
+        {
+          "name": "assets/0f1a4e161b0bf3ad-App.tsx",
+          "bytes": 339113,
+          "sha256": "6617fcc10a3bfe7eeb23ae34ad0f61c3a742cf842a2679539844e6774ae0c2b3"
+        },
+        {
+          "name": "assets/25a66c34fce9b198-index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "assets/35bcb4f852bfc8c8-moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": ".clippy/vfs-manifest.json",
+          "bytes": 50729,
+          "sha256": "0922359a3fde30cd2f75e26122759128c9d9365224cc9c987da2404f3ecb25dd"
+        }
+      ]
+    }
+  ],
+  "note": "Archive(1).zip duplicates Archive.zip byte-for-byte; we.gz duplicates Kerallm+Ecosystem (1).tar.gz. Latest supplied React and CSS variants are references; no canned assistant, pseudo-Python, unauthenticated records API, unverified weights or fake benchmark leaderboard deployed. Master seed resources retained as labeled source content, not training admission."
+}

@@ -13,6 +13,7 @@ from fastapi.responses import StreamingResponse, FileResponse
 from pydantic import BaseModel, Field
 from agents.config import provider
 from agents.lab import init_lab, register_lab
+from agents.community import init_community, register_community
 from agents.providers import ProviderUnavailable, stream_chat, complete, transcribe
 from agents.store import Store, configured_users
 from agents.tools.schema import Prompt, definitions, dispatch
@@ -27,6 +28,7 @@ def create_app(store=None):
     async def lifespan(app):
         db.init()
         init_lab(db)
+        init_community(db)
         configured_users()
         yield
 
@@ -206,6 +208,7 @@ def create_app(store=None):
         )
 
     register_lab(app, db, owner)
+    register_community(app, db, owner)
     return app
 
 

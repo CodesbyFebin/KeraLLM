@@ -20,3 +20,11 @@ test("KeraLab proxy routes are method-specific and UUID-bounded",()=>{
  assert(!allowed("lab/competitions/"+id+"/submit","GET"));assert(!allowed("lab/datasets/"+id,"POST"));
  assert(!allowed("lab/notebooks/../sessions","GET"));assert(!allowed("lab/datasets","DELETE"));
 });
+test("community proxy routes reject arbitrary paths and wrong verbs",()=>{
+ const id="6b8b8f0a-61fa-4e60-883f-8f85d7cdc730";
+ assert(allowed("lab/community/discussions","GET"));assert(allowed("lab/community/models","POST"));
+ assert(allowed("lab/community/discussions/"+id+"/vote","POST"));
+ assert(allowed("lab/community/models/"+id+"/replies/"+id,"DELETE"));
+ assert(!allowed("lab/community/models/"+id+"/vote","GET"));
+ assert(!allowed("lab/community/admin","POST"));assert(!allowed("lab/community/discussions/../data","GET"));
+});

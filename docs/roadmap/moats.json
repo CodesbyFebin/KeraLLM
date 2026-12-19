@@ -30,10 +30,10 @@
       "id": 3,
       "group": "data",
       "name": "Manglish corpus",
-      "status": "planned",
+      "status": "local-foundation",
       "owner": "KeraData / KeraLearn",
-      "scope": "Roman Malayalam to Malayalam script pairs with speaker-reviewed normalization.",
-      "release_gate": "Rights-cleared adult submissions, review agreement, held-out dialect-balanced evaluation."
+      "scope": "Six imported unreviewed Manglish seed pairs, offline inspection and actual conservative known-word diagnostic; no acquired real corpus or training admission.",
+      "release_gate": "Native-reviewed, licensed consented corpus, dialect coverage and held-out quality evaluation."
     },
     {
       "id": 4,
