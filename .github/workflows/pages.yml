@@ -34,9 +34,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @kerallm/web build:studio
-      - run: node apps/web/pages/build.mjs
+      - run: node apps/web/github-pages/build.mjs
       - run: pnpm --filter @kerallm/web exec playwright install --with-deps chromium
-      - run: node apps/web/pages/smoke.mjs
+      - run: node apps/web/github-pages/smoke.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/.next/pages-preview/KeraLLM

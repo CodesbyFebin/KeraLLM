@@ -7,8 +7,8 @@ The Pages workflow builds Studio from source, publishes the responsive local das
 ```sh
 pnpm install --frozen-lockfile
 pnpm --filter @kerallm/web build:studio
-node apps/web/pages/build.mjs
-node apps/web/pages/smoke.mjs
+node apps/web/github-pages/build.mjs
+node apps/web/github-pages/smoke.mjs
 python3 -m http.server 8080 --directory apps/web/.next/pages-preview
 # Open http://localhost:8080/KeraLLM/
 ```
