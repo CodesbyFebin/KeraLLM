@@ -1,0 +1,230 @@
+{
+  "assets": [
+    {
+      "file": "Keralab+Workspace (1).tar.gz",
+      "sha256": "bb5c1ace780b117464f6a497b95f1090df7861b9e54c8b352033d57f38a7ddb0",
+      "members": [
+        {
+          "name": "App.tsx",
+          "bytes": 186362,
+          "sha256": "eb38df1f8add6b0500a061ba65440bee1b9af63aa33aad29aa395fd110447ef7"
+        },
+        {
+          "name": "index.css",
+          "bytes": 1384,
+          "sha256": "b476c874a0f53b9007fb5f450cf2ebf66c091f2c7be3a1997cca376c28c8f1f0"
+        },
+        {
+          "name": ".clippy/vfs-manifest.json",
+          "bytes": 798,
+          "sha256": "b7d5934fde98f4e3a47a38913d1140d7feec60475ef9568fdbf2a8f2f2a37b26"
+        }
+      ]
+    },
+    {
+      "file": "Keralab+Workspace (3).tar.gz",
+      "sha256": "ce916ca29269da0b2e4c6714fe673775df19ec08166d38728f4b8ae4e9c39880",
+      "members": [
+        {
+          "name": "App.tsx",
+          "bytes": 267204,
+          "sha256": "f2b05eadb702d14d6c90f0501992374fd6eaaff76f4d565aeff53180e5744867"
+        },
+        {
+          "name": "index.css",
+          "bytes": 2062,
+          "sha256": "b39b86f136ee3688d7d13360c832ccc070d74df8d62ef70bd919c75e53b9c56e"
+        },
+        {
+          "name": ".clippy/vfs-manifest.json",
+          "bytes": 316,
+          "sha256": "269978508b2c7b1de24acd78bcd50a6ef9f13db273f29fe9de489d8796d61533"
+        }
+      ]
+    },
+    {
+      "file": "Keralab+Workspace.tar.gz",
+      "sha256": "037ea80af1fe902aed5d4c244e55f5bf665705e4d8c728749c875e64889db22e",
+      "members": [
+        {
+          "name": "App.tsx",
+          "bytes": 144139,
+          "sha256": "5118ffadd5648e2fbdd27a0ac380a9be62a24fcc14d2cf3023a6ba7e6b4430df"
+        },
+        {
+          "name": "index.css",
+          "bytes": 1384,
+          "sha256": "b476c874a0f53b9007fb5f450cf2ebf66c091f2c7be3a1997cca376c28c8f1f0"
+        },
+        {
+          "name": ".clippy/vfs-manifest.json",
+          "bytes": 316,
+          "sha256": "269978508b2c7b1de24acd78bcd50a6ef9f13db273f29fe9de489d8796d61533"
+        }
+      ]
+    },
+    {
+      "file": "App.tsx",
+      "sha256": "bc3a74aae0b4ba15fdd9b2b4eff3c3d81d2872867ea6e40c70abb918adcd78f5",
+      "bytes": 266801
+    },
+    {
+      "file": "index.css",
+      "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b",
+      "bytes": 1472
+    },
+    {
+      "file": "keralab_workspace.html",
+      "sha256": "80dfa1e4e35ab7b23f481170f0bc4ca2358cd30fa01ac883624fe42b075915df",
+      "bytes": 77909
+    },
+    {
+      "file": "Pasted text(20261219-050436).txt",
+      "sha256": "4186f86213c280997f033ed8b10f43301193dac8089060d5b8f617ecaba06998",
+      "bytes": 80217
+    },
+    {
+      "file": "Keralab+Malayalam+Workspace.tar.gz",
+      "sha256": "fa1649beb978d9d31162739092806c0732228b59a3aff49c6a6c86e8bbfd8008",
+      "members": [
+        {
+          "name": "App.tsx",
+          "bytes": 91,
+          "sha256": "6666ec62d5f27a3a9d0bbbf812e83904595ad8dccd1b289d46dfff0c473bbd6a"
+        },
+        {
+          "name": "assets/3af1d2263a6ad96c-index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "assets/3eb76f2a9cc614eb-35bcb4f852bfc8c8-moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "assets/837fb2483593e0be-0f1a4e161b0bf3ad-App.tsx",
+          "bytes": 377845,
+          "sha256": "c2c201dd33898dc705b7486c4ccd6b64b3fe808418b6b5d6a41ff6043ce04759"
+        },
+        {
+          "name": "index.css",
+          "bytes": 1616,
+          "sha256": "ed423525ec253b308653b770d46c0faac226ffb9ae812651bc94323b48aa4f9b"
+        },
+        {
+          "name": ".clippy/vfs-manifest.json",
+          "bytes": 6937,
+          "sha256": "0de90f456cde1fbcaa4ed08a5aa774e43ca41f0c6fe239f6880596a4889f6c29"
+        }
+      ]
+    },
+    {
+      "file": "Archive.zip",
+      "sha256": "ca3005d69f333e4f55b6efd2c556d72723ca5e5ed49df4fc6734b65f97126eb6",
+      "members": [
+        {
+          "name": "0f1a4e161b0bf3ad-App.tsx",
+          "bytes": 310572,
+          "sha256": "30fffb148dff0ac7e39664d6ee00095a8f02cd16831ee7d8ff8886a7f358c7a3"
+        },
+        {
+          "name": "837fb2483593e0be-0f1a4e161b0bf3ad-App.tsx",
+          "bytes": 377845,
+          "sha256": "c2c201dd33898dc705b7486c4ccd6b64b3fe808418b6b5d6a41ff6043ce04759"
+        },
+        {
+          "name": "App.tsx copy",
+          "bytes": 266801,
+          "sha256": "bc3a74aae0b4ba15fdd9b2b4eff3c3d81d2872867ea6e40c70abb918adcd78f5"
+        },
+        {
+          "name": "App.tsx copy 5",
+          "bytes": 186362,
+          "sha256": "eb38df1f8add6b0500a061ba65440bee1b9af63aa33aad29aa395fd110447ef7"
+        },
+        {
+          "name": "3eb76f2a9cc614eb-35bcb4f852bfc8c8-moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "35bcb4f852bfc8c8-moats-50.json",
+          "bytes": 21895,
+          "sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+        },
+        {
+          "name": "App.tsx copy 2",
+          "bytes": 47341,
+          "sha256": "59f873a2753a33f1e992a13e2d3558f81e40440a3df3e9bed81e57b584c4f3b8"
+        },
+        {
+          "name": "App.tsx copy 3",
+          "bytes": 54207,
+          "sha256": "ea28cafa0e28f9dde824f8ec42d3f9f9fdd387e0685951ea5f674b687d470bc5"
+        },
+        {
+          "name": "App.tsx copy 4",
+          "bytes": 47407,
+          "sha256": "fdfa0919aa67be79d25b92abe9bddc2fc42abd10fabc037413ceee49bbfb9aaa"
+        },
+        {
+          "name": "3af1d2263a6ad96c-index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "25a66c34fce9b198-index.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "index copy 2.css",
+          "bytes": 1870,
+          "sha256": "8d68744aa1d4b535069479a6acdeeeda5cd9f5e2b54e2c24fec38b92e6a6bc24"
+        },
+        {
+          "name": "index copy 3.css",
+          "bytes": 1619,
+          "sha256": "bf296a46095078ac6712e8f5ddf4679094e1cdc026ca3b2b1a53ecf24785c265"
+        },
+        {
+          "name": "index copy 4.css",
+          "bytes": 3607,
+          "sha256": "64553ed034e59b1386e893daabf50da710b5e8d5158173b9ce8eed0e1d1e68c7"
+        },
+        {
+          "name": "index copy 5.css",
+          "bytes": 1384,
+          "sha256": "b476c874a0f53b9007fb5f450cf2ebf66c091f2c7be3a1997cca376c28c8f1f0"
+        },
+        {
+          "name": "index copy 6.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "index copy.css",
+          "bytes": 1472,
+          "sha256": "8f63bd438236fa8c81c33da1f7d62fe59722eb133bb106a1236ccfd8de39cf5b"
+        },
+        {
+          "name": "index.css",
+          "bytes": 1616,
+          "sha256": "ed423525ec253b308653b770d46c0faac226ffb9ae812651bc94323b48aa4f9b"
+        },
+        {
+          "name": "App.tsx",
+          "bytes": 91,
+          "sha256": "6666ec62d5f27a3a9d0bbbf812e83904595ad8dccd1b289d46dfff0c473bbd6a"
+        },
+        {
+          "name": "App.tsx copy 6",
+          "bytes": 74,
+          "sha256": "6d7624a0e9b4886f695c55c8b2a9bc62f22bb3277371e03f651bcb9ee3e3074f"
+        }
+      ]
+    }
+  ],
+  "integration": "All archive versions inspected; newest Malayalam Workspace and Archive.zip have identical latest asset content. Design and workflows adapted; absent records API, assistantReply, simulated Python transpiler, authored rankings/model results and unverified data not deployed. Latest proposed moat data preserved verbatim separately and attached to each matching ID."
+}

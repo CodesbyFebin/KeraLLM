@@ -18,3 +18,13 @@ reports/
 
 apps/web/public/studio/
 apps/web/test-results/
+!training/v3/benchmarks/kerabench/data/
+!training/v3/benchmarks/kerabench/data/*.jsonl
+!training/v3/benchmarks/kerabench/data/README.md
+training/v3/datasets/raw/
+training/v3/datasets/processed/**/*.parquet
+training/v3/tokenizer/trained/*.json
+training/v3/tokenizer/baselines/*.json
+training/v3/tokenizer/data/
+
+apps/web/public/kerallm-sw.js

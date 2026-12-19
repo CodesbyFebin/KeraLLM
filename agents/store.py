@@ -52,6 +52,8 @@ class Store:
                 "CREATE TABLE IF NOT EXISTS feedback (id TEXT PRIMARY KEY, message_id TEXT NOT NULL REFERENCES messages(id) ON DELETE CASCADE, rating INTEGER NOT NULL CHECK(rating IN (-1,1)), category TEXT NOT NULL, note TEXT NOT NULL, created DOUBLE PRECISION NOT NULL)",
                 "CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, owner TEXT NOT NULL, kind TEXT NOT NULL, state TEXT NOT NULL, path TEXT, created DOUBLE PRECISION NOT NULL)",
                 "CREATE TABLE IF NOT EXISTS limits (owner TEXT NOT NULL, bucket INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(owner,bucket))",
+                "CREATE TABLE IF NOT EXISTS document_jobs (id TEXT PRIMARY KEY, owner TEXT NOT NULL, operation TEXT NOT NULL, upstream TEXT NOT NULL, digest TEXT NOT NULL, mime TEXT NOT NULL, name TEXT NOT NULL, created DOUBLE PRECISION NOT NULL)",
+                "CREATE INDEX IF NOT EXISTS document_jobs_owner ON document_jobs(owner,created)",
                 "CREATE INDEX IF NOT EXISTS sessions_owner ON sessions(owner,created)",
                 "CREATE INDEX IF NOT EXISTS messages_session ON messages(session_id,created)",
             ):

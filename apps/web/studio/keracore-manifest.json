@@ -1,0 +1,66 @@
+{
+  "archive": "KeraLLM-master-50mb.zip",
+  "bytes": 55925328,
+  "sha256": "b9ffa855479c30b18fd3b888a48b51493a2ac2ad4d8b388c61ef86d50c7fb3e1",
+  "files": {
+    "config.json": {
+      "offset": 32488278,
+      "compressed": 241,
+      "bytes": 383,
+      "sha256": "ae4bcd0cd17a05eae8f8e9892756b1723bc0147e95b52f995e69b8ee5cc6aa22"
+    },
+    "vocab.json": {
+      "offset": 55806869,
+      "compressed": 33453,
+      "bytes": 229009,
+      "sha256": "d98378bbe81e5f73cfe1be1a1cf0178e9ca5a75dc0823b5e6acf2399bd7d9afe"
+    },
+    "emb.f32": {
+      "offset": 32488587,
+      "compressed": 23318211,
+      "bytes": 25165824,
+      "sha256": "b070588d5a38d59032e9564dbcfc63bae5b408fbe496fe74e07e69a332829c9f"
+    },
+    "W1.f32": {
+      "offset": 5528996,
+      "compressed": 3888428,
+      "bytes": 4194304,
+      "sha256": "d470a1232258a1c5208eed50954fe6435b836c82b6cbe6158ad0888362de2c41"
+    },
+    "b1.f32": {
+      "offset": 32462235,
+      "compressed": 3792,
+      "bytes": 4096,
+      "sha256": "525b911588f52a0c0fafa62126498bb0a79f007511c6f5e4724c51bcc7e5b7b1"
+    },
+    "W2.f32": {
+      "offset": 9417491,
+      "compressed": 23044677,
+      "bytes": 25165824,
+      "sha256": "d4af52abc5057323d13e0f37282b2e7ec01400298388ef8c0d04bb536dddded9"
+    },
+    "b2.f32": {
+      "offset": 32466094,
+      "compressed": 22112,
+      "bytes": 24576,
+      "sha256": "0d0b5369d52012dd72f8865269d864a431406caae8f0049fe089dd012a2622d1"
+    }
+  },
+  "config": {
+    "model": "KeraCore",
+    "architecture": "context-mean embedding LM",
+    "vocab_size": 6144,
+    "dim": 1024,
+    "hidden": 1024,
+    "context": 4,
+    "params": 13638656,
+    "train_examples": 313917,
+    "steps": 800,
+    "batch": 192,
+    "loss_first_100": 3.94828884601593,
+    "loss_last_100": 2.6690860307216644,
+    "corpus": "synthetic_template_v1",
+    "sentences": 180000,
+    "tokens": 1569590
+  }
+}

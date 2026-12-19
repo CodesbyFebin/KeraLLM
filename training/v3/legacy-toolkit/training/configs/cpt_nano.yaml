@@ -1,0 +1,52 @@
+# KeraLLM Nano — continued pretraining of Qwen3-0.6B on Malayalam.
+# Target: the browser tier. 0.6B keeps the MLC/WebGPU export at ~335 MB q4f16.
+#
+#   python training/pretrain/cpt.py --config training/configs/cpt_nano.yaml --dry-run
+#   torchrun --nproc_per_node=4 training/pretrain/cpt.py --config ... --run
+
+name: kerallm-nano-cpt
+
+model:
+  base: Qwen/Qwen3-0.6B
+  params_billions: 0.6
+  layers: 28
+  hidden_size: 1024
+  # 151936 base vocab + the Malayalam additions from tokenizer/expand_tokenizer.py
+  tokenizer: tokenizer/expanded/tokenizer.json
+  trust_remote_code: false
+
+data:
+  train_file: datasets/build/train.jsonl
+  valid_file: datasets/build/valid.jsonl
+  text_field: text
+  packing: true            # concatenate to seq_len; no padding waste
+  shuffle_buffer: 10000
+  num_workers: 8
+
+train:
+  mode: full_bf16_adamw
+  precision: bf16
+  seq_len: 4096
+  micro_batch_size: 8
+  grad_accum_steps: 4
+  target_tokens: 2_000_000_000     # ~2B tokens; 1-3B is the usual range for a vocab change
+  learning_rate: 1.0e-4            # new embedding rows need a real LR, not 1e-6
+  lr_schedule: cosine
+  warmup_ratio: 0.03
+  weight_decay: 0.1
+  max_grad_norm: 1.0
+  # ASSUMPTION, not a measurement: 0.6B, 4k ctx, flash-attn on one A100 80GB.
+  # Measure it with one step before you trust the GPU-hour total.
+  assumed_tokens_per_second_per_gpu: 25000
+  save_steps: 1000
+  eval_steps: 500
+  logging_steps: 10
+
+hardware:
+  gpus: 4
+  vram_gb: 80
+  deepspeed: training/deepspeed_zero2.json
+
+output:
+  dir: runs/nano-cpt
+  push_to_hub: false

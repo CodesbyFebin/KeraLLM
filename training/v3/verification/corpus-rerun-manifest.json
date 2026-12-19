@@ -1,0 +1,79 @@
+{
+  "dataset": "kerallm-ml-clean",
+  "version": "v1",
+  "generated_at": "2026-12-19T03:55:04Z",
+  "source": {
+    "ml.wikipedia.org": {
+      "license": "CC BY-SA 4.0",
+      "fetched_via": "MediaWiki API (action=query, prop=extracts)",
+      "provenance_fields": [
+        "url",
+        "revision_id",
+        "revision_ts"
+      ]
+    }
+  },
+  "pipeline": {
+    "stages": [
+      "nfc_normalize",
+      "lid_classify",
+      "exact_dedup",
+      "minhash_lsh_dedup",
+      "pii_scrub",
+      "quality_filter"
+    ],
+    "params": {
+      "lid_thresholds": {
+        "ml_min": 0.3,
+        "en_min": 0.3,
+        "mixed_en": 0.25
+      },
+      "minhash": {
+        "ngram": 5,
+        "perms": 128,
+        "bands": 16,
+        "rows": 8,
+        "hash": "blake2b-64",
+        "confirmed_jaccard": 0.85
+      },
+      "pii": [
+        "email",
+        "phone_in",
+        "aadhaar",
+        "long_digits"
+      ],
+      "quality": {
+        "max_symbol_ratio": 0.1,
+        "max_line_rep": 0.4,
+        "max_word_rep": 0.2,
+        "min_chars": 300,
+        "max_chars": 400000
+      }
+    }
+  },
+  "stage_yields": {
+    "raw": 322,
+    "after_nfc": 322,
+    "after_lid": 321,
+    "lid_distribution": {
+      "ml": 311,
+      "mixed_ml_en": 10,
+      "low_signal": 1
+    },
+    "after_exact_dedup": 321,
+    "after_near_dedup": 321,
+    "after_pii": 321,
+    "pii_documents_touched": 10,
+    "pii_removals": {
+      "long_digits": 15
+    },
+    "after_quality": 321,
+    "quality_flag_distribution": {}
+  },
+  "final_stats": {
+    "documents": 321,
+    "total_characters": 1863266,
+    "total_tokens_est": 443634,
+    "avg_chars_per_doc": 5804
+  }
+}

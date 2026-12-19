@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test';
+import {tableFromIPC} from 'apache-arrow';
+test('DuckDB WASM queries imported Malayalam data, exports real Arrow, blocks external access and reruns offline',async({page,context})=>{
+ const external=[];context.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4173/')&&!r.url().startsWith('blob:'))external.push(r.url());});
+ await page.goto('/studio/index.html#lab');
+ await page.evaluate(()=>navigator.serviceWorker.ready);
+ await page.locator('#datasetInput').setInputFiles({name:'local.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([{district:'കൊച്ചി',n:7},{district:'കൊച്ചി',n:35},{district:'തിരുവനന്തപുരം',n:4}]))});
+ await expect(page.locator('#labDataset')).toContainText('3 rows');
+ await page.locator('#sqlQuery').fill('SELECT district, sum(n) AS total FROM dataset GROUP BY district ORDER BY total DESC');
+ await page.locator('#sqlRun').click();
+ await expect(page.locator('#sqlStatus')).toContainText('2 result rows',{timeout:90000});
+ expect(JSON.parse(await page.locator('#sqlOutput').textContent())).toEqual([{district:'കൊച്ചി',total:42},{district:'തിരുവനന്തപുരം',total:4}]);
+ const downloadPromise=page.waitForEvent('download');await page.locator('#sqlArrow').click();
+ const d=await downloadPromise,stream=await d.createReadStream();const chunks=[];for await(const chunk of stream)chunks.push(chunk);
+ const table=tableFromIPC(Buffer.concat(chunks));
+ expect(table.numRows).toBe(2);expect(table.getChild('total').get(0)).toBe(42);
+ await page.locator('#sqlQuery').fill("SELECT * FROM read_csv_auto('https://example.invalid/private.csv')");
+ await page.locator('#sqlRun').click();await expect(page.locator('#sqlStatus')).toContainText('SQL failed',{timeout:90000});
+ expect(await page.locator('#sqlStatus').textContent()).toMatch(/permission|disabled|external access|not allowed/i);
+ expect(external).toEqual([]);
+ await context.setOffline(true);await page.reload();await expect(page.locator('#labDataset')).toContainText('3 rows');
+ await page.locator('#sqlQuery').fill('SELECT count(*) AS n FROM dataset');
+ await page.locator('#sqlRun').click();await expect(page.locator('#sqlStatus')).toContainText('1 result rows',{timeout:90000});
+ expect(JSON.parse(await page.locator('#sqlOutput').textContent())).toEqual([{n:'3'}]);
+ await page.locator('#sqlQuery').fill('SELECT * FROM dataset; DROP TABLE dataset');
+ await page.locator('#sqlRun').click();await expect(page.locator('#sqlStatus')).toContainText('one SELECT');
+});

@@ -1,0 +1,147 @@
+{
+  "archives": [
+    {
+      "file": "KeraLLM-master-50mb.zip",
+      "bytes": 55925328,
+      "sha256": "b9ffa855479c30b18fd3b888a48b51493a2ac2ad4d8b388c61ef86d50c7fb3e1",
+      "member_count": 160,
+      "members_file": "latest-master-members-1.json"
+    },
+    {
+      "file": "KeraLLM-FINAL-FULLSTACK-30MB-MASTER.zip",
+      "bytes": 30173259,
+      "sha256": "19e397157ec984e49e538e7ddaae1b25a699aebcf199ffdbfe03d282e25e7e1f",
+      "member_count": 400,
+      "members_file": "latest-master-members-2.json"
+    },
+    {
+      "file": "kerallm-master (1).zip",
+      "bytes": 11158653,
+      "sha256": "e8fc3bc494e8654da1a63440ac1b6f433ead24c9f1b425bfcc52400ab61c0a27",
+      "member_count": 196,
+      "members_file": "latest-master-members-3.json"
+    },
+    {
+      "file": "kerallm-master (2).zip",
+      "bytes": 11158983,
+      "sha256": "4c7bccfed8a688be2c073d28dfca55239482cb767d965a9ffcbb92e2760ada3f",
+      "member_count": 196,
+      "members_file": "latest-master-members-4.json"
+    }
+  ],
+  "master_variant_changes": [
+    "kerallm-master/apps/master/public/assets/index.css",
+    "kerallm-master/apps/master/src/index.css"
+  ],
+  "data_summaries": [
+    {
+      "archive": "KeraLLM-master-50mb.zip",
+      "path": "data/corpus/malayalam_synthetic.jsonl",
+      "rows": 180000,
+      "distinct_content": 130742,
+      "content_keys": [
+        "text"
+      ],
+      "sources": {
+        "synthetic_template_v1": 180000
+      }
+    },
+    {
+      "archive": "KeraLLM-master-50mb.zip",
+      "path": "data/corpus/dialogues.jsonl",
+      "rows": 20000,
+      "distinct_content": 5,
+      "content_keys": [
+        "user",
+        "assistant"
+      ],
+      "sources": {
+        "synthetic_template_v1": 20000
+      }
+    },
+    {
+      "archive": "KeraLLM-master-50mb.zip",
+      "path": "data/corpus/manglish_pairs.jsonl",
+      "rows": 20000,
+      "distinct_content": 10,
+      "content_keys": [
+        "manglish",
+        "malayalam"
+      ],
+      "sources": {
+        "synthetic_template_v1": 20000
+      }
+    },
+    {
+      "archive": "KeraLLM-FINAL-FULLSTACK-30MB-MASTER.zip",
+      "path": "data/benchmark/bench-ml.jsonl",
+      "rows": 1540,
+      "distinct_content": 110,
+      "content_keys": [
+        "question",
+        "gold"
+      ],
+      "sources": {
+        "synthetic-seed-v1": 1540
+      }
+    },
+    {
+      "archive": "KeraLLM-FINAL-FULLSTACK-30MB-MASTER.zip",
+      "path": "data/lexicon/lexicon.jsonl",
+      "rows": 110,
+      "distinct_content": 110,
+      "content_keys": [
+        "malayalam",
+        "manglish",
+        "english"
+      ],
+      "sources": {
+        "synthetic-seed-v1": 110
+      }
+    },
+    {
+      "archive": "KeraLLM-FINAL-FULLSTACK-30MB-MASTER.zip",
+      "path": "data/templates/workflow-templates.jsonl",
+      "rows": 3000,
+      "distinct_content": 1902,
+      "content_keys": [
+        "prompt",
+        "template"
+      ],
+      "sources": {
+        "synthetic-seed-v1": 3000
+      }
+    },
+    {
+      "archive": "KeraLLM-FINAL-FULLSTACK-30MB-MASTER.zip",
+      "path": "data/instructions/instructions-ml.jsonl",
+      "rows": 6000,
+      "distinct_content": 6000,
+      "content_keys": [
+        "style",
+        "instruction",
+        "response",
+        "review_status"
+      ],
+      "sources": {
+        "synthetic-seed-v1": 6000
+      }
+    },
+    {
+      "archive": "KeraLLM-FINAL-FULLSTACK-30MB-MASTER.zip",
+      "path": "data/dialect/dialect-seed.jsonl",
+      "rows": 1100,
+      "distinct_content": 1100,
+      "content_keys": [
+        "note",
+        "malayalam",
+        "manglish",
+        "english",
+        "consent"
+      ],
+      "sources": {
+        "synthetic-seed-v1": 1100
+      }
+    }
+  ]
+}

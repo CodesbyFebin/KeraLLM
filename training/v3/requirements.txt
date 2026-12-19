@@ -1,0 +1,7 @@
+pyarrow>=19,<25
+tokenizers>=0.21,<1
+PyYAML>=6,<7
+polars==1.38.1
+safetensors==0.7.0
+numpy>=1.26,<3
+indic-shift==1.0.0

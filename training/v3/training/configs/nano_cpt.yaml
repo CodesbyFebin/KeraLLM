@@ -1,0 +1,86 @@
+# KeraLLM training configuration — Nano (0.6B) continued pretraining
+# STATUS: PROPOSED CONFIG — not yet executed. Requires GPU infrastructure.
+# Target: browser WebLLM (see models/nano/README.md for the artifact contract).
+#
+# Base model candidates (verify licenses before use):
+#   Qwen/Qwen2.5-0.5B-Instruct (Apache-2.0) — multilingual base with Malayalam exposure
+#   HuggingFaceTB/SmolLM2-1.7B (Apache-2.0) — if stepping up to Mini directly
+
+run_name: kerallm-nano-cpt-v1
+output_dir: ./runs/kerallm-nano-cpt-v1
+
+model:
+  base: Qwen/Qwen2.5-0.5B-Instruct
+  dtype: bfloat16
+  attn_implementation: flash_attention_2   # falls back to sdpa on unsupported GPUs
+
+dataset:
+  train:
+    - path: datasets/processed/v1/ml_clean.parquet
+      type: parquet
+      text_field: text
+      weight: 1.0
+  # placeholder targets for roadmap scales — registry.yaml tracks provenance
+  # - path: datasets/processed/v2/fineweb-edu-ml.parquet
+  # - path: datasets/processed/v2/indiccorpv2-ml.parquet
+  eval_split: 0.005
+  packing: true
+  max_seq_len: 4096
+  preprocessing_num_proc: 32
+
+tokenizer:
+  # Phase 1: ship with the base model's tokenizer (measured: ~2-3 tok/word on Malayalam).
+  # Phase 2 (after vocab expansion study): tokenizer/trained/kerallm-bpe-32k.json
+  # NOTE: switching tokenizer requires re-training embeddings; see docs/tokenizer-migration.md
+  path: null   # null = use base model tokenizer
+  train_embeddings_only_on_switch: true
+
+training:
+  # 0.6B full fine-tune on a single 80GB GPU; 3 epochs over ~1B Malayalam tokens
+  num_train_epochs: 3
+  per_device_train_batch_size: 8
+  gradient_accumulation_steps: 16       # effective batch 128 seqs * 4096 tokens
+  learning_rate: 2.0e-5                 # low LR for CPT on a small model
+  lr_scheduler_type: cosine
+  warmup_ratio: 0.03
+  weight_decay: 0.1
+  max_grad_norm: 1.0
+  adam_beta2: 0.95
+  logging_steps: 10
+  save_steps: 500
+  save_total_limit: 3
+  eval_steps: 500
+  bf16: true
+  gradient_checkpointing: true
+  dataloader_num_workers: 4
+  report_to: mlflow
+  mlflow_experiment_name: kerallm-cpt
+
+fsdp:
+  # single-GPU is enough for 0.6B full FT; FSDP block kept for multi-GPU scale-up
+  enabled: false
+  # multi-GPU (e.g. 4x A100):
+  # enabled: true
+  # sharding_strategy: FULL_SHARD
+  # cpu_offload: false
+  # auto_wrap_policy: TRANSFORMER_BASED_WRAP
+
+deepspeed: null   # use training/configs/deepspeed_zero2.json for multi-node
+
+hardware:
+  # estimated with 0.6B full FT, bf16, grad ckpt: ~24GB — one A100/40GB or L4/48GB
+  gpu_hours_estimate_per_billion_tokens: 55   # to be calibrated on first run
+  recommended: 1x A100-80GB or equivalent
+
+evaluation:
+  benchmarks:
+    - kerabench/read_comprehension
+    - kerabench/translation_ml_en
+    - kerabench/cultural_knowledge
+    - kerabench/tokenizer_efficiency
+  eval_harness: lm-evaluation-harness   # custom tasks in benchmarks/kerabench/harness/
+
+artifacts:
+  # deliverables after training + quantization stages
+  formats: [safetensors, gguf, mlc]   # gguf: Q4_K_M default, Q8_0 alt (quantization/gguf/)
+  webllm_model_id_prefix: KeraLLM-Nano-q4f16_1-MLC

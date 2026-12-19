@@ -1,6 +1,17 @@
+import {compileKeraCore} from './compile-keracore.mjs';
+import {workerSource} from './worker-source.mjs';
 import {readdir,copyFile,mkdir,writeFile,readFile} from 'node:fs/promises';import {resolve,dirname} from 'node:path';import {createRequire} from 'node:module';import {createHash} from 'node:crypto';
 const req=createRequire(import.meta.url);const tr=createRequire(req.resolve('@huggingface/transformers'));const ort=dirname(tr.resolve('onnxruntime-web'));const dist=resolve('public/studio');await mkdir(resolve(dist,'ort'),{recursive:true});
 for(const f of await readdir(ort))if(/^ort-wasm-simd-threaded.*\.(wasm|mjs)$/.test(f))await copyFile(resolve(ort,f),resolve(dist,'ort',f));
+const py=dirname(req.resolve('pyodide/package.json'));await mkdir(resolve(dist,'python'),{recursive:true});
+for(const f of ['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'])await copyFile(resolve(py,f),resolve(dist,'python',f));
+const sql=dirname(req.resolve('@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js'));await mkdir(resolve(dist,'duckdb'),{recursive:true});
+for(const f of ['duckdb-browser-eh.worker.js','duckdb-eh.wasm'])await copyFile(resolve(sql,f),resolve(dist,'duckdb',f));
 async function walk(dir,prefix=''){const entries=await readdir(dir,{withFileTypes:true});return (await Promise.all(entries.map(e=>e.isDirectory()?walk(resolve(dir,e.name),prefix+e.name+'/'):prefix+e.name))).flat();}
-const assets=(await walk(dist)).filter(p=>p!=='sw.js'&&!p.endsWith('.wasm')&&!p.startsWith('ort/'));const hash=createHash('sha256');for(const f of assets.sort())hash.update(await readFile(resolve(dist,f)));const version='kerallm-studio-'+hash.digest('hex').slice(0,16);
-await writeFile(resolve(dist,'sw.js'),`const CACHE=${JSON.stringify(version)},FILES=${JSON.stringify(assets.map(a=>'/studio/'+a))};self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('kerallm-studio-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith('/studio/')||e.request.headers.has('authorization'))return;e.respondWith(caches.open(CACHE).then(async c=>{const cached=await c.match(e.request);if(cached)return cached;const r=await fetch(e.request);if(r.ok&&(u.pathname.startsWith('/studio/assets/')||u.pathname.startsWith('/studio/ort/')))await c.put(e.request,r.clone());return r;}));});`);
+await writeFile(resolve(dist,'keracore.wasm'),await compileKeraCore());
+const assets=(await walk(dist)).filter(p=>p!=='sw.js'&&(!p.endsWith('.wasm')||p.startsWith('assets/wllama-')||p==='keracore.wasm')&&!p.startsWith('ort/')&&!p.startsWith('python/')&&!p.startsWith('duckdb/'));
+const rootFiles=['manifest.json','kerallm-192.png','kerallm-512.png','offline.html'];
+const hash=createHash('sha256');for(const f of assets.sort())hash.update(await readFile(resolve(dist,f)));for(const f of rootFiles)hash.update(await readFile(resolve('public',f)));hash.update(await readFile(resolve(py,'package.json')));for(const f of ['duckdb-browser-eh.worker.js','duckdb-eh.wasm'])hash.update(await readFile(resolve(dist,'duckdb',f)));hash.update(await readFile(new URL('./worker-source.mjs',import.meta.url)));
+await writeFile(resolve('public','kerallm-sw.js'),workerSource(hash.digest('hex').slice(0,16),[...rootFiles.map(f=>'/'+f),...assets.map(f=>'/studio/'+f)]));
+// Retire the legacy narrower worker; it must stop intercepting before the unified root scope controls Studio.
+await writeFile(resolve(dist,'sw.js'),"self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));self.addEventListener('activate',e=>e.waitUntil(self.registration.unregister()));");

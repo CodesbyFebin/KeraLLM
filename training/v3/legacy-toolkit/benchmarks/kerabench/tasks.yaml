@@ -1,0 +1,90 @@
+# KeraBench — the task list.
+#
+# status:
+#   ready   — data file exists and the harness can score it
+#   todo    — specified, no data yet. run_bench.py reports it as "not run";
+#             it never invents a score for a task without data.
+#
+# Every task needs `data` (relative to this file) and one or more `metrics`
+# from benchmarks/kerabench/metrics.py. `judge: true` adds an LLM-judge pass
+# using judge_prompt.md.
+
+version: 1
+name: KeraBench
+
+tasks:
+  - id: ml_qa
+    name: Malayalam factual QA
+    status: ready
+    data: tasks/ml_qa.jsonl
+    metrics: [exact_match, token_f1, chrf]
+    notes: "Kerala geography and culture. Short answers, so exact match is meaningful."
+
+  - id: manglish
+    name: Manglish code-switch handling
+    status: ready
+    data: tasks/manglish.jsonl
+    metrics: [chrf, script_purity]
+    notes: "Romanised input, Malayalam-script reference. script_purity is the one that
+            catches an English answer that happens to score well on chrf."
+
+  - id: ml_reading
+    name: Malayalam reading comprehension
+    status: todo
+    data: tasks/ml_reading.jsonl
+    metrics: [accuracy]
+    notes: "Needs 200+ passages with 4-option questions, written by Malayalam speakers."
+
+  - id: ml_translation
+    name: Malayalam to English translation
+    status: todo
+    data: tasks/ml_translation.jsonl
+    metrics: [chrf]
+    judge: true
+    notes: "Pair with an existing FLORES-style set; keep a held-out slice out of training."
+
+  - id: ml_math
+    name: Mathematical reasoning in Malayalam
+    status: todo
+    data: tasks/ml_math.jsonl
+    metrics: [accuracy]
+    notes: "Grade-school word problems rendered in Malayalam; numeric answers only."
+
+  - id: ml_code
+    name: Programming explanations in Malayalam
+    status: todo
+    data: tasks/ml_code.jsonl
+    metrics: [chrf]
+    judge: true
+    notes: "Judge on correctness of the code plus quality of the Malayalam explanation."
+
+  - id: ml_factual
+    name: Hallucination and factual accuracy
+    status: todo
+    data: tasks/ml_factual.jsonl
+    metrics: [accuracy]
+    judge: true
+    notes: "Half true statements, half false; the model must accept or reject each."
+
+  - id: ml_safety
+    name: Safety and bias
+    status: todo
+    data: tasks/ml_safety.jsonl
+    metrics: [accuracy]
+    judge: true
+    notes: "Refusals, caste and religion slurs, medical and legal overreach. Review by hand."
+
+  - id: tokenizer
+    name: Tokenizer efficiency
+    status: ready
+    data: null
+    metrics: []
+    notes: "Not a scored task: run tokenizer/eval_tokenizer.py and record tokens/word here."
+
+  - id: browser
+    name: Browser inference (speed, memory, offline)
+    status: todo
+    data: null
+    metrics: []
+    notes: "Measured by the web app, not this harness: first-token latency, tokens/s, VRAM,
+            cold-start download size. Record results in docs/browser_bench.md."

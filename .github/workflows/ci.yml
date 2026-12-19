@@ -10,6 +10,14 @@ on:
         description: Run real CPU model download and generation
         type: boolean
         default: false
+      live_gguf_download:
+        description: Download the pinned real GGUF and verify offline generation after reload
+        type: boolean
+        default: false
+      live_webgpu:
+        description: Run real WebLLM generation on a WebGPU-capable runner
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -47,11 +55,15 @@ jobs:
       - run: pnpm --filter @kerallm/web exec playwright install --with-deps chromium
       - run: pnpm --filter @kerallm/web test:browser
         env:
+          KERALLM_NEXT_BROWSER: '1'
           KERALLM_LIVE_BROWSER: ${{ inputs.live_browser && '1' || '0' }}
+          KERALLM_LIVE_GGUF_DOWNLOAD: ${{ inputs.live_gguf_download && '1' || '0' }}
+          KERALLM_LIVE_WEBGPU: ${{ inputs.live_webgpu && '1' || '0' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install -e .
+      - run: pnpm --filter @kerallm/web test:lab
       - run: python scripts/web_smoke.py
   python:
     runs-on: ubuntu-latest
@@ -90,9 +102,28 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
       - run: pip install -e '.[dev]'
       - run: ruff check agents inference training tests scripts
       - run: python -m compileall -q agents inference training scripts
+      - name: Install corpus and tokenizer test dependencies
+        run: pip install -r training/v3/requirements.txt
+      - name: Verify real data filters, offline scoring and tokenizer execution
+        run: |
+          cd training/v3
+          python datasets/validation/validate_fixtures.py
+          python benchmarks/kerabench/harness/eval.py --offline benchmarks/kerabench/results/example_predictions.jsonl
+          python benchmarks/kerabench/harness/metrics.py --self-test
+          python benchmarks/kerabench/harness/metrics.py --pred benchmarks/kerabench/results/example_predictions.jsonl --output benchmarks/kerabench/results/metrics_report.json
+          python test_evaluation.py
+          python export_registry.py
+          git diff --exit-code -- benchmarks/kerabench/results/offline_results.json benchmarks/kerabench/results/metrics_report.json ../../apps/web/studio/registry.json
+          python test_tokenizer.py
+          python test_corpus.py
+          python test_profiles.py
+          python tokenizer/test_indic_shift.py
+          python ../../scripts/check_upstream_audit.py
+
       - run: python -m unittest discover -s tests -v
         env:
           TEST_REDIS_URL: redis://localhost:6379/15

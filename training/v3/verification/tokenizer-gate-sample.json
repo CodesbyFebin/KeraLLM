@@ -1,0 +1,101 @@
+{
+  "corpus": "authored sample; not a proven independent held-out set",
+  "n_sentences": 26,
+  "special_tokens": false,
+  "thresholds": {
+    "acceptable": 0.5,
+    "moderate": 0.8
+  },
+  "results": [
+    {
+      "name": "Qwen2.5 0.5B",
+      "vocab_size": 151665,
+      "avg_tokens_per_sentence": 40.4,
+      "avg_tokens_per_char": 1.024,
+      "avg_tokens_per_word": 8.34,
+      "p50_tokens": 40,
+      "p95_tokens": 71,
+      "max_tokens": 73,
+      "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "origin_claim": "Qwen/Qwen2.5-0.5B-Instruct"
+    },
+    {
+      "name": "SmolLM2 360M",
+      "vocab_size": 49152,
+      "avg_tokens_per_sentence": 63.4,
+      "avg_tokens_per_char": 1.607,
+      "avg_tokens_per_word": 13.09,
+      "p50_tokens": 60,
+      "p95_tokens": 107,
+      "max_tokens": 122,
+      "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "origin_claim": "HuggingFaceTB/SmolLM2-360M-Instruct"
+    },
+    {
+      "name": "Llama 3.1 8B",
+      "vocab_size": 128256,
+      "avg_tokens_per_sentence": 49.5,
+      "avg_tokens_per_char": 1.253,
+      "avg_tokens_per_word": 10.21,
+      "p50_tokens": 46,
+      "p95_tokens": 90,
+      "max_tokens": 95,
+      "sha256": "76e48799b099d43365bd24ccd8ecc5aedac831718da780552f03b0a6eb4412aa",
+      "origin_claim": "meta-llama/Llama-3.1-8B via NousResearch mirror (ungated copy, same file)"
+    },
+    {
+      "name": "GPT-2 (baseline)",
+      "vocab_size": 50257,
+      "avg_tokens_per_sentence": 82.0,
+      "avg_tokens_per_char": 2.078,
+      "avg_tokens_per_word": 16.92,
+      "p50_tokens": 74,
+      "p95_tokens": 145,
+      "max_tokens": 163,
+      "sha256": "8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6",
+      "origin_claim": "openai-community/gpt2"
+    },
+    {
+      "name": "KeraLLM BPE 16k",
+      "vocab_size": 16000,
+      "avg_tokens_per_sentence": 10.9,
+      "avg_tokens_per_char": 0.277,
+      "avg_tokens_per_word": 2.25,
+      "p50_tokens": 9,
+      "p95_tokens": 25,
+      "max_tokens": 28,
+      "sha256": "31ac4163bb8a641e8e5ca6215850f608b7d6423e1c0a89448a50c467cc1c6542",
+      "origin_claim": "trained in-repo on ml_clean v1 (syllable-aware)"
+    },
+    {
+      "name": "KeraLLM BPE 32k",
+      "vocab_size": 32000,
+      "avg_tokens_per_sentence": 10.0,
+      "avg_tokens_per_char": 0.252,
+      "avg_tokens_per_word": 2.06,
+      "p50_tokens": 7,
+      "p95_tokens": 23,
+      "max_tokens": 26,
+      "sha256": "49a65ef9f7a2de8adae4e1283d011d5cff45c1e7bf8f15c04730c381d4f76b49",
+      "origin_claim": "trained in-repo on ml_clean v1 (syllable-aware)"
+    },
+    {
+      "name": "EN-only BPE 8k",
+      "vocab_size": 4116,
+      "avg_tokens_per_sentence": 84.5,
+      "avg_tokens_per_char": 2.14,
+      "avg_tokens_per_word": 17.43,
+      "p50_tokens": 82,
+      "p95_tokens": 145,
+      "max_tokens": 163,
+      "sha256": "2c3dc7b03adc94d47d1e2fca6d94c959af9958decb5bbf7ac94f05df688468cf",
+      "origin_claim": "trained in-repo on English lines (worst-case control)"
+    }
+  ],
+  "skipped": [
+    {
+      "name": "Qwen3 0.6B",
+      "reason": "artifact absent"
+    }
+  ]
+}

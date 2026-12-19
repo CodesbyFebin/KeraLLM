@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "status_meaning": {
+    "local-foundation": "A limited local implementation exists; the full feature is not delivered.",
+    "planned": "No implementation claimed for this feature.",
+    "partner-gated": "Requires authorized external partners or rights.",
+    "safeguard-gated": "Requires safety and privacy governance before collection or deployment.",
+    "infrastructure-gated": "Requires secure external infrastructure."
+  },
+  "features": [
+    {
+      "id": 1,
+      "group": "data",
+      "name": "Correction flywheel",
+      "status": "local-foundation",
+      "owner": "KeraLearn / KeraCreate / KeraVoice / KeraData",
+      "scope": "Local opt-in text pairs with export and revocation; no auto-capture or training admission.",
+      "release_gate": "Authenticated native review, consent validation, license review and deletion lineage before training."
+    },
+    {
+      "id": 2,
+      "group": "data",
+      "name": "Dialect atlas",
+      "status": "planned",
+      "owner": "KeraData",
+      "scope": "District and dialect coverage catalog with opt-in coarse geography.",
+      "release_gate": "Consented recordings, native annotation and minimum group sizes; never require precise location."
+    },
+    {
+      "id": 3,
+      "group": "data",
+      "name": "Manglish corpus",
+      "status": "local-foundation",
+      "owner": "KeraData / KeraLearn",
+      "scope": "Six imported unreviewed Manglish seed pairs, offline inspection and actual conservative known-word diagnostic; no acquired real corpus or training admission.",
+      "release_gate": "Native-reviewed, licensed consented corpus, dialect coverage and held-out quality evaluation."
+    },
+    {
+      "id": 4,
+      "group": "data",
+      "name": "Archive OCR exclusives",
+      "status": "partner-gated",
+      "owner": "KeraData / KeraLab",
+      "scope": "OCR ingestion with page-level provenance for manuscripts, newspapers and libraries.",
+      "release_gate": "Written digitization and AI-use rights, preservation workflow, OCR evaluation."
+    },
+    {
+      "id": 5,
+      "group": "data",
+      "name": "Form and exam corpus",
+      "status": "partner-gated",
+      "owner": "KeraData / KeraLearn",
+      "scope": "Versioned public forms, syllabus and PSC instruction data with citations.",
+      "release_gate": "Verify reuse rights, official source revisions and answer validity; exclude filled forms and personal records."
+    },
+    {
+      "id": 6,
+      "group": "data",
+      "name": "Kerala voice bank",
+      "status": "partner-gated",
+      "owner": "KeraVoice / KeraData",
+      "scope": "Opt-in voice collection with purpose and retention restrictions.",
+      "release_gate": "Verified adult speaker identity, recording and synthesis-specific rights, withdrawal and access controls."
+    },
+    {
+      "id": 7,
+      "group": "data",
+      "name": "Gulf code switching corpus",
+      "status": "partner-gated",
+      "owner": "KeraData",
+      "scope": "Malayalam mixed with English, Arabic and Hindi, collected voluntarily.",
+      "release_gate": "Cross-border collection governance, multilingual native review and speaker-held-out split."
+    },
+    {
+      "id": 8,
+      "group": "data",
+      "name": "Children reading corpus",
+      "status": "safeguard-gated",
+      "owner": "KeraLearn / KeraData",
+      "scope": "Separate safeguarded reading research protocol, not ordinary correction capture.",
+      "release_gate": "Independent ethics and child-safety review, guardian authorization and child assent, minimization and no default collection."
+    },
+    {
+      "id": 9,
+      "group": "data",
+      "name": "Elderly speech corpus",
+      "status": "safeguard-gated",
+      "owner": "KeraVoice / KeraData",
+      "scope": "Accessibility speech dataset with optional, consented variation.",
+      "release_gate": "Accessible informed consent, no health profiling, native review and restricted access."
+    },
+    {
+      "id": 10,
+      "group": "data",
+      "name": "Provenance and royalty ledger",
+      "status": "local-foundation",
+      "owner": "KeraData",
+      "scope": "Local correction consent receipts and source metadata; no payment claims.",
+      "release_gate": "Verified contributor identities, rights agreements, immutable payment accounting and revocation handling."
+    },
+    {
+      "id": 11,
+      "group": "language",
+      "name": "Chillu and conjunct engine",
+      "status": "planned",
+      "owner": "KeraLearn / SDK",
+      "scope": "Unicode-aware chillu, grapheme and conjunct normalization with display-preserving rules.",
+      "release_gate": "Native-reviewed fixtures, old encoding and canonical equivalence tests."
+    },
+    {
+      "id": 12,
+      "group": "language",
+      "name": "Morphology API",
+      "status": "planned",
+      "owner": "Language SDK / MCP",
+      "scope": "Sandhi and compound analysis with explicit ambiguity.",
+      "release_gate": "Linguistic gold set, versioned analyzer and evaluation by word class."
+    },
+    {
+      "id": 13,
+      "group": "language",
+      "name": "Dialect translator",
+      "status": "planned",
+      "owner": "KeraChat / KeraCreate",
+      "scope": "Dialect-to-dialect translation with glosses, no forced standardization.",
+      "release_gate": "Parallel dialect data and native reviewers across regions; semantic fidelity benchmark."
+    },
+    {
+      "id": 14,
+      "group": "language",
+      "name": "Manglish keyboard",
+      "status": "planned",
+      "owner": "Offline SDK",
+      "scope": "Local transliteration and opt-in personal prediction.",
+      "release_gate": "IME integration, keyboard-specific latency and no keystroke telemetry by default."
+    },
+    {
+      "id": 15,
+      "group": "language",
+      "name": "Grammar checker",
+      "status": "planned",
+      "owner": "KeraLearn / KeraCreate",
+      "scope": "Rule and model suggestions with explanation and opt-out.",
+      "release_gate": "Native-reviewed rules, precision and false-positive evaluation, no automatic rewrite."
+    },
+    {
+      "id": 16,
+      "group": "language",
+      "name": "Pronunciation scorer",
+      "status": "planned",
+      "owner": "KeraLearn / KeraVoice",
+      "scope": "Phoneme-level feedback calibrated to Malayalam varieties.",
+      "release_gate": "Authorized acoustic model, native ground truth, fair evaluation across dialects."
+    },
+    {
+      "id": 17,
+      "group": "language",
+      "name": "Old Malayalam translator",
+      "status": "partner-gated",
+      "owner": "KeraData / KeraChat",
+      "scope": "Classical text to contemporary Malayalam with uncertain readings marked.",
+      "release_gate": "Scholarly aligned corpus and review, archival usage rights."
+    },
+    {
+      "id": 18,
+      "group": "language",
+      "name": "Sign language layer",
+      "status": "partner-gated",
+      "owner": "KeraVoice / KeraLearn",
+      "scope": "Accessible captions and co-designed sign-language output.",
+      "release_gate": "Deaf community participation and sign-language experts; no claim that literal signing is translation."
+    },
+    {
+      "id": 19,
+      "group": "language",
+      "name": "Prosody dubbing",
+      "status": "partner-gated",
+      "owner": "KeraCreate / KeraVoice",
+      "scope": "Pause, timing and emotion control for authorized dubbing.",
+      "release_gate": "Consent for voice transformations and media rights; objective and listener evaluation."
+    },
+    {
+      "id": 20,
+      "group": "language",
+      "name": "Tokenizer standard",
+      "status": "local-foundation",
+      "owner": "KeraBench / KeraTrain",
+      "scope": "Existing real fragmentation report is a seed benchmark, not an industry standard.",
+      "release_gate": "Independent held-out corpus, published protocol and reproducible hardware/model/version records."
+    },
+    {
+      "id": 21,
+      "group": "distribution",
+      "name": "Panchayat OS",
+      "status": "partner-gated",
+      "owner": "KeraVoice / MCP",
+      "scope": "Official-source certificate guidance, grievance drafting and notice translation.",
+      "release_gate": "Signed authority integration, permissions, audit, accessibility and human approval of submissions."
+    },
+    {
+      "id": 22,
+      "group": "distribution",
+      "name": "Kudumbashree commerce",
+      "status": "partner-gated",
+      "owner": "KeraCommerce / MCP",
+      "scope": "Malayalam catalog, orders and bookkeeping for participating units.",
+      "release_gate": "Approved WhatsApp Business API or alternative, merchant consent, payment and account reconciliation."
+    },
+    {
+      "id": 23,
+      "group": "distribution",
+      "name": "Transport voice enquiry",
+      "status": "partner-gated",
+      "owner": "KeraVoice / MCP",
+      "scope": "Voice enquiry with current route data, disruptions and supported ticketing.",
+      "release_gate": "Official transit feeds, freshness checks, accessibility and authorized ticket integrations."
+    },
+    {
+      "id": 24,
+      "group": "distribution",
+      "name": "Malayalam medium tutor",
+      "status": "local-foundation",
+      "owner": "KeraLearn",
+      "scope": "Existing offline language lessons and quizzes; syllabus-mapped full tutor remains planned.",
+      "release_gate": "Textbook reuse rights, educator review, age-appropriate assessment, curriculum versioning."
+    },
+    {
+      "id": 25,
+      "group": "distribution",
+      "name": "Health centre intake",
+      "status": "safeguard-gated",
+      "owner": "KeraVoice / MCP",
+      "scope": "Staff-reviewed intake and referral summary, never autonomous diagnosis.",
+      "release_gate": "Clinical governance, patient consent, secure deployment, clinical accuracy and safety testing."
+    },
+    {
+      "id": 26,
+      "group": "distribution",
+      "name": "Gulf family OS",
+      "status": "planned",
+      "owner": "KeraVoice / KeraChat",
+      "scope": "Family updates and authorized document coordination.",
+      "release_gate": "Family role permissions, secure sharing and verified payments only via authorized provider."
+    },
+    {
+      "id": 27,
+      "group": "distribution",
+      "name": "Festival and pilgrim guide",
+      "status": "partner-gated",
+      "owner": "KeraVoice / MCP",
+      "scope": "Official multilingual notices, wayfinding and crowd information.",
+      "release_gate": "Verified live authority feeds, emergency escalation and freshness; no invented safety advice."
+    },
+    {
+      "id": 28,
+      "group": "distribution",
+      "name": "Startup support widget",
+      "status": "planned",
+      "owner": "Agent SDK",
+      "scope": "Embeddable Malayalam support with knowledge-base grounding.",
+      "release_gate": "Tenant isolation, configurable consent and escalation, live customer deployment."
+    },
+    {
+      "id": 29,
+      "group": "distribution",
+      "name": "Library audio network",
+      "status": "partner-gated",
+      "owner": "KeraVoice / KeraData",
+      "scope": "Licensed library digitization and accessible audio catalog.",
+      "release_gate": "Library/publisher agreements, rights enforcement and accessible listening."
+    },
+    {
+      "id": 30,
+      "group": "distribution",
+      "name": "Local shop voice billing",
+      "status": "planned",
+      "owner": "KeraCommerce / KeraVoice",
+      "scope": "Voice-assisted POS with confirm-before-commit ledger actions.",
+      "release_gate": "Real merchant workflow testing, transactional ledger, tax rules and reconciliation."
+    },
+    {
+      "id": 31,
+      "group": "creator",
+      "name": "Reel factory",
+      "status": "planned",
+      "owner": "KeraCreate",
+      "scope": "Script, voice and caption workflow with rights-cleared audio.",
+      "release_gate": "Licensed media and real render/export pipeline, consented voices."
+    },
+    {
+      "id": 32,
+      "group": "creator",
+      "name": "Cinema dubbing pipeline",
+      "status": "partner-gated",
+      "owner": "KeraCreate / KeraVoice",
+      "scope": "Rights-cleared dubbing into Indic languages and Arabic.",
+      "release_gate": "Studio contracts, performer consent, alignment and expert quality review."
+    },
+    {
+      "id": 33,
+      "group": "creator",
+      "name": "Slang trend radar",
+      "status": "partner-gated",
+      "owner": "KeraData / KeraCreate",
+      "scope": "Aggregated district-level phrase trends and approved templates.",
+      "release_gate": "Permitted sources, no covert profiling or scraping, minimum cohort sizes."
+    },
+    {
+      "id": 34,
+      "group": "creator",
+      "name": "Podcast network",
+      "status": "planned",
+      "owner": "KeraCreate",
+      "scope": "Podcast publishing, real analytics and opt-in ads.",
+      "release_gate": "Storage/CDN, moderation, ad agreements and accurate metrics."
+    },
+    {
+      "id": 35,
+      "group": "creator",
+      "name": "Audiobook studio",
+      "status": "partner-gated",
+      "owner": "KeraCreate / KeraVoice",
+      "scope": "Author-approved narration and royalty tracking.",
+      "release_gate": "Publication and voice-specific rights, accessible output and real payouts."
+    },
+    {
+      "id": 36,
+      "group": "creator",
+      "name": "Event video templates",
+      "status": "planned",
+      "owner": "KeraCreate",
+      "scope": "Regional narration and editable video templates.",
+      "release_gate": "Authorized user media and voice, export pipeline and private-by-default storage."
+    },
+    {
+      "id": 37,
+      "group": "creator",
+      "name": "District news wire",
+      "status": "partner-gated",
+      "owner": "KeraCreate",
+      "scope": "Translate and transcribe stringer notes with sourced claims.",
+      "release_gate": "Editorial verification, attribution, corrections and press rights."
+    },
+    {
+      "id": 38,
+      "group": "creator",
+      "name": "District ad testing",
+      "status": "planned",
+      "owner": "KeraCreate / KeraLab",
+      "scope": "Consent-based A/B testing of dialect variations.",
+      "release_gate": "Real experiment instrumentation, aggregate reporting and bias review."
+    },
+    {
+      "id": 39,
+      "group": "creator",
+      "name": "Folk and music archive",
+      "status": "partner-gated",
+      "owner": "KeraData / KeraCreate",
+      "scope": "Discover reusable authorized traditional recordings with clear terms.",
+      "release_gate": "Community and performer consent; verify recording and composition licenses separately."
+    },
+    {
+      "id": 40,
+      "group": "creator",
+      "name": "Creator identity passport",
+      "status": "safeguard-gated",
+      "owner": "KeraCreate / KeraVoice",
+      "scope": "Purpose-scoped permission attestations for use of voice and likeness.",
+      "release_gate": "Identity verification, restricted data access, revocation and deepfake abuse response; no biometric repository by default."
+    },
+    {
+      "id": 41,
+      "group": "platform",
+      "name": "Malayalam MCP registry",
+      "status": "local-foundation",
+      "owner": "MCP / KeraHub",
+      "scope": "Existing STDIO/HTTP bridge; catalog of authorized domain tools is future work.",
+      "release_gate": "Real service credentials, per-tool scopes, consent, provenance and contract tests."
+    },
+    {
+      "id": 42,
+      "group": "platform",
+      "name": "Closed dataset competitions",
+      "status": "local-foundation",
+      "owner": "KeraLab",
+      "scope": "Authenticated exact-match contests with explicit publication of non-label inputs, hidden labels, one final submission per account and server-computed scores. No closed-data notebook compute.",
+      "release_gate": "Isolated remote notebook compute on closed datasets, no download policy, reproducibility and independent competition integrity evaluation."
+    },
+    {
+      "id": 43,
+      "group": "platform",
+      "name": "Certification badge",
+      "status": "planned",
+      "owner": "KeraBench / KeraHub",
+      "scope": "Versioned model assessment and independently auditable reports.",
+      "release_gate": "Native review, repeatable safety/dialect/intelligibility criteria, appeal and expiry policy."
+    },
+    {
+      "id": 44,
+      "group": "platform",
+      "name": "Low end offline SDK",
+      "status": "local-foundation",
+      "owner": "Browser SDK / PWA",
+      "scope": "Existing offline app and local runtimes; low-end performance not established.",
+      "release_gate": "Device matrix, signed versioned delta updates and rollback, real memory/latency/quality measurements."
+    },
+    {
+      "id": 45,
+      "group": "platform",
+      "name": "IVR and missed call agents",
+      "status": "partner-gated",
+      "owner": "KeraVoice",
+      "scope": "Phone based access with consent and user-visible call routing.",
+      "release_gate": "Authorized telephony service, per-call consent/retention, actual call testing."
+    },
+    {
+      "id": 46,
+      "group": "platform",
+      "name": "Agent marketplace",
+      "status": "infrastructure-gated",
+      "owner": "KeraHub",
+      "scope": "Discoverable reviewed agents with portable configs and ratings.",
+      "release_gate": "Tenant auth, payments, moderation, security vetting, real deployment verification."
+    },
+    {
+      "id": 47,
+      "group": "platform",
+      "name": "Private fine tuning with deletion proof",
+      "status": "infrastructure-gated",
+      "owner": "KeraTrain / KeraData",
+      "scope": "Trace data usage, snapshots and removal/retraining requests.",
+      "release_gate": "Secure compute, lineage, backup policy and evidence of retraining or unlearning; deleting a row does not prove model erasure."
+    },
+    {
+      "id": 48,
+      "group": "platform",
+      "name": "KeraBench procurement standard",
+      "status": "partner-gated",
+      "owner": "KeraBench",
+      "scope": "Public evaluation protocol and independently reproducible reports.",
+      "release_gate": "Independent validation and procurement authority acceptance; never claim government adoption without agreements."
+    },
+    {
+      "id": 49,
+      "group": "platform",
+      "name": "Contributor dividend pool",
+      "status": "partner-gated",
+      "owner": "KeraData",
+      "scope": "Transparent opt-in revenue sharing policies with portable receipts.",
+      "release_gate": "Contracts, governance, verified financial ledger, tax and payment handling; no promised earnings."
+    },
+    {
+      "id": 50,
+      "group": "platform",
+      "name": "Exclusive digitization partnerships",
+      "status": "partner-gated",
+      "owner": "KeraData / Partnerships",
+      "scope": "Negotiate rights windows for specific archives and permitted uses.",
+      "release_gate": "Signed agreements and competition/rights review; respect revocation and public access obligations."
+    }
+  ]
+}

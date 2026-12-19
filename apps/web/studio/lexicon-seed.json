@@ -1,0 +1,882 @@
+[
+  {
+    "id": "lex-0001",
+    "malayalam": "നമസ്കാരം",
+    "manglish": "namaskaram",
+    "english": "greeting",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0002",
+    "malayalam": "നന്ദി",
+    "manglish": "nanni",
+    "english": "thanks",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0003",
+    "malayalam": "കേരളം",
+    "manglish": "keralam",
+    "english": "Kerala",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0004",
+    "malayalam": "മലയാളം",
+    "manglish": "malayalam",
+    "english": "Malayalam",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0005",
+    "malayalam": "വീട്",
+    "manglish": "veedu",
+    "english": "house",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0006",
+    "malayalam": "സ്കൂൾ",
+    "manglish": "school",
+    "english": "school",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0007",
+    "malayalam": "പുസ്തകം",
+    "manglish": "pusthakam",
+    "english": "book",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0008",
+    "malayalam": "വെള്ളം",
+    "manglish": "vellam",
+    "english": "water",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0009",
+    "malayalam": "ഭക്ഷണം",
+    "manglish": "bhakshanam",
+    "english": "food",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0010",
+    "malayalam": "ചായ",
+    "manglish": "chaya",
+    "english": "tea",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0011",
+    "malayalam": "കാപ്പി",
+    "manglish": "kaappi",
+    "english": "coffee",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0012",
+    "malayalam": "മഴ",
+    "manglish": "mazha",
+    "english": "rain",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0013",
+    "malayalam": "കടൽ",
+    "manglish": "kadal",
+    "english": "sea",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0014",
+    "malayalam": "പുഴ",
+    "manglish": "puzha",
+    "english": "river",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0015",
+    "malayalam": "മല",
+    "manglish": "mala",
+    "english": "hill",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0016",
+    "malayalam": "വനം",
+    "manglish": "vanam",
+    "english": "forest",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0017",
+    "malayalam": "പൂവ്",
+    "manglish": "poovu",
+    "english": "flower",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0018",
+    "malayalam": "മരം",
+    "manglish": "maram",
+    "english": "tree",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0019",
+    "malayalam": "അമ്മ",
+    "manglish": "amma",
+    "english": "mother",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0020",
+    "malayalam": "അച്ഛൻ",
+    "manglish": "achan",
+    "english": "father",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0021",
+    "malayalam": "കുട്ടി",
+    "manglish": "kutti",
+    "english": "child",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0022",
+    "malayalam": "സുഹൃത്ത്",
+    "manglish": "suhruthu",
+    "english": "friend",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0023",
+    "malayalam": "അധ്യാപകൻ",
+    "manglish": "adhyapakan",
+    "english": "teacher",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0024",
+    "malayalam": "ഡോക്ടർ",
+    "manglish": "doctor",
+    "english": "doctor",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0025",
+    "malayalam": "കട",
+    "manglish": "kada",
+    "english": "shop",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0026",
+    "malayalam": "ചന്ത",
+    "manglish": "chantha",
+    "english": "market",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0027",
+    "malayalam": "ബസ്",
+    "manglish": "bus",
+    "english": "bus",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0028",
+    "malayalam": "തീവണ്ടി",
+    "manglish": "theevandi",
+    "english": "train",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0029",
+    "malayalam": "വിമാനം",
+    "manglish": "vimanam",
+    "english": "airplane",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0030",
+    "malayalam": "റോഡ്",
+    "manglish": "road",
+    "english": "road",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0031",
+    "malayalam": "പാലം",
+    "manglish": "palam",
+    "english": "bridge",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0032",
+    "malayalam": "നഗരം",
+    "manglish": "nagaram",
+    "english": "city",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0033",
+    "malayalam": "ഗ്രാമം",
+    "manglish": "gramam",
+    "english": "village",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0034",
+    "malayalam": "ജില്ല",
+    "manglish": "jilla",
+    "english": "district",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0035",
+    "malayalam": "പഞ്ചായത്ത്",
+    "manglish": "panchayat",
+    "english": "panchayat",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0036",
+    "malayalam": "ഓണം",
+    "manglish": "onam",
+    "english": "Onam",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0037",
+    "malayalam": "വിഷു",
+    "manglish": "vishu",
+    "english": "Vishu",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0038",
+    "malayalam": "സദ്യ",
+    "manglish": "sadya",
+    "english": "feast",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0039",
+    "malayalam": "പൂക്കളം",
+    "manglish": "pookkalam",
+    "english": "floral carpet",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0040",
+    "malayalam": "വള്ളം",
+    "manglish": "vallam",
+    "english": "boat",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0041",
+    "malayalam": "കായൽ",
+    "manglish": "kayal",
+    "english": "backwater",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0042",
+    "malayalam": "തെങ്ങ്",
+    "manglish": "thengu",
+    "english": "coconut tree",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0043",
+    "malayalam": "വാഴ",
+    "manglish": "vazha",
+    "english": "banana plant",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0044",
+    "malayalam": "നെല്ല്",
+    "manglish": "nellu",
+    "english": "paddy",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0045",
+    "malayalam": "മത്സ്യം",
+    "manglish": "matsyam",
+    "english": "fish",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0046",
+    "malayalam": "പക്ഷി",
+    "manglish": "pakshi",
+    "english": "bird",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0047",
+    "malayalam": "ആന",
+    "manglish": "aana",
+    "english": "elephant",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0048",
+    "malayalam": "പൂച്ച",
+    "manglish": "poocha",
+    "english": "cat",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0049",
+    "malayalam": "നായ",
+    "manglish": "naaya",
+    "english": "dog",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0050",
+    "malayalam": "സൂര്യൻ",
+    "manglish": "sooryan",
+    "english": "sun",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0051",
+    "malayalam": "ചന്ദ്രൻ",
+    "manglish": "chandran",
+    "english": "moon",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0052",
+    "malayalam": "നക്ഷത്രം",
+    "manglish": "nakshathram",
+    "english": "star",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0053",
+    "malayalam": "രാവിലെ",
+    "manglish": "ravile",
+    "english": "morning",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0054",
+    "malayalam": "വൈകുന്നേരം",
+    "manglish": "vaikunneram",
+    "english": "evening",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0055",
+    "malayalam": "രാത്രി",
+    "manglish": "raathri",
+    "english": "night",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0056",
+    "malayalam": "ഇന്ന്",
+    "manglish": "innu",
+    "english": "today",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0057",
+    "malayalam": "നാളെ",
+    "manglish": "naale",
+    "english": "tomorrow",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0058",
+    "malayalam": "ഇന്നലെ",
+    "manglish": "innale",
+    "english": "yesterday",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0059",
+    "malayalam": "സ്നേഹം",
+    "manglish": "sneham",
+    "english": "love",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0060",
+    "malayalam": "സന്തോഷം",
+    "manglish": "santhosham",
+    "english": "happiness",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0061",
+    "malayalam": "അറിവ്",
+    "manglish": "arivu",
+    "english": "knowledge",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0062",
+    "malayalam": "ഭാഷ",
+    "manglish": "bhasha",
+    "english": "language",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0063",
+    "malayalam": "കഥ",
+    "manglish": "kadha",
+    "english": "story",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0064",
+    "malayalam": "കവിത",
+    "manglish": "kavitha",
+    "english": "poem",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0065",
+    "malayalam": "പാട്ട്",
+    "manglish": "paattu",
+    "english": "song",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0066",
+    "malayalam": "സിനിമ",
+    "manglish": "cinema",
+    "english": "cinema",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0067",
+    "malayalam": "കളി",
+    "manglish": "kali",
+    "english": "game",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0068",
+    "malayalam": "ജോലി",
+    "manglish": "joli",
+    "english": "work",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0069",
+    "malayalam": "പണം",
+    "manglish": "panam",
+    "english": "money",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0070",
+    "malayalam": "വില",
+    "manglish": "vila",
+    "english": "price",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0071",
+    "malayalam": "സമയം",
+    "manglish": "samayam",
+    "english": "time",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0072",
+    "malayalam": "ദിവസം",
+    "manglish": "divasam",
+    "english": "day",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0073",
+    "malayalam": "ആഴ്ച",
+    "manglish": "aazhcha",
+    "english": "week",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0074",
+    "malayalam": "മാസം",
+    "manglish": "maasam",
+    "english": "month",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0075",
+    "malayalam": "വർഷം",
+    "manglish": "varsham",
+    "english": "year",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0076",
+    "malayalam": "ചോദ്യം",
+    "manglish": "chodyam",
+    "english": "question",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0077",
+    "malayalam": "ഉത്തരം",
+    "manglish": "utharam",
+    "english": "answer",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0078",
+    "malayalam": "സഹായം",
+    "manglish": "sahayam",
+    "english": "help",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0079",
+    "malayalam": "യാത്ര",
+    "manglish": "yathra",
+    "english": "journey",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0080",
+    "malayalam": "ആരോഗ്യം",
+    "manglish": "aarogyam",
+    "english": "health",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0081",
+    "malayalam": "മരുന്ന്",
+    "manglish": "marunnu",
+    "english": "medicine",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0082",
+    "malayalam": "ആശുപത്രി",
+    "manglish": "aashupathri",
+    "english": "hospital",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0083",
+    "malayalam": "കൃഷി",
+    "manglish": "krishi",
+    "english": "agriculture",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0084",
+    "malayalam": "കാലാവസ്ഥ",
+    "manglish": "kaalavastha",
+    "english": "weather",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0085",
+    "malayalam": "വൈദ്യുതി",
+    "manglish": "vaidyuthi",
+    "english": "electricity",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0086",
+    "malayalam": "ഫോൺ",
+    "manglish": "phone",
+    "english": "phone",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0087",
+    "malayalam": "കമ്പ്യൂട്ടർ",
+    "manglish": "computer",
+    "english": "computer",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0088",
+    "malayalam": "ഇന്റർനെറ്റ്",
+    "manglish": "internet",
+    "english": "internet",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0089",
+    "malayalam": "വാർത്ത",
+    "manglish": "vaartha",
+    "english": "news",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0090",
+    "malayalam": "സർക്കാർ",
+    "manglish": "sarkkar",
+    "english": "government",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0091",
+    "malayalam": "നിയമം",
+    "manglish": "niyamam",
+    "english": "law",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0092",
+    "malayalam": "സുരക്ഷ",
+    "manglish": "suraksha",
+    "english": "safety",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0093",
+    "malayalam": "പരിസ്ഥിതി",
+    "manglish": "paristhithi",
+    "english": "environment",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0094",
+    "malayalam": "സംസ്കാരം",
+    "manglish": "samskaram",
+    "english": "culture",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0095",
+    "malayalam": "ചരിത്രം",
+    "manglish": "charithram",
+    "english": "history",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0096",
+    "malayalam": "ശാസ്ത്രം",
+    "manglish": "shasthram",
+    "english": "science",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0097",
+    "malayalam": "ഗണിതം",
+    "manglish": "ganitham",
+    "english": "mathematics",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0098",
+    "malayalam": "ഭൂമി",
+    "manglish": "bhoomi",
+    "english": "earth",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0099",
+    "malayalam": "ആകാശം",
+    "manglish": "aakasham",
+    "english": "sky",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0100",
+    "malayalam": "കാറ്റ്",
+    "manglish": "kaattu",
+    "english": "wind",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0101",
+    "malayalam": "തീ",
+    "manglish": "thee",
+    "english": "fire",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0102",
+    "malayalam": "വെളിച്ചം",
+    "manglish": "velicham",
+    "english": "light",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0103",
+    "malayalam": "ശബ്ദം",
+    "manglish": "shabdam",
+    "english": "sound",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0104",
+    "malayalam": "നിറം",
+    "manglish": "niram",
+    "english": "colour",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0105",
+    "malayalam": "ചുവപ്പ്",
+    "manglish": "chuvappu",
+    "english": "red",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0106",
+    "malayalam": "പച്ച",
+    "manglish": "pacha",
+    "english": "green",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0107",
+    "malayalam": "നീല",
+    "manglish": "neela",
+    "english": "blue",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0108",
+    "malayalam": "മഞ്ഞ",
+    "manglish": "manja",
+    "english": "yellow",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0109",
+    "malayalam": "വെള്ള",
+    "manglish": "vella",
+    "english": "white",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "lex-0110",
+    "malayalam": "കറുപ്പ്",
+    "manglish": "karuppu",
+    "english": "black",
+    "source": "synthetic-seed-v1",
+    "license": "CC0-1.0"
+  }
+]

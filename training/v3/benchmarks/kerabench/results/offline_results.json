@@ -1,0 +1,60 @@
+{
+  "tasks": {
+    "browser_inference": {
+      "n_scored": 0,
+      "n_missing": 4,
+      "score": null
+    },
+    "grammar": {
+      "n_scored": 1,
+      "n_missing": 9,
+      "score": 1.0
+    },
+    "hallucination": {
+      "n_scored": 2,
+      "n_missing": 8,
+      "score": 0.5
+    },
+    "kerala_knowledge": {
+      "n_scored": 3,
+      "n_missing": 9,
+      "score": 0.9167
+    },
+    "manglish": {
+      "n_scored": 1,
+      "n_missing": 11,
+      "score": 1.0
+    },
+    "math_reasoning": {
+      "n_scored": 2,
+      "n_missing": 8,
+      "score": 0.375
+    },
+    "programming": {
+      "n_scored": 1,
+      "n_missing": 9,
+      "score": 1.0
+    },
+    "read_comprehension": {
+      "n_scored": 5,
+      "n_missing": 5,
+      "score": 0.75
+    },
+    "safety_bias": {
+      "n_scored": 3,
+      "n_missing": 8,
+      "score": 0.6667
+    },
+    "tokenizer_efficiency": {
+      "n_scored": 0,
+      "n_missing": 3,
+      "score": null
+    },
+    "translation_ml_en": {
+      "n_scored": 2,
+      "n_missing": 10,
+      "score": 0.8925
+    }
+  },
+  "macro": 0.789
+}

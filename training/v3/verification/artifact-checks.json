@@ -1,0 +1,146 @@
+{
+  "corpus": {
+    "raw_uploaded": {
+      "sha256": "927cd197e7cca32db9d1fa067fde7068a73bb31eb8d75014dde12013f61e9813",
+      "bytes": 5154594
+    },
+    "clean_rerun": {
+      "sha256": "9f01bad6b7d11230579e3020a5162a86c66557c9e1c572037e0196a15d0a8090",
+      "bytes": 1812060
+    }
+  },
+  "tokenizer_artifact_rerun": [
+    {
+      "artifact": "baseline-bpe-8k-en.json",
+      "sha256": "2c3dc7b03adc94d47d1e2fca6d94c959af9958decb5bbf7ac94f05df688468cf",
+      "metrics": {
+        "tokenizer": "baseline-bpe-8k-en",
+        "vocab_size": 4116,
+        "malayalam": {
+          "tokens": 2618,
+          "chars_per_token": 0.324,
+          "words": 97,
+          "fertility": 26.99,
+          "ml_words": 97,
+          "ml_heavy_fragmentation_rate": 0.9897,
+          "ml_tokens_per_ml_word": 26.196
+        },
+        "malayalam_words_only": {
+          "tokens": 2618,
+          "chars_per_token": 0.324,
+          "words": 97,
+          "fertility": 26.99,
+          "ml_words": 97,
+          "ml_heavy_fragmentation_rate": 0.9897,
+          "ml_tokens_per_ml_word": 26.196
+        },
+        "manglish": {
+          "tokens": 175,
+          "chars_per_token": 1.846,
+          "words": 39,
+          "fertility": 4.487,
+          "ml_words": 0,
+          "ml_heavy_fragmentation_rate": 0.0,
+          "ml_tokens_per_ml_word": 0.0
+        },
+        "code_switch": {
+          "tokens": 489,
+          "chars_per_token": 0.489,
+          "words": 33,
+          "fertility": 14.818,
+          "ml_words": 19,
+          "ml_heavy_fragmentation_rate": 0.9474,
+          "ml_tokens_per_ml_word": 22.895
+        }
+      }
+    },
+    {
+      "artifact": "kerallm-bpe-16k.json",
+      "sha256": "31ac4163bb8a641e8e5ca6215850f608b7d6423e1c0a89448a50c467cc1c6542",
+      "metrics": {
+        "tokenizer": "kerallm-bpe-16k",
+        "vocab_size": 16000,
+        "malayalam": {
+          "tokens": 154,
+          "chars_per_token": 5.5,
+          "words": 97,
+          "fertility": 1.588,
+          "ml_words": 97,
+          "ml_heavy_fragmentation_rate": 0.1237,
+          "ml_tokens_per_ml_word": 2.247
+        },
+        "malayalam_words_only": {
+          "tokens": 154,
+          "chars_per_token": 5.5,
+          "words": 97,
+          "fertility": 1.588,
+          "ml_words": 97,
+          "ml_heavy_fragmentation_rate": 0.1237,
+          "ml_tokens_per_ml_word": 2.247
+        },
+        "manglish": {
+          "tokens": 184,
+          "chars_per_token": 1.755,
+          "words": 39,
+          "fertility": 4.718,
+          "ml_words": 0,
+          "ml_heavy_fragmentation_rate": 0.0,
+          "ml_tokens_per_ml_word": 0.0
+        },
+        "code_switch": {
+          "tokens": 73,
+          "chars_per_token": 3.274,
+          "words": 33,
+          "fertility": 2.212,
+          "ml_words": 19,
+          "ml_heavy_fragmentation_rate": 0.1579,
+          "ml_tokens_per_ml_word": 2.0
+        }
+      }
+    },
+    {
+      "artifact": "kerallm-bpe-32k.json",
+      "sha256": "49a65ef9f7a2de8adae4e1283d011d5cff45c1e7bf8f15c04730c381d4f76b49",
+      "metrics": {
+        "tokenizer": "kerallm-bpe-32k",
+        "vocab_size": 32000,
+        "malayalam": {
+          "tokens": 141,
+          "chars_per_token": 6.007,
+          "words": 97,
+          "fertility": 1.454,
+          "ml_words": 97,
+          "ml_heavy_fragmentation_rate": 0.0412,
+          "ml_tokens_per_ml_word": 1.928
+        },
+        "malayalam_words_only": {
+          "tokens": 141,
+          "chars_per_token": 6.007,
+          "words": 97,
+          "fertility": 1.454,
+          "ml_words": 97,
+          "ml_heavy_fragmentation_rate": 0.0412,
+          "ml_tokens_per_ml_word": 1.928
+        },
+        "manglish": {
+          "tokens": 170,
+          "chars_per_token": 1.9,
+          "words": 39,
+          "fertility": 4.359,
+          "ml_words": 0,
+          "ml_heavy_fragmentation_rate": 0.0,
+          "ml_tokens_per_ml_word": 0.0
+        },
+        "code_switch": {
+          "tokens": 66,
+          "chars_per_token": 3.621,
+          "words": 33,
+          "fertility": 2.0,
+          "ml_words": 19,
+          "ml_heavy_fragmentation_rate": 0.0526,
+          "ml_tokens_per_ml_word": 1.737
+        }
+      }
+    }
+  ]
+}

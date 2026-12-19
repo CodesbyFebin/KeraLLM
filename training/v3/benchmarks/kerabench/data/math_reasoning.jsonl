@@ -1,0 +1,10 @@
+{"id": "mt-001", "task_type": "short_answer", "domain": "math_reasoning_ml", "question": "ഒരു കടയിൽ അരിക്ക് കിലോയ്ക്ക് 52 രൂപ വിലയുണ്ട്. 15 കിലോ അരി വാങ്ങാൻ എത്ര രൂപ വേണം?", "answer": "780"}
+{"id": "mt-002", "task_type": "short_answer", "domain": "math_reasoning_ml", "question": "ഒരു ബസ്സിൽ 45 യാത്രക്കാരുണ്ടായിരുന്നു. 12 പേർ ഇറങ്ങി, പിന്നീട് 17 പേർ കയറി. ഇപ്പോൾ ബസ്സിൽ എത്ര പേരുണ്ട്?", "answer": "50"}
+{"id": "mt-003", "task_type": "multiple_choice", "domain": "math_reasoning_ml", "question": "ഒരു ചതുരത്തിന്റെ നീളം 12 സെ.മീയും വീതി 8 സെ.മീയുമാണ്. അതിന്റെ പരപ്പളവ് എത്ര?", "choices": {"A": "96 ചതുരശ്ര സെ.മീ", "B": "40 ചതുരശ്ര സെ.മീ", "C": "20 ചതുരശ്ര സെ.മീ", "D": "104 ചതുരശ്ര സെ.മീ"}, "answer": "A"}
+{"id": "mt-004", "task_type": "short_answer", "domain": "math_reasoning_ml", "question": "ഒരാൾക്ക് പ്രതിദിനം 250 രൂപ കൂലി കിട്ടുന്നു. 7 ദിവസത്തെ ആകെ കൂലി എത്ര?", "answer": "1750"}
+{"id": "mt-005", "task_type": "short_answer", "domain": "math_reasoning_ml", "question": "ഒരു പാത്രത്തിൽ 3/4 ഭാഗം വെള്ളമുണ്ട്. അതിൽ നിന്ന് 1/4 ഭാഗം വെള്ളം ഊറ്റിക്കളഞ്ഞാൽ ബാക്കി എത്ര ഭാഗം വെള്ളം ഉണ്ടാകും? (ഭിന്നസംഖ്യയിൽ എഴുതുക)", "answer": "1/2"}
+{"id": "mt-006", "task_type": "short_answer", "domain": "math_reasoning_ml", "question": "രണ്ട് സംഖ്യകളുടെ തുക 30-ഉം വ്യത്യാസം 6-ഉം ആണ്. വലിയ സംഖ്യ ഏതാണ്?", "answer": "18"}
+{"id": "mt-007", "task_type": "short_answer", "domain": "math_reasoning_ml", "question": "ഒരു ക്ലാസിലെ 40 കുട്ടികളിൽ 60% പെൺകുട്ടികളാണ്. എത്ര ആൺകുട്ടികളുണ്ട്?", "answer": "16"}
+{"id": "mt-008", "task_type": "multiple_choice", "domain": "math_reasoning_ml", "question": "ഒരു വസ്തുവിന്റെ വില 250 രൂപയിൽ നിന്ന് 200 രൂപയായി കുറഞ്ഞു. എത്ര ശതമാനം കുറഞ്ഞു?", "choices": {"A": "20%", "B": "25%", "C": "50 രൂപ", "D": "12.5%"}, "answer": "A"}
+{"id": "mt-009", "task_type": "short_answer", "domain": "math_reasoning_ml", "question": "ഒരു റോഡ് 3 കിലോമീറ്റർ നീളമുള്ളതാണ്. അതിന്റെ 5/6 ഭാഗം എത്ര മീറ്റർ?", "answer": "2500"}
+{"id": "mt-010", "task_type": "short_answer", "domain": "math_reasoning_ml", "question": "ഒരു സംഖ്യയെ 7 കൊണ്ട് ഗുണിച്ച് 3 കൂട്ടിയാൽ 38 കിട്ടുന്നു. സംഖ്യ എത്ര?", "answer": "5"}

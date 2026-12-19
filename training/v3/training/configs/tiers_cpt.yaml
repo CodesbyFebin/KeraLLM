@@ -1,0 +1,93 @@
+# KeraLLM training configuration — Mini (1.7B) / Lite (4B) / Core (7-8B)
+# STATUS: PROPOSED CONFIGS — not yet executed.
+# Mini targets browser+mobile WebLLM; Lite targets desktop/local; Core targets workstation/cloud.
+
+kerallm-mini-1.7b:
+  run_name: kerallm-mini-cpt-v1
+  model:
+    base: Qwen/Qwen2.5-1.5B-Instruct      # Apache-2.0; verify before use
+    dtype: bfloat16
+  dataset:
+    train: [datasets/processed/v1/ml_clean.parquet]
+    packing: true
+    max_seq_len: 4096
+  training:
+    num_train_epochs: 3
+    per_device_train_batch_size: 4
+    gradient_accumulation_steps: 32      # effective 128
+    learning_rate: 1.5e-5
+    lr_scheduler_type: cosine
+    warmup_ratio: 0.03
+    bf16: true
+    gradient_checkpointing: true
+  fsdp:
+    enabled: true                         # 1.7B full FT needs 2-4 GPUs at 4096 ctx
+    sharding_strategy: FULL_SHARD
+    cpu_offload: false
+    auto_wrap_policy: TRANSFORMER_BASED_WRAP
+  hardware:
+    recommended: 4x A100-40GB (or 2x A100-80GB)
+    gpu_hours_estimate_per_billion_tokens: 140   # to be calibrated
+  artifacts:
+    - gguf (Q4_K_M)
+    - mlc q4f16_1 → WebLLM: KeraLLM-Mini-q4f16_1-MLC
+
+kerallm-lite-4b:
+  run_name: kerallm-lite-cpt-v1
+  model:
+    base: Qwen/Qwen3-4B-Instruct-2507      # Apache-2.0; verify before use
+    dtype: bfloat16
+  training:
+    # LoRA first (cheap, recoverable); full FT only if LoRA Malayalam gains plateau
+    method: lora                            # lora | full
+    lora:
+      r: 64
+      alpha: 128
+      target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+      dropout: 0.05
+    learning_rate: 1.0e-4                   # LoRA LR
+    num_train_epochs: 3
+    per_device_train_batch_size: 2
+    gradient_accumulation_steps: 64
+    bf16: true
+    gradient_checkpointing: true
+  fsdp:
+    enabled: true
+    sharding_strategy: FULL_SHARD
+  hardware:
+    recommended: 4x A100-80GB
+  artifacts:
+    - gguf (Q4_K_M, Q6_K)
+    - mlc q4f16_1 → KeraLLM-Lite-q4f16_1-MLC
+
+kerallm-core-7b:
+  run_name: kerallm-core-cpt-v1
+  model:
+    base: Qwen/Qwen2.5-7B-Instruct          # Apache-2.0; verify before use
+    dtype: bfloat16
+  training:
+    method: qlora                           # QLoRA for CPT on 7B
+    lora:
+      r: 64
+      alpha: 128
+      target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+      dropout: 0.05
+    bnb_quant: nf4                          # 4-bit base for QLoRA
+    learning_rate: 8.0e-5
+    num_train_epochs: 2
+    per_device_train_batch_size: 2
+    gradient_accumulation_steps: 64
+    bf16: true
+  deepspeed: training/configs/deepspeed_zero2.json
+  hardware:
+    recommended: 8x A100-80GB
+    note: full-FT (non-QLoRA) 7B CPT needs DeepSpeed ZeRO-3 + CPU offload or 16x GPUs
+  artifacts:
+    - safetensors (merged LoRA)
+    - gguf (Q4_K_M, Q8_0)
+    - vllm serving config (deployment/)
+
+# NOTE on Pro (17B) and Max (105B): listed in the model-family plan but intentionally
+# NOT configured here — they need distributed infrastructure decisions (pipeline
+# parallelism, multi-node networking) that depend on which funding/compute is secured.
+# Configure after the IndiaAI/KSUM compute engagements produce real quotas.

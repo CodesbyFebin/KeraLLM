@@ -1,0 +1,1014 @@
+{
+  "version": "0.1-seed",
+  "count": 72,
+  "templates": [
+    {
+      "id": "leave-letter-1",
+      "category": "leave-letter",
+      "title_ml": "അവധി അപേക്ഷ",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അവധി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "leave-letter-2",
+      "category": "leave-letter",
+      "title_ml": "അവധി അപേക്ഷ",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അവധി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "leave-letter-3",
+      "category": "leave-letter",
+      "title_ml": "അവധി അപേക്ഷ",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അവധി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "leave-letter-4",
+      "category": "leave-letter",
+      "title_ml": "അവധി അപേക്ഷ",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അവധി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "leave-letter-5",
+      "category": "leave-letter",
+      "title_ml": "അവധി അപേക്ഷ",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അവധി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "leave-letter-6",
+      "category": "leave-letter",
+      "title_ml": "അവധി അപേക്ഷ",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അവധി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "complaint-1",
+      "category": "complaint",
+      "title_ml": "പരാതി",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പരാതി തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "complaint-2",
+      "category": "complaint",
+      "title_ml": "പരാതി",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പരാതി തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "complaint-3",
+      "category": "complaint",
+      "title_ml": "പരാതി",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പരാതി തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "complaint-4",
+      "category": "complaint",
+      "title_ml": "പരാതി",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പരാതി തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "complaint-5",
+      "category": "complaint",
+      "title_ml": "പരാതി",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പരാതി തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "complaint-6",
+      "category": "complaint",
+      "title_ml": "പരാതി",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പരാതി തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "school-circular-1",
+      "category": "school-circular",
+      "title_ml": "സ്കൂൾ സർക്കുലർ",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സ്കൂൾ സർക്കുലർ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "school-circular-2",
+      "category": "school-circular",
+      "title_ml": "സ്കൂൾ സർക്കുലർ",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സ്കൂൾ സർക്കുലർ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "school-circular-3",
+      "category": "school-circular",
+      "title_ml": "സ്കൂൾ സർക്കുലർ",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സ്കൂൾ സർക്കുലർ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "school-circular-4",
+      "category": "school-circular",
+      "title_ml": "സ്കൂൾ സർക്കുലർ",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സ്കൂൾ സർക്കുലർ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "school-circular-5",
+      "category": "school-circular",
+      "title_ml": "സ്കൂൾ സർക്കുലർ",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സ്കൂൾ സർക്കുലർ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "school-circular-6",
+      "category": "school-circular",
+      "title_ml": "സ്കൂൾ സർക്കുലർ",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സ്കൂൾ സർക്കുലർ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "invitation-1",
+      "category": "invitation",
+      "title_ml": "ക്ഷണക്കത്ത്",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ക്ഷണക്കത്ത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "invitation-2",
+      "category": "invitation",
+      "title_ml": "ക്ഷണക്കത്ത്",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ക്ഷണക്കത്ത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "invitation-3",
+      "category": "invitation",
+      "title_ml": "ക്ഷണക്കത്ത്",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ക്ഷണക്കത്ത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "invitation-4",
+      "category": "invitation",
+      "title_ml": "ക്ഷണക്കത്ത്",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ക്ഷണക്കത്ത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "invitation-5",
+      "category": "invitation",
+      "title_ml": "ക്ഷണക്കത്ത്",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ക്ഷണക്കത്ത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "invitation-6",
+      "category": "invitation",
+      "title_ml": "ക്ഷണക്കത്ത്",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ക്ഷണക്കത്ത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "condolence-1",
+      "category": "condolence",
+      "title_ml": "അനുശോചനം",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അനുശോചനം തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "condolence-2",
+      "category": "condolence",
+      "title_ml": "അനുശോചനം",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അനുശോചനം തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "condolence-3",
+      "category": "condolence",
+      "title_ml": "അനുശോചനം",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അനുശോചനം തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "condolence-4",
+      "category": "condolence",
+      "title_ml": "അനുശോചനം",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അനുശോചനം തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "condolence-5",
+      "category": "condolence",
+      "title_ml": "അനുശോചനം",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അനുശോചനം തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "condolence-6",
+      "category": "condolence",
+      "title_ml": "അനുശോചനം",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അനുശോചനം തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "application-1",
+      "category": "application",
+      "title_ml": "അപേക്ഷ",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "application-2",
+      "category": "application",
+      "title_ml": "അപേക്ഷ",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "application-3",
+      "category": "application",
+      "title_ml": "അപേക്ഷ",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "application-4",
+      "category": "application",
+      "title_ml": "അപേക്ഷ",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "application-5",
+      "category": "application",
+      "title_ml": "അപേക്ഷ",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "application-6",
+      "category": "application",
+      "title_ml": "അപേക്ഷ",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "certificate-request-1",
+      "category": "certificate-request",
+      "title_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "certificate-request-2",
+      "category": "certificate-request",
+      "title_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "certificate-request-3",
+      "category": "certificate-request",
+      "title_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "certificate-request-4",
+      "category": "certificate-request",
+      "title_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "certificate-request-5",
+      "category": "certificate-request",
+      "title_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "certificate-request-6",
+      "category": "certificate-request",
+      "title_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "സർട്ടിഫിക്കറ്റ് അഭ്യർത്ഥന തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "meeting-notice-1",
+      "category": "meeting-notice",
+      "title_ml": "യോഗ അറിയിപ്പ്",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "യോഗ അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "meeting-notice-2",
+      "category": "meeting-notice",
+      "title_ml": "യോഗ അറിയിപ്പ്",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "യോഗ അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "meeting-notice-3",
+      "category": "meeting-notice",
+      "title_ml": "യോഗ അറിയിപ്പ്",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "യോഗ അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "meeting-notice-4",
+      "category": "meeting-notice",
+      "title_ml": "യോഗ അറിയിപ്പ്",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "യോഗ അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "meeting-notice-5",
+      "category": "meeting-notice",
+      "title_ml": "യോഗ അറിയിപ്പ്",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "യോഗ അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "meeting-notice-6",
+      "category": "meeting-notice",
+      "title_ml": "യോഗ അറിയിപ്പ്",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "യോഗ അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "receipt-1",
+      "category": "receipt",
+      "title_ml": "രസീത്",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "രസീത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "receipt-2",
+      "category": "receipt",
+      "title_ml": "രസീത്",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "രസീത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "receipt-3",
+      "category": "receipt",
+      "title_ml": "രസീത്",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "രസീത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "receipt-4",
+      "category": "receipt",
+      "title_ml": "രസീത്",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "രസീത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "receipt-5",
+      "category": "receipt",
+      "title_ml": "രസീത്",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "രസീത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "receipt-6",
+      "category": "receipt",
+      "title_ml": "രസീത്",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "രസീത് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "shop-notice-1",
+      "category": "shop-notice",
+      "title_ml": "കട അറിയിപ്പ്",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "കട അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "shop-notice-2",
+      "category": "shop-notice",
+      "title_ml": "കട അറിയിപ്പ്",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "കട അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "shop-notice-3",
+      "category": "shop-notice",
+      "title_ml": "കട അറിയിപ്പ്",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "കട അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "shop-notice-4",
+      "category": "shop-notice",
+      "title_ml": "കട അറിയിപ്പ്",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "കട അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "shop-notice-5",
+      "category": "shop-notice",
+      "title_ml": "കട അറിയിപ്പ്",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "കട അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "shop-notice-6",
+      "category": "shop-notice",
+      "title_ml": "കട അറിയിപ്പ്",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "കട അറിയിപ്പ് തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "panchayat-request-1",
+      "category": "panchayat-request",
+      "title_ml": "പഞ്ചായത്ത് അപേക്ഷ",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പഞ്ചായത്ത് അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "panchayat-request-2",
+      "category": "panchayat-request",
+      "title_ml": "പഞ്ചായത്ത് അപേക്ഷ",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പഞ്ചായത്ത് അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "panchayat-request-3",
+      "category": "panchayat-request",
+      "title_ml": "പഞ്ചായത്ത് അപേക്ഷ",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പഞ്ചായത്ത് അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "panchayat-request-4",
+      "category": "panchayat-request",
+      "title_ml": "പഞ്ചായത്ത് അപേക്ഷ",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പഞ്ചായത്ത് അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "panchayat-request-5",
+      "category": "panchayat-request",
+      "title_ml": "പഞ്ചായത്ത് അപേക്ഷ",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പഞ്ചായത്ത് അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "panchayat-request-6",
+      "category": "panchayat-request",
+      "title_ml": "പഞ്ചായത്ത് അപേക്ഷ",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "പഞ്ചായത്ത് അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "job-application-1",
+      "category": "job-application",
+      "title_ml": "ജോലി അപേക്ഷ",
+      "variant": 1,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ജോലി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "job-application-2",
+      "category": "job-application",
+      "title_ml": "ജോലി അപേക്ഷ",
+      "variant": 2,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ജോലി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "job-application-3",
+      "category": "job-application",
+      "title_ml": "ജോലി അപേക്ഷ",
+      "variant": 3,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ജോലി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "job-application-4",
+      "category": "job-application",
+      "title_ml": "ജോലി അപേക്ഷ",
+      "variant": 4,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ജോലി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "job-application-5",
+      "category": "job-application",
+      "title_ml": "ജോലി അപേക്ഷ",
+      "variant": 5,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ജോലി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    },
+    {
+      "id": "job-application-6",
+      "category": "job-application",
+      "title_ml": "ജോലി അപേക്ഷ",
+      "variant": 6,
+      "inputs": [
+        "name",
+        "place",
+        "date",
+        "reason"
+      ],
+      "status": "seed_template_needs_native_review",
+      "prompt_ml": "ജോലി അപേക്ഷ തയ്യാറാക്കുക. പേര്: {name}, സ്ഥലം: {place}, തീയതി: {date}, കാരണം: {reason}."
+    }
+  ]
+}

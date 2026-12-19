@@ -1,0 +1,43 @@
+# KeraLLM Nano — supervised fine-tuning for chat.
+# Chat turns are short, so seq_len drops and epochs matter more than tokens.
+
+name: kerallm-nano-sft
+
+model:
+  base: runs/nano-cpt                      # start from the CPT checkpoint
+  params_billions: 0.6
+  layers: 28
+  hidden_size: 1024
+  tokenizer: tokenizer/expanded/tokenizer.json
+
+data:
+  train_file: datasets/build/sft_train.jsonl
+  valid_file: datasets/build/sft_valid.jsonl
+  text_field: text
+  packing: false            # keep turns intact; mask the prompt tokens in the loss
+  mask_prompt: true
+  num_workers: 8
+
+train:
+  mode: lora_bf16           # 0.6B fits full fine-tuning too; LoRA keeps iteration cheap
+  lora_r: 32
+  lora_alpha: 64
+  lora_dropout: 0.05
+  precision: bf16
+  seq_len: 2048
+  micro_batch_size: 16
+  grad_accum_steps: 2
+  epochs: 3
+  estimated_samples: 50000        # replace with the real row count after building SFT data
+  avg_tokens_per_example: 450
+  learning_rate: 2.0e-4
+  lr_schedule: cosine
+  warmup_ratio: 0.05
+  assumed_tokens_per_second_per_gpu: 30000
+
+hardware:
+  gpus: 2
+  vram_gb: 80
+
+output:
+  dir: runs/nano-sft

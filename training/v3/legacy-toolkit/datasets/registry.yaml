@@ -1,0 +1,114 @@
+# Dataset registry — one entry per corpus that may enter training.
+#
+# `verified: false` means nobody on the team has yet confirmed, on the source
+# itself: the exact licence, the size, whether it is still downloadable, and
+# whether its terms allow commercial use and model training. Do not put any of
+# these numbers into a funding proposal until the flag flips to true and
+# `verified_by` / `verified_on` are filled in.
+#
+# kind:
+#   jsonl  — a local file you already have (path)
+#   hf     — a Hugging Face dataset; needs `pip install datasets` and --fetch
+#
+# role:
+#   pretrain  — raw text for continued pretraining
+#   sft       — instruction/answer pairs
+#   eval      — never trained on; listed so contamination checks can exclude it
+
+defaults:
+  field: text
+  encoding: utf-8
+
+sources:
+  - id: fineweb-edu-ml
+    role: pretrain
+    kind: hf
+    path: icfoss/malayalam-fineweb-edu-mt
+    split: train
+    field: text
+    licence: "unknown — check the dataset card"
+    verified: false
+    verify_note: "machine-translated from English FineWeb-Edu: check translation quality before weighting it heavily"
+    max_docs: null
+    repeat: 1
+
+  - id: sangraha-ml
+    role: pretrain
+    kind: hf
+    path: ai4bharat/sangraha
+    split: verified          # sangraha ships a 'verified' subset; confirm on the card
+    field: text
+    licence: "check the dataset card (CC-BY-4.0 was the last published claim)"
+    verified: false
+    verify_note: "confirm subset name and licence on the dataset card"
+    max_docs: null
+    repeat: 1
+
+  - id: indiccorp-v2-ml
+    role: pretrain
+    kind: hf
+    path: ai4bharat/IndicCorpV2
+    split: train
+    field: text
+    licence: "check the dataset card"
+    verified: false
+    max_docs: null
+    repeat: 1
+
+  - id: aya-malayalam
+    role: sft
+    kind: hf
+    path: Cognitive-Lab/Aya_Malayalam
+    split: train
+    field: inputs            # Aya stores prompt/response pairs — confirm the column names
+    response_field: targets
+    licence: "check the dataset card (Aya is CC-BY-4.0 upstream)"
+    verified: false
+    verify_note: "column names differ between mirrors; inspect with datasets.load_dataset(...).features"
+    max_docs: null
+    repeat: 1
+
+  - id: local-native-ml
+    role: pretrain
+    kind: jsonl
+    path: datasets/raw/native_ml.jsonl
+    field: text
+    licence: "owned / licensed by the project — record the agreement id here"
+    verified: false
+    max_docs: null
+    repeat: 1
+
+  - id: local-manglish
+    role: pretrain
+    kind: jsonl
+    path: datasets/raw/manglish.jsonl
+    field: text
+    licence: "owned / licensed by the project"
+    verified: false
+    transliterate: true       # run manglish.py over it to get script-side pairs
+    max_docs: null
+    repeat: 1
+
+# Evaluation data. Never appears in training; build_dataset.py refuses to write
+# a split that contains any of these hashes.
+eval_sets:
+  - id: kerabench
+    path: benchmarks/kerabench/tasks
+    note: "held-out KeraBench tasks; see benchmarks/kerabench/tasks.yaml"
+
+# Mixing. Shares are targets for the *final* token count, not per-source caps:
+# build_dataset.py reports the achieved share and warns when a source cannot
+# supply its target.
+mix:
+  pretrain:
+    malayalam_native: 0.80
+    manglish_code_switch: 0.12
+    english_technical: 0.08
+
+# Splits are assigned by hashing the document id, so re-running the pipeline
+# never moves a document between train and test.
+splits:
+  train: 0.90
+  valid: 0.05
+  test: 0.05
+  salt: "kerallm-2026-12"

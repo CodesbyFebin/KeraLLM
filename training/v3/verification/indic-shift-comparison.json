@@ -1,0 +1,57 @@
+{
+  "kind": "kerallm-tokenizer-comparison-v1",
+  "indic_shift_version": "1.0.0",
+  "tokenizers_version": "0.23.3",
+  "sentences": 1000,
+  "characters": 83705,
+  "words": 9198,
+  "results": [
+    {
+      "name": "Indic Shift 131k",
+      "vocab_size": 131072,
+      "tokens": 23710,
+      "tokens_per_character": 0.283257,
+      "tokens_per_word": 2.577734,
+      "p50_tokens": 14,
+      "p95_tokens": 67,
+      "exact_roundtrips": 1000,
+      "tokenizer_sha256": "4cd92628f979558311ced0f72b4bbb3f6a18974f4cd761403db6d64fa5566a7c"
+    },
+    {
+      "name": "Indic Shift 262k",
+      "vocab_size": 262144,
+      "tokens": 21095,
+      "tokens_per_character": 0.252016,
+      "tokens_per_word": 2.293433,
+      "p50_tokens": 12,
+      "p95_tokens": 59,
+      "exact_roundtrips": 1000,
+      "tokenizer_sha256": "d075a93f2cd1654d7938502136550f429ea2647f54dcd4895331dec75c3582bf"
+    },
+    {
+      "name": "kerallm-bpe-16k.json",
+      "vocab_size": 16000,
+      "tokens": 19768,
+      "tokens_per_character": 0.236163,
+      "tokens_per_word": 2.149163,
+      "p50_tokens": 12,
+      "p95_tokens": 57,
+      "exact_roundtrips": 1000,
+      "tokenizer_sha256": "31ac4163bb8a641e8e5ca6215850f608b7d6423e1c0a89448a50c467cc1c6542"
+    },
+    {
+      "name": "kerallm-bpe-32k.json",
+      "vocab_size": 32000,
+      "tokens": 17327,
+      "tokens_per_character": 0.207001,
+      "tokens_per_word": 1.883779,
+      "p50_tokens": 11,
+      "p95_tokens": 50,
+      "exact_roundtrips": 1000,
+      "tokenizer_sha256": "49a65ef9f7a2de8adae4e1283d011d5cff45c1e7bf8f15c04730c381d4f76b49"
+    }
+  ],
+  "limitations": "Token counts and exact text round trips only; different vocabulary sizes, no model quality, speed or training claims.",
+  "sample_scope": "Local in-domain corpus lines; not held-out.",
+  "corpus_sha256": "9f01bad6b7d11230579e3020a5162a86c66557c9e1c572037e0196a15d0a8090"
+}

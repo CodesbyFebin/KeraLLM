@@ -124,3 +124,68 @@ KERALLM_LIVE_BROWSER=1 pnpm --filter @kerallm/web test:browser
 ```
 
 The live browser test requests a real CPU model and is opt-in because it downloads weights; no generated test doubles are used. GPU/native/GGUF generation requires the relevant hardware/browser/model. Existing deployment workflows and secrets are unchanged; a production deployment is not part of opening this review PR.
+
+## KeraLLM 3.0 — local AI ecosystem (feature branch)
+Open `/studio/index.html` and choose KeraLearn, KeraCreate, KeraVoice, KeraLab,
+KeraData, KeraTrain, KeraBench or KeraHub. KeraLearn practice and notebook
+source/results use IndexedDB (schema 3). KeraCreate prepares prompts for the
+existing real chat runtime; KeraVoice uses consent-based browser speech
+recognition and only an installed local Malayalam speech synthesis voice.
+KeraLab runs actual Python/CPython in WebAssembly (Pyodide): import CSV/JSON/JSONL,
+edit cells, run all, stop, persist and export. Run **only trusted personal code**:
+Python can access browser APIs. This is not a shared multi-tenant execution sandbox.
+The Python runtime is served locally and cached on initial use; subsequent runs
+can work offline. Model downloads retain the existing explicit consent gate.
+
+Training sources live under [training/v3](training/v3/README.md), along with
+uploaded metadata and seed benchmarks. The dashboard shows uploaded evidence,
+not production model performance; the example prediction scores are fixtures.
+No trained model weights, raw corpus or derived vocabulary binaries are deployed.
+
+- [50-feature moat roadmap and release gates](docs/KERALLM-MOATS.md)
+
+- [Uploaded product expansion: 50 requirements and acceptance gates](docs/KERALLM-PRODUCT-UPGRADE.md)
+
+- [Wave 2 roadmap: requirements 51–100](docs/KERALLM-WAVE2.md)
+
+## KeraLab server workspace and master registry
+
+Open `/lab` for the authenticated data science workspace. Upload private
+CSV/JSON/JSONL datasets with source and license metadata, save versioned Python
+notebooks, execute trusted code with the real local Pyodide worker, and publish
+explicitly shared exact-match challenges with hidden labels and server-scored
+leaderboards. The existing offline Studio is still available at
+`/studio/index.html#lab`. A configured gateway and bearer token are required
+for server persistence. No server-side arbitrary code execution, rewards,
+hosted GPU notebooks or closed-data competition compute is claimed.
+
+The new public roadmap view preserves and audits the uploaded 100-feature JSON
+without conflating it with the differently numbered Wave 2 PDF. See
+[master integration](docs/MASTER-INTEGRATION.md),
+[feature registry](docs/roadmap/feature-registry.json) and [API](docs/API.md).
+
+## Combined master integration
+
+The uploaded master seed library is available offline in KeraTools, master
+dataset catalog in KeraData, and actual seed comparison in KeraBench. KeraLab
+now includes authenticated discussions, replies, votes and contributor-supplied
+model cards. See [final integration](docs/FINAL-INTEGRATION.md), the
+[contribution guide](CONTRIBUTING.md) and [privacy checklist](docs/DPDP_COMPLIANCE.md).
+All source status labels and source-archive hashes are retained. No unauthenticated
+prototype records API or demo inference is deployed.
+
+### 30 MB master pack
+
+[Integration audit](docs/MASTER-30MB-INTEGRATION.md): bilingual offline Kerala
+district/topic explorer, authenticated JavaScript and Python gateway clients,
+and fail-closed browser model artifact / lexical evaluation gates. New custom
+weights are not published or registered until verified.
+
+### Cowork workspace
+
+Use the same installable Studio for projects, reusable skills and agent prompts,
+scheduled local tasks, Document AI, Token Factory, Sarvam API and consented voice
+agents. See [Cowork setup and archive audit](docs/COWORK.md). Cloud services
+require server-side credentials; scheduled inference runs only while the app is open.
+
+- [Upstream repository audit and new local SQL / training inspection workflows](docs/UPSTREAM-AUDIT.md)
