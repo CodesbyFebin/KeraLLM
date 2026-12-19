@@ -1,0 +1,52 @@
+{
+  "model": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+  "bytes": 105454432,
+  "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d",
+  "threads": 1,
+  "gpuLayers": 0,
+  "loadMs": 1234.7999999998137,
+  "runs": [
+    {
+      "prompt": "Say hello in one short sentence.",
+      "text": "Hello!",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 37,
+        "prompt_ms": 544.301,
+        "prompt_per_token_ms": 14.71083783783784,
+        "prompt_per_second": 67.97709355669014,
+        "predicted_n": 3,
+        "predicted_ms": 47.3,
+        "predicted_per_token_ms": 23.65,
+        "predicted_per_second": 42.28329809725159
+      },
+      "finish": "stop",
+      "firstVisibleTextMs": 583.9000000003725,
+      "totalMs": 607
+    },
+    {
+      "prompt": "നമസ്കാരം",
+      "text": "നമസ്കാരം നമസ്കാരം നമസ്കാ",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 47,
+        "prompt_ms": 695,
+        "prompt_per_token_ms": 14.787234042553191,
+        "prompt_per_second": 67.62589928057554,
+        "predicted_n": 50,
+        "predicted_ms": 1171.601,
+        "predicted_per_token_ms": 23.910224489795922,
+        "predicted_per_second": 41.823112134591895
+      },
+      "finish": "length",
+      "firstVisibleTextMs": 719.5,
+      "totalMs": 1869
+    }
+  ],
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+  "hardwareConcurrency": 9,
+  "online": false,
+  "hardware_note": "Linux sandbox; AMD EPYC 9V74 80-Core Processor as reported by /proc/cpuinfo, browser hardwareConcurrency=9; one engine thread.",
+  "runtime": "@wllama/wllama 4.1.0; CPU-WASM with n_gpu_layers=0",
+  "limitations": "One model load and two sequential prompts; no repeated-run statistics; timing is first visible text, not necessarily first sampled token. Timing fields are runtime-reported. Not Malayalam quality evaluation."
+}
