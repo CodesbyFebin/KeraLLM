@@ -1,4 +1,5 @@
-import {get,put,clear,all} from './storage.js';
+import {get,put,clear,all,remove} from './storage.js';
+import {correctionRecord,correctionRecords,candidateExport} from './contribution.mjs';
 import registry from './registry.json';
 import {parseCSV,toJupyter,fromJupyter} from './lab-data.mjs';
 
@@ -30,10 +31,34 @@ function renderNotebook(){const n=state.notebook;$('cells').replaceChildren();n.
 function stopNotebook(reason='Stopped'){if(!runner)return;runner.terminate();runner=null;currentRun++;$('runNotebook').disabled=false;$('stopNotebook').disabled=true;msg(reason);}
 async function runNotebook(){if(runner)return;const n=state.notebook;if(!confirm('Run your own trusted Python code in a local browser worker? Never run untrusted notebooks; Python can access browser APIs.'))return;await save();const run=++currentRun;const start=performance.now();startedAt=start;n.output='';$('labOutput').textContent='';$('runNotebook').disabled=true;$('stopNotebook').disabled=false;msg('Starting Python/WASM…');runner=new Worker('./lab-worker.js');const timer=setTimeout(()=>{if(run===currentRun&&runner){finish('Timeout');}},60000);function finish(status){if(currentRun!==run||!runner)return;clearTimeout(timer);stopNotebook(status);n.lastRun={status,ms:Math.round(performance.now()-start),at:new Date().toISOString()};n.runs=[...(n.runs||[]),n.lastRun].slice(-100);save().then(renderNotebook).catch(e=>msg('Storage: '+e.message));}runner.onmessage=e=>{if(currentRun!==run)return;const {type,text}=e.data;if(type==='output'){n.output=(n.output+String(text)+'\n').slice(-200000);$('labOutput').textContent=n.output;}else if(type==='ready')msg('Running cells in Python/WASM…');else if(type==='done')finish('Completed');else if(type==='error'){n.output=(n.output+String(text)+'\n').slice(-200000);finish('Failed');}};runner.onerror=e=>{n.output+=e.message;finish('Worker error');};runner.postMessage({cells:n.cells.slice(),dataset:n.dataset});}
 async function importData(file){if(!file)return;if(file.size>5*1024*1024)throw Error('Limit: 5 MiB per local dataset');const text=await file.text();let rows;if(file.name.toLowerCase().endsWith('.jsonl'))rows=text.split(/\r?\n/).filter(l=>l.trim()).map(l=>JSON.parse(l));else if(file.name.toLowerCase().endsWith('.json'))rows=JSON.parse(text);else if(file.name.toLowerCase().endsWith('.csv'))rows=parseCSV(text);else throw Error('Choose CSV, a JSON array or JSONL dataset');if(!Array.isArray(rows)||rows.length>50000||rows.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Expected up to 50,000 JSON objects');state.notebook.dataset=rows;state.notebook.fileName=file.name;await save();renderNotebook();msg('Dataset saved only in this browser.');}
-export async function resetEcosystem(){stopNotebook('Stopped');await clear('workspace');state=defaults();renderLearn();renderNotebook();}
+async function renderCorrections(){
+ const records=correctionRecords(await all('workspace'));
+ $('correctionCount').textContent=records.length+' local unreviewed draft'+(records.length===1?'':'s');
+ $('exportCorrections').disabled=!records.length;
+ const list=$('correctionList');list.replaceChildren();
+ for(const record of records){
+  const article=el('article','','module-card');
+  article.append(el('h3',record.source+' · unreviewed'),el('p','Original: '+record.original),el('p','Correction: '+record.corrected),el('small','Local self-attestation · '+record.created_at));
+  const del=button('Delete draft',async()=>{if(!confirm('Delete this local correction draft? Previously exported copies cannot be recalled.'))return;try{await remove('workspace',record.id);await renderCorrections();$('correctionStatus').textContent='Local draft deleted.';}catch(e){$('correctionStatus').textContent='Storage error: '+e.message;}});
+  article.append(del);list.append(article);
+ }
+}
+function resetCorrectionForm(){$('correctionForm').reset();$('correctionStatus').textContent='';}
+function initCorrections(){
+ for(const b of document.querySelectorAll('[data-correction-source]'))b.addEventListener('click',()=>{resetCorrectionForm();$('correctionSource').value=b.dataset.correctionSource;navigate('data');$('correctionOriginal').focus();});
+ $('correctionForm').onsubmit=async event=>{
+  event.preventDefault();const saveButton=$('saveCorrection');if(saveButton.disabled)return;saveButton.disabled=true;
+  try{
+   const record=correctionRecord({source:$('correctionSource').value,original:$('correctionOriginal').value,corrected:$('correctionCorrected').value,consent:$('correctionConsent').checked},{id:crypto.randomUUID(),now:new Date().toISOString()});
+   await put('workspace',record);resetCorrectionForm();await renderCorrections();$('correctionStatus').textContent='Saved on this device. Not approved for training.';
+  }catch(e){$('correctionStatus').textContent=e.message;}finally{saveButton.disabled=false;}
+ };
+ $('exportCorrections').onclick=async()=>{if(!confirm('Download unreviewed text drafts and local consent receipts? Share only with authorized reviewers. This export grants no training rights.'))return;try{const data=candidateExport(await all('workspace'));if(data.records.length)download('kerallm-correction-drafts.json',JSON.stringify(data,null,2));}catch(e){$('correctionStatus').textContent='Export failed: '+e.message;}};
+}
+export async function resetEcosystem(){stopNotebook('Stopped');await clear('workspace');state=defaults();renderLearn();renderNotebook();resetCorrectionForm();await renderCorrections();}
 export async function exportEcosystem(){return await all('workspace');}
 export async function initEcosystem(actions){chatActions=actions;state=await get('workspace','ecosystem')||defaults();
- for(const name of routes){const b=button(titles[name],()=>navigate(name));b.dataset.view=name;$('moduleNav').append(b);}window.addEventListener('hashchange',()=>selectRoute(location.hash.slice(1)));selectRoute(location.hash.slice(1));renderLearn();renderData();renderTrain();renderBench();renderNotebook();
+ for(const name of routes){const b=button(titles[name],()=>navigate(name));b.dataset.view=name;$('moduleNav').append(b);}window.addEventListener('hashchange',()=>selectRoute(location.hash.slice(1)));selectRoute(location.hash.slice(1));renderLearn();renderData();renderTrain();renderBench();renderNotebook();initCorrections();await renderCorrections();
  $('tutor').onclick=()=>stagePrompt('എന്നെ മലയാളം പഠിപ്പിക്കുക. Give me a short beginner lesson, with Malayalam examples and English explanations.');
  $('resetQuiz').onclick=async()=>{state.answers={};await save();renderLearn();};
  $('createForm').onsubmit=e=>{e.preventDefault();const brief=$('createBrief').value.trim();if(!brief)return;stagePrompt('Write a '+$('createType').value+' in '+$('createLanguage').value+'. For a Kerala audience. Brief: '+brief+'\nUse authentic language; avoid stereotypes.');};

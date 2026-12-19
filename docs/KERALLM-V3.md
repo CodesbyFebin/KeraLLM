@@ -83,3 +83,11 @@ and the BLEU/chrF/F1 supplementary report. See
 [tokenizer decision](../training/v3/docs/TOKENIZER_DECISION.md). The public
 repo excludes raw corpus and vocabulary files, including external vocabulary
 artifacts, and does not publish source text fragments in aggregate reports.
+
+## Moat roadmap and local contribution foundation
+
+See [all 50 roadmap features](KERALLM-MOATS.md) and the machine-readable
+[registry](roadmap/moats.json). KeraData stores manually entered, consented text
+correction drafts from Learn/Create/Voice locally, with draft export and deletion.
+No automatic collection, native approval, training permission, network upload,
+royalty, or deletion of exported copies is claimed.

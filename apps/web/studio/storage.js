@@ -5,3 +5,5 @@ export const all=store=>operation(store,'readonly',s=>s.getAll());
 export const put=(store,value)=>operation(store,'readwrite',s=>s.put(value));
 export const clear=store=>operation(store,'readwrite',s=>s.clear());
 export const get=(store,id)=>operation(store,'readonly',s=>s.get(id));
+
+export const remove=(store,id)=>operation(store,'readwrite',s=>s.delete(id));

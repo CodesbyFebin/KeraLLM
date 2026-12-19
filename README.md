@@ -141,3 +141,5 @@ Training sources live under [training/v3](training/v3/README.md), along with
 uploaded metadata and seed benchmarks. The dashboard shows uploaded evidence,
 not production model performance; the example prediction scores are fixtures.
 No trained model weights, raw corpus or derived vocabulary binaries are deployed.
+
+- [50-feature moat roadmap and release gates](docs/KERALLM-MOATS.md)
