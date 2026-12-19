@@ -8,6 +8,8 @@ const config: NextConfig = {
       {key:"Referrer-Policy",value:"no-referrer"},
       {key:"X-Frame-Options",value:"DENY"},
       {key:"Permissions-Policy",value:"microphone=(self), camera=(), geolocation=()"}
+    ]},{source:"/studio/lab-worker.js",headers:[
+      {key:"Content-Security-Policy",value:"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'"}
     ]}];
   }
 };

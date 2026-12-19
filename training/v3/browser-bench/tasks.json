@@ -1,0 +1,21 @@
+{
+  "suite": "KeraBench",
+  "version": 1,
+  "note": "Only tasks with data are listed. The full suite and the scoring harness live in the kerallm-train project.",
+  "tasks": [
+    {
+      "id": "ml_qa",
+      "name": "Malayalam factual QA",
+      "data": "bench/tasks/ml_qa.jsonl",
+      "metrics": ["exact_match", "token_f1", "chrf", "bleu"],
+      "promptHint": "Answer briefly, in Malayalam."
+    },
+    {
+      "id": "manglish",
+      "name": "Manglish code-switch",
+      "data": "bench/tasks/manglish.jsonl",
+      "metrics": ["chrf", "script_purity"],
+      "promptHint": "The question is Romanised Malayalam. Answer in Malayalam script."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "name": "@kerallm/web",
   "private": true,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "scripts": {
     "dev": "next dev",
     "build": "pnpm build:studio && next build",
@@ -20,6 +20,7 @@
     "@wllama/wllama": "4.1.0",
     "next": "15.5.31",
     "pdfjs-dist": "6.5.438",
+    "pyodide": "0.29.3",
     "react": "19.2.9",
     "react-dom": "19.2.9"
   },

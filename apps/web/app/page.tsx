@@ -1,2 +1,2 @@
 import Workspace from "./workspace";
-export default function Page(){return <><a href="/studio/index.html" style={{display:"block",padding:"12px",background:"#0d5c63",color:"white"}}>KeraLLM 2.0 · Local AI Studio →</a><Workspace initialMode="chat"/></>;}
+export default function Page(){return <><a href="/studio/index.html" style={{display:"block",padding:"12px",background:"#0d5c63",color:"white"}}>KeraLLM 3.0 · Local AI Ecosystem →</a><Workspace initialMode="chat"/></>;}

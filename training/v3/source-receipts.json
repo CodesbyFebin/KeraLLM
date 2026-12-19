@@ -1,0 +1,72 @@
+[
+  {
+    "file": "KeraLLM-training (1).zip",
+    "sha256": "d0ce68673492a437ed6fbc51eb59fdfdd6e9c50315f891a32fbf70add2009240",
+    "bytes": 3536299
+  },
+  {
+    "file": "Kerallm+Ecosystem.tar.gz",
+    "sha256": "cfbafb1fba3df03849f3fcfd68a6c3eff69bad299e1d1302f3db63c92e2e0b90",
+    "bytes": 415056
+  },
+  {
+    "file": "Pasted text (2)(4).txt",
+    "sha256": "aa9607920aa76d5845c2cbc0d0bc1fc4cb09aca465fda33715b6167a7390e4e4",
+    "bytes": 14877
+  },
+  {
+    "file": "Pasted text (2)(5).txt",
+    "sha256": "63a0d32c5dfb3871c58f3983f7d233bc020f3895b1f34a03aa8e583f900df511",
+    "bytes": 87134
+  },
+  {
+    "file": "Pasted text (3)(1).txt",
+    "sha256": "b3679f7e97429ac3bbe58d8d7ec0f84ff53c75d68951dfb7088fb195f26be736",
+    "bytes": 85881
+  },
+  {
+    "file": "Pasted text(20261219-030044).txt",
+    "sha256": "85d777e6f5826ef790694bf1fde8dfef802d63e76f273d577f203350e3c1a62c",
+    "bytes": 33609
+  },
+  {
+    "file": "Pasted text(20261219-032345).txt",
+    "sha256": "04917b9e86b8c9668c61773d63759bd57011d3d8436ee6e79196264d780a85dc",
+    "bytes": 44523
+  },
+  {
+    "file": "kerallm (2).html",
+    "sha256": "a3a4054092eca7df03402095dafb0c7fe7b6e0add1800cd9d73448ab0ad2e1ff",
+    "bytes": 454577
+  },
+  {
+    "file": "kerallm-app.zip",
+    "sha256": "a0402754f979d58905198eb24e4638a49ee71fa5ba33d5d4da63b1a5ed4b93f2",
+    "bytes": 296275
+  },
+  {
+    "file": "kerallm-chat(1).html",
+    "sha256": "232f239c3998d5c9f9c533774053dd32caa2d04a234bfd4a67a8eaf223c81b21",
+    "bytes": 73335
+  },
+  {
+    "file": "kerallm-train.zip",
+    "sha256": "f97ab0aa52809ec4ac0ba5a17d60c51ac44e8a1d6eed67dae2bb2ad42e99a684",
+    "bytes": 78718
+  },
+  {
+    "file": "nano_cpt.yaml",
+    "sha256": "13436a81df90b0cc87b5636f16f4b5b6954bc46b74f277279a61681ece5320de",
+    "bytes": 3080
+  },
+  {
+    "file": "offline_results.json",
+    "sha256": "13c0d40a0816e49e7c774456881e112e898b3e8a6b17956d25aedbcb332d5ca4",
+    "bytes": 1072
+  },
+  {
+    "file": "registry.yaml",
+    "sha256": "e467679f6d5d542e35073f01f30fc893a5cf9975674fa9c6ac6cbe284cbc5a0a",
+    "bytes": 3449
+  }
+]

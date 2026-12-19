@@ -10,6 +10,10 @@ on:
         description: Run real CPU model download and generation
         type: boolean
         default: false
+      live_webgpu:
+        description: Run real WebLLM generation on a WebGPU-capable runner
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -47,7 +51,9 @@ jobs:
       - run: pnpm --filter @kerallm/web exec playwright install --with-deps chromium
       - run: pnpm --filter @kerallm/web test:browser
         env:
+          KERALLM_NEXT_BROWSER: '1'
           KERALLM_LIVE_BROWSER: ${{ inputs.live_browser && '1' || '0' }}
+          KERALLM_LIVE_WEBGPU: ${{ inputs.live_webgpu && '1' || '0' }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -93,6 +99,18 @@ jobs:
       - run: pip install -e '.[dev]'
       - run: ruff check agents inference training tests scripts
       - run: python -m compileall -q agents inference training scripts
+      - name: Install corpus and tokenizer test dependencies
+        run: pip install -r training/v3/requirements.txt
+      - name: Verify real data filters, offline scoring and tokenizer execution
+        run: |
+          cd training/v3
+          python datasets/validation/validate_fixtures.py
+          python benchmarks/kerabench/harness/eval.py --offline benchmarks/kerabench/results/example_predictions.jsonl
+          python export_registry.py
+          git diff --exit-code -- benchmarks/kerabench/results/offline_results.json ../../apps/web/studio/registry.json
+          python test_tokenizer.py
+          python test_corpus.py
+
       - run: python -m unittest discover -s tests -v
         env:
           TEST_REDIS_URL: redis://localhost:6379/15

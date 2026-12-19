@@ -124,3 +124,20 @@ KERALLM_LIVE_BROWSER=1 pnpm --filter @kerallm/web test:browser
 ```
 
 The live browser test requests a real CPU model and is opt-in because it downloads weights; no generated test doubles are used. GPU/native/GGUF generation requires the relevant hardware/browser/model. Existing deployment workflows and secrets are unchanged; a production deployment is not part of opening this review PR.
+
+## KeraLLM 3.0 — local AI ecosystem (feature branch)
+Open `/studio/index.html` and choose KeraLearn, KeraCreate, KeraVoice, KeraLab,
+KeraData, KeraTrain, KeraBench or KeraHub. KeraLearn practice and notebook
+source/results use IndexedDB (schema 3). KeraCreate prepares prompts for the
+existing real chat runtime; KeraVoice uses consent-based browser speech
+recognition and only an installed local Malayalam speech synthesis voice.
+KeraLab runs actual Python/CPython in WebAssembly (Pyodide): import CSV/JSON/JSONL,
+edit cells, run all, stop, persist and export. Run **only trusted personal code**:
+Python can access browser APIs. This is not a shared multi-tenant execution sandbox.
+The Python runtime is served locally and cached on initial use; subsequent runs
+can work offline. Model downloads retain the existing explicit consent gate.
+
+Training sources live under [training/v3](training/v3/README.md), along with
+uploaded metadata and seed benchmarks. The dashboard shows uploaded evidence,
+not production model performance; the example prediction scores are fixtures.
+No trained model weights, raw corpus or derived vocabulary binaries are deployed.

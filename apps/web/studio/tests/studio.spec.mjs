@@ -29,3 +29,16 @@ test('live multilingual PDF embeddings are stored locally',async({page})=>{
  const docs=await page.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open('kerallm-studio');r.onsuccess=()=>{const db=r.result;const q=db.transaction('docs').objectStore('docs').getAll();q.onsuccess=()=>{db.close();resolve(q.result);};q.onerror=()=>reject(q.error);};r.onerror=()=>reject(r.error);}));
  expect(docs[0].entries[0].text).toContain('Thiruvananthapuram');expect(docs[0].entries[0].page).toBe(1);expect(docs[0].entries[0].vector.length).toBeGreaterThan(100);
 });
+test('live WebLLM real Malayalam prompt (requires WebGPU and model host)',async({page})=>{
+ test.skip(process.env.KERALLM_LIVE_WEBGPU!=='1','Set KERALLM_LIVE_WEBGPU=1 on a WebGPU-capable browser');
+ await page.goto('/studio/index.html');
+ test.skip(!(await page.evaluate(async()=>!!(await navigator.gpu?.requestAdapter()))),'No WebGPU adapter');
+ await page.locator('#settings').click();await page.locator('#downloads').check();await page.locator('#close').click();
+ await page.locator('#provider').selectOption('webllm');
+ await page.locator('#prompt').fill('മലയാളത്തിൽ ഒരു ചെറിയ അഭിവാദ്യം എഴുതുക.');
+ await page.locator('#send').click();
+ await expect(page.locator('#notice')).toContainText('Completed · webllm',{timeout:165000});
+ await expect(page.locator('.assistant')).not.toBeEmpty();
+ // Require Malayalam output, not a timing-based claim.
+ expect(await page.locator('.assistant').textContent()).toMatch(/[\u0D00-\u0D7F]/u);
+});

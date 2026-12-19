@@ -1,0 +1,86 @@
+# Dataset registry — KeraLLM
+# Tracks every dataset: source, license, acquisition status, provenance manifest.
+# Only status "acquired" rows have data in this build.
+
+version: 1
+updated: 2026-12-19
+
+datasets:
+  - id: mlwiki_v1
+    name: Malayalam Wikipedia extract
+    status: acquired            # REAL: 322 articles fetched, 321 after cleaning
+    size: 321 documents / 1,863,266 chars
+    source: ml.wikipedia.org MediaWiki API (action=query, prop=extracts)
+    license: CC BY-SA 4.0
+    provenance: datasets/processed/v1/manifest.json (per-doc URL + revision_id + revision_ts)
+    notes: >-
+      Seed corpus for pipeline + tokenizer development. Wikipedia prose only —
+      not sufficient for SFT; scale to 100M+ chars before production CPT.
+
+  - id: fineweb_edu_ml
+    name: FineWeb-Edu (Malayalam subset)
+    status: not_acquired        # blocked: HF rate-limited this build environment
+    source: HuggingFaceH4/FineWeb-Edu filtered by language=ml
+    license: ODC-By-1.0 (verify at download time)
+    notes: primary web-scale CPT source once HF access is available
+
+  - id: sangraha
+    name: Sangraha (AI4Bharat Indic corpus)
+    status: not_acquired
+    source: ai4bharat/sangraha (HF); project verified to exist (ai4bharat.iitm.ac.in)
+    license: verify per subset — CC-BY-4.0 variants reported
+    notes: dedicated Indic-language pretraining corpus; confirm Malayalam subset size
+
+  - id: indiccorpv2_ml
+    name: IndicCorpV2 (Malayalam)
+    status: not_acquired
+    source: ai4bharat/IndicCorpV2
+    license: CC-BY-4.0 (per AI4Bharat project page; verify)
+    notes: >-
+      Widely used Indic LM corpus. Measured tokenizer fertility on this repo's
+      Malayalam eval set should guide how much weight it gets in the mix.
+
+  - id: aya_ml
+    name: Cohere Aya (Malayalam instructions)
+    status: not_acquired
+    source: CohereForAI/aya_dataset
+    license: Apache-2.0 (verify)
+    notes: multilingual instruction data for SFT
+
+  - id: ml_native_licensed
+    name: Licensed native Malayalam content
+    status: not_acquired
+    source: publisher partnerships (KSUM/ICFOSS introductions — see FUNDING_BRIEF.md)
+    license: per-agreement
+    notes: >-
+      Books, periodicals, government gazettes. The highest-value enrichment:
+      Manglish, dialects, technical vocabulary. Requires legal review per source.
+
+pipeline_outputs:
+  - id: ml_clean_v1
+    derived_from: [mlwiki_v1]
+    path: datasets/processed/v1/ml_clean.parquet
+    manifest: datasets/processed/v1/manifest.json
+    stage_yields:
+      raw: 322
+      after_nfc: 322
+      after_lid: 321           # 1 low_signal dropped
+      after_exact_dedup: 321
+      after_near_dedup: 321
+      after_pii: 321           # 15 long-digit redactions in 10 docs
+      after_quality: 321
+
+contamination_policy:
+  eval_sets: [benchmarks/kerabench/data/*.jsonl]
+  rule: >-
+    Before any training run, screen CPT/SFT shards for 8-gram overlap against
+    all KeraBench items (screen_contamination.py — planned pipeline extension).
+    Contaminated shards are excluded, and the exclusion count is logged in the
+    training manifest.
+
+notes: >-
+  The stage yields in pipeline_outputs are actual counts from the executed
+  pipeline run (see datasets/processed/v1/manifest.json). Dataset sizes and
+  license fields for not_acquired rows are marked verify-at-download because
+  none were downloaded in this build (HuggingFace returned HTTP 429 to this
+  environment throughout).
