@@ -36,7 +36,13 @@ export default function LabWorkspace(){
   const [selected,setSelected]=useState<Dataset|null>(null),[nb,setNb]=useState<Notebook|null>(null),[contest,setContest]=useState<Competition|null>(null);
   const [output,setOutput]=useState(""),[runStatus,setRunStatus]=useState("Not executed"),[running,setRunning]=useState(false);
   const worker=useRef<Worker|null>(null), timer=useRef<ReturnType<typeof setTimeout>|null>(null), generation=useRef(0), connecting=useRef(false);
-  useEffect(()=>()=>{generation.current++;worker.current?.terminate();if(timer.current)clearTimeout(timer.current);},[]);
+  useEffect(()=>{
+    // Accept only known initial views. Authentication still gates all private data.
+    const requested=location.hash.slice(1).toLowerCase();
+    const initial=views.find(v=>v.toLowerCase().replaceAll(" ","-")===requested);
+    if(initial)setView(initial);
+    return()=>{generation.current++;worker.current?.terminate();if(timer.current)clearTimeout(timer.current);};
+  },[]);
   const [title,setTitle]=useState(""),[source,setSource]=useState(""),[license,setLicense]=useState(""),[rights,setRights]=useState(false),[file,setFile]=useState<File|null>(null);
   const [ctitle,setCtitle]=useState(""),[description,setDescription]=useState(""),[datasetId,setDatasetId]=useState(""),[label,setLabel]=useState(""),[publish,setPublish]=useState(false);
   const [predictions,setPredictions]=useState(""),[handle,setHandle]=useState(""),[submitConsent,setSubmitConsent]=useState(false);

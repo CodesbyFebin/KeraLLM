@@ -3,25 +3,25 @@ import {useEffect,useState} from "react";
 
 const studio="/studio/index.html";
 const modules=[
- {name:"Cowork",desc:"Projects, skills, prompts, agents and scheduled local work",href:studio+"#cowork",symbol:"▣"},
- {name:"Sarvam API",desc:"Authenticated Malayalam cloud inference and speech",href:studio+"#sarvam",symbol:"⌘"},
- {name:"Voice Agents",desc:"Real transcription, chat and speech pipeline",href:studio+"#sarvam",symbol:"◉"},
- {name:"Content Studio",desc:"Malayalam creative workflows using real chat engines",href:studio+"#create",symbol:"✳"},
- {name:"Document AI",desc:"Local multilingual document retrieval and citations",href:studio+"#document",symbol:"▤"},
- {name:"Code",desc:"On-device CPython WebAssembly notebooks",href:studio+"#lab",symbol:"⊞"},
- {name:"Token Factory",desc:"Measure actual model tokens and tokenizer fertility",href:studio+"#token",symbol:"△"},
- {name:"KeraChat",desc:"Browser inference, conversations and local RAG",href:studio+"#chat",symbol:"◫"},
- {name:"KeraVoice",desc:"Malayalam dictation and locally installed speech voices",href:studio+"#voice",symbol:"◉"},
- {name:"KeraCreate",desc:"Prepare prompts for creative Malayalam content",href:studio+"#create",symbol:"✳"},
- {name:"KeraAgents",desc:"Authenticated cloud tools and MCP-backed workflows",href:"/cloud",symbol:"⌘"},
- {name:"KeraHub",desc:"Authenticated models and discussions in KeraLab",href:"/lab",symbol:"◇"},
- {name:"KeraData",desc:"Dataset provenance, local corrections and seed inventory",href:studio+"#data",symbol:"▤"},
- {name:"KeraTrain",desc:"Actual training evidence and proposed release gates",href:studio+"#train",symbol:"△"},
- {name:"KeraBench",desc:"Measured fixture results and benchmark tasks",href:studio+"#bench",symbol:"◴"},
- {name:"KeraLearn",desc:"Offline Malayalam letters, vocabulary and practice",href:studio+"#learn",symbol:"▧"},
- {name:"KeraLab",desc:"Private datasets, Python notebooks and competitions",href:"/lab",symbol:"⊞"},
- {name:"KeraTools",desc:"Local language tools and Kerala district explorer",href:studio+"#tools",symbol:"⚒"},
- {name:"KeraWave",desc:"Local-first privacy and accessibility workflows",href:studio+"#wave2",symbol:"∿"},
+ {name:"KeraChat",label:"Chat",desc:"Chat in Malayalam & Manglish",href:studio+"#chat",icon:"message-square"},
+ {name:"KeraVoice",label:"Voice",desc:"Speak & listen",href:studio+"#voice",icon:"mic"},
+ {name:"KeraLearn",label:"Learn",desc:"Learn Malayalam",href:"/studio/learn/index.html",icon:"book-open"},
+ {name:"KeraCreate",label:"Create",desc:"Creative text & media workflows",href:studio+"#create",icon:"sparkles"},
+ {name:"KeraAgents",label:"Agents",desc:"AI agents & workflows",href:studio+"#cowork",icon:"bot"},
+ {name:"KeraData",label:"Data",desc:"Datasets & corpus",href:studio+"#data",icon:"database"},
+ {name:"KeraLab",label:"Lab",desc:"Notebooks & experiments",href:"/lab",icon:"flask-conical"},
+ {name:"KeraTrain",label:"Train",desc:"Training evidence & configurations",href:studio+"#train",icon:"cpu"},
+ {name:"KeraBench",label:"Bench",desc:"Benchmarks & task results",href:studio+"#bench",icon:"gauge"},
+ {name:"KeraHub",label:"Hub",desc:"Models & upstream catalog",href:studio+"#models",icon:"globe"},
+ {name:"Cowork",label:"Cowork",desc:"Projects, skills and scheduled local work",href:studio+"#cowork",icon:"layout-grid"},
+ {name:"Sarvam API",label:"Sarvam API",desc:"Authenticated Malayalam inference",href:studio+"#sarvam",icon:"bot"},
+ {name:"Voice Agents",label:"Voice agents",desc:"Transcription, chat and speech pipeline",href:studio+"#sarvam",icon:"audio-lines"},
+ {name:"Content Studio",label:"Content Studio",desc:"Malayalam creative prompts and media workflows",href:studio+"#create",icon:"sparkles"},
+ {name:"Document AI",label:"Document AI",desc:"Local multilingual document retrieval and citations",href:studio+"#document",icon:"file-text"},
+ {name:"Code",label:"Code",desc:"On-device CPython WebAssembly notebooks",href:studio+"#lab",icon:"code"},
+ {name:"Token Factory",label:"Token Factory",desc:"Actual token counts and tokenizer fertility",href:studio+"#token",icon:"calculator"},
+ {name:"KeraTools",label:"Tools",desc:"Local language tools and Kerala district explorer",href:studio+"#tools",icon:"wrench"},
+ {name:"KeraWave",label:"KeraWave",desc:"Privacy and accessibility workflows",href:studio+"#wave2",icon:"shield"},
 ];
 type Cap={name:string;kind:string;status:string};
 const size=(n:number)=>new Intl.NumberFormat("en-IN",{maximumFractionDigits:1}).format(n/(1024**2))+" MiB";
@@ -50,18 +50,27 @@ export default function EcosystemHome(){
   return()=>{alive=false;window.removeEventListener("beforeinstallprompt",install);window.removeEventListener("appinstalled",installed);};
  },[]);
  const filtered=modules.filter(m=>(m.name+" "+m.desc).toLowerCase().includes(query.toLowerCase().trim()));
+ const core=filtered.filter(m=>modules.indexOf(m)<8),secondary=filtered.filter(m=>modules.indexOf(m)>=8);
+ const renderCard=(m:typeof modules[number])=><a className="eco-module" href={m.href} key={m.name}><img className="eco-module-symbol" src={"/studio/brand/icons/"+m.icon+".svg"} alt=""/><div><h3>{m.name}</h3><p>{m.desc}</p></div><span className="eco-arrow" aria-hidden="true">→</span></a>;
  return <div className="ecosystem-layout">
-  <aside className="ecosystem-sidebar"><a className="ecosystem-brand" href="/"><span lang="ml" className="ecosystem-mark">ക</span><span><strong>KeraLLM</strong><small lang="ml">കേരളത്തിന്റെ ഭാഷാ മോഡൽ</small><small>Ecosystem + KeraLab</small></span></a>
-   <a className="eco-create" href={studio+"#create"}>＋ Create New</a>
-   <nav aria-label="Ecosystem navigation"><span className="eco-nav-label">KeraLLM ecosystem</span><a className="eco-active" aria-current="page" href="/">◎ Ecosystem Home</a>{modules.map(m=><a key={m.name} href={m.href}><span aria-hidden="true">{m.symbol}</span> {m.name}</a>)}</nav>
-   <div className="eco-storage"><strong>Browser storage</strong><small>{storage?size(storage.usage)+" / "+size(storage.quota):storageChecked?"Estimate unavailable":"Checking…"}</small>{storage&&storage.quota>0&&<progress value={Math.min(storage.usage,storage.quota)} max={storage.quota} aria-label="Estimated origin storage used"/>}<small>Actual origin estimate, not a storage plan</small></div>
-  </aside>
-  <main className="ecosystem-main"><header className="eco-header"><label className="eco-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search KeraLLM modules…" aria-label="Search KeraLLM modules"/></label><a className="eco-primary" href={studio+"#create"}>＋ Create</a><a className="eco-cloud" href="/cloud">Cloud workspace</a></header>
-   <div className="eco-content"><section className="eco-hero"><div className="eco-intro"><p className="eco-eyebrow">KeraLLM ecosystem</p><h1><span lang="ml">മലയാളത്തിന്റെ സ്വന്തം AI</span> KeraLLM</h1><p>Malayalam-first AI — chat, voice, creation, learning, data, training and the KeraLab workspace. Choose local inference or your configured cloud provider.</p><div className="eco-actions"><a className="eco-primary" href={studio+"#chat"}>Open KeraChat</a><a className="eco-outline" href="/lab">Open KeraLab workspace →</a></div></div>
-     <section className="eco-engines" aria-label="Browser engine capabilities"><h2>Inference engines</h2><p>Browser capabilities, not loaded model status.</p>{caps.length?caps.map(c=><div className="eco-engine" key={c.name}><div><strong>{c.name}</strong><small>{c.kind}</small></div><span>{c.status}</span></div>):<p>Checking this browser…</p>}<p>Models require compatible hardware and consent before download. Hybrid requires explicit cloud consent; offline uses local engines.</p><p role="status">{pwa}</p>{installEvent?<button className="eco-install" onClick={()=>{void installEvent.prompt();setInstallEvent(null);}}>Install KeraLLM</button>:<p>Install from your browser menu or Add to Home Screen on mobile.</p>}</section>
-   </section>
-   <section className="eco-catalog"><div className="eco-catalog-title"><h2>Explore KeraLLM</h2><span>{filtered.length} modules</span></div><div className="eco-module-grid">{filtered.map(m=><a className="eco-module" href={m.href} key={m.name}><span className="eco-module-symbol" aria-hidden="true">{m.symbol}</span><div><h3>{m.name}</h3><p>{m.desc}</p></div><span aria-hidden="true">→</span></a>)}</div>{!filtered.length&&<p>No modules match your search.</p>}</section>
-   </div>
-  </main>
+   <aside className="ecosystem-sidebar">
+     <a className="ecosystem-brand" href="/" aria-label="KeraLLM home"><img className="ecosystem-mark" src="/studio/brand/logo.svg" alt=""/><span><strong>KeraLLM</strong><small lang="ml">മലയാളം AI</small></span></a>
+     <nav aria-label="Ecosystem navigation"><a className="eco-active" aria-current="page" href="/"><img src="/studio/brand/icons/house.svg" alt=""/> Home</a>{modules.slice(0,10).map(m=><a key={m.name} href={m.href}><img src={"/studio/brand/icons/"+m.icon+".svg"} alt=""/> {m.label}</a>)}</nav>
+     <div className="eco-storage"><strong><i/> Browser storage</strong><small>{storage?size(storage.usage)+" / "+size(storage.quota):storageChecked?"Estimate unavailable":"Checking…"}</small>{storage&&storage.quota>0&&<progress value={Math.min(storage.usage,storage.quota)} max={storage.quota} aria-label="Estimated origin storage used"/>}</div>
+     <a className="eco-cloud" href="/cloud">Cloud workspace →</a>
+   </aside>
+   <main className="ecosystem-main">
+     <div className="eco-content">
+       <div className="eco-intro">
+         <div><h1><span lang="ml">കേരളഎൽഎൽഎം</span> <b>KeraLLM</b></h1><p className="eco-subtitle">Malayalam AI Ecosystem</p><p>Chat · Voice · Learn · Create · Build — <span lang="ml">എല്ലാം മലയാളത്തിൽ</span></p></div>
+         <div className="eco-intro-actions"><span className="eco-status" role="status"><i/>{pwa.startsWith("Offline Studio shell ready")?"Offline Studio shell ready":pwa}</span><a className="eco-tour-link" href="/studio/tour/index.html">▶ Ecosystem tour</a></div>
+       </div>
+       <label className="eco-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search modules, tools and workflows" aria-label="Search KeraLLM modules"/></label>
+       <section aria-label="Core modules" className="eco-catalog"><div className="eco-module-grid">{core.map(renderCard)}</div>{!core.length&&!secondary.length&&<p>No modules match your search.</p>}</section>
+       {!query.trim()&&<section className="eco-vision"><span className="eco-vision-motif" lang="ml" aria-hidden="true">ക</span><div><h2>Our Vision</h2><p lang="ml">എല്ലാ മലയാളികൾക്കും AI</p><span>AI for every Malayali</span></div><div className="eco-kpis"><div><strong>321</strong><small>Corpus documents</small></div><div><strong>78</strong><small>Script items with audio</small></div><a href={studio+"#data"}>View data evidence →</a></div></section>}
+       <section className="eco-catalog"><div className="eco-catalog-title"><h2>Build & explore</h2></div><div className="eco-module-grid">{secondary.map(renderCard)}</div></section>
+       <section className="eco-engines" aria-label="Browser engine capabilities"><h2>Local & hybrid inference</h2><p>Browser capabilities, not loaded model status.</p><div className="eco-engine-grid">{caps.length?caps.map(c=><div className="eco-engine" key={c.name}><div><strong>{c.name}</strong><small>{c.kind}</small></div><span>{c.status}</span></div>):<p>Checking this browser…</p>}</div><p>{pwa}</p><div className="eco-actions"><a className="eco-primary" href={studio+"#chat"}>Open KeraChat →</a><a className="eco-outline" href="/lab">Open KeraLab</a>{installEvent&&<button className="eco-install" onClick={()=>{void installEvent.prompt();setInstallEvent(null);}}>Install KeraLLM</button>}</div><p>Model downloads and cloud access require consent; installed app files remain available offline.</p></section>
+     </div>
+   </main>
  </div>;
 }

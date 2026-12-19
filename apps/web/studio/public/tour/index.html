@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#04222b">
+<meta name="description" content="A guided tour of the real KeraLLM modules.">
+<title>KeraLLM · Ecosystem tour</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="./tour.css">
+<script type="module" src="./tour.mjs"></script>
+</head>
+<body>
+<header class="top">
+ <a class="brand" href="/"><img src="/studio/brand/logo.svg" alt=""><span>KeraLLM<small lang="ml">മലയാളം AI</small></span></a>
+ <a class="back" href="/">← Ecosystem home</a>
+</header>
+<main>
+ <h1>Ecosystem tour</h1>
+ <p class="intro" lang="ml">എല്ലാ മലയാളികൾക്കും AI</p>
+ <p class="muted">Explore 15 real destinations. The tour only previews navigation; it never sends prompts, runs jobs, accesses your microphone or downloads models.</p>
+ <section class="tour" aria-label="Module tour">
+  <div class="frame" id="frame" aria-live="polite">
+   <div class="step-number" id="step-number"></div>
+   <img id="module-icon" class="module-icon" alt="">
+   <h2 id="module-title"></h2>
+   <p id="module-text"></p>
+   <a id="open-module" class="primary" href="/">Open module →</a>
+  </div>
+  <progress id="progress" value="1" max="15" aria-label="Tour position"></progress>
+  <div class="controls">
+   <button id="previous" type="button" aria-label="Previous tour frame">← Previous</button>
+   <button id="play" type="button" class="primary">Play tour</button>
+   <button id="next" type="button" aria-label="Next tour frame">Next →</button>
+   <label for="speed">Speed <select id="speed"><option value="1400">1.4s</option><option value="330">0.33s</option></select></label>
+   <button id="stop" type="button">Stop</button>
+  </div>
+  <nav id="steps" aria-label="Tour steps"></nav>
+  <p class="muted note">Use ← and → to navigate. Escape stops playback. Authenticated server views need a connection and a token.</p>
+ </section>
+</main>
+</body></html>

@@ -7,6 +7,9 @@ const py=dirname(req.resolve('pyodide/package.json'));await mkdir(resolve(dist,'
 for(const f of ['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'])await copyFile(resolve(py,f),resolve(dist,'python',f));
 const sql=dirname(req.resolve('@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js'));await mkdir(resolve(dist,'duckdb'),{recursive:true});
 for(const f of ['duckdb-browser-eh.worker.js','duckdb-eh.wasm'])await copyFile(resolve(sql,f),resolve(dist,'duckdb',f));
+const fontDir=dirname(req.resolve('@fontsource/noto-sans-malayalam/package.json'));
+await copyFile(resolve(fontDir,'files/noto-sans-malayalam-malayalam-400-normal.woff2'),resolve(dist,'learn/malayalam.woff2'));
+await copyFile(resolve(fontDir,'LICENSE'),resolve(dist,'learn/font-license.txt'));
 async function walk(dir,prefix=''){const entries=await readdir(dir,{withFileTypes:true});return (await Promise.all(entries.map(e=>e.isDirectory()?walk(resolve(dir,e.name),prefix+e.name+'/'):prefix+e.name))).flat();}
 await writeFile(resolve(dist,'keracore.wasm'),await compileKeraCore());
 const assets=(await walk(dist)).filter(p=>p!=='sw.js'&&(!p.endsWith('.wasm')||p.startsWith('assets/wllama-')||p==='keracore.wasm')&&!p.startsWith('ort/')&&!p.startsWith('python/')&&!p.startsWith('duckdb/'));

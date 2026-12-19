@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="KeraLearn — learn Malayalam script, vocabulary and Manglish with curated lessons that work offline." />
+<meta name="theme-color" content="#0a3d42" />
+<meta name="color-scheme" content="light dark" />
+<title>KeraLearn — മലയാളം പഠിക്കാം | KeraLLM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a3d42'/%3E%3Ctext x='32' y='46' font-size='36' text-anchor='middle' fill='%23e8d5b7' font-family='sans-serif'%3E%E0%B4%95%3C/text%3E%3C/svg%3E" />
+<link rel="manifest" href="/manifest.json" />
+<link rel="stylesheet" href="learn.css" />
+</head>
+<body>
+<div class="kr-shell">
+<aside class="kr-sidebar">
+  <a class="kr-brand-link" href="/"><img src="/studio/brand/logo.svg" alt=""><div><strong>KeraLLM</strong><small>മലയാളം AI</small></div></a>
+  <nav aria-label="KeraLLM module navigation">
+    <a href="/"><img src="/studio/brand/icons/house.svg" alt=""/> <span>Home</span></a><a href="/studio/index.html#chat"><img src="/studio/brand/icons/message-square.svg" alt=""/> <span>Chat</span></a><a href="/studio/index.html#voice"><img src="/studio/brand/icons/mic.svg" alt=""/> <span>Voice</span></a>
+    <a href="/studio/learn/index.html" aria-current="page"><img src="/studio/brand/icons/book-open.svg" alt=""/> <span>Learn</span></a><a href="/studio/index.html#create"><img src="/studio/brand/icons/sparkles.svg" alt=""/> <span>Create</span></a>
+    <a href="/studio/index.html#cowork"><img src="/studio/brand/icons/bot.svg" alt=""/> <span>Agents</span></a><a href="/studio/index.html#data"><img src="/studio/brand/icons/database.svg" alt=""/> <span>Data</span></a>
+    <a href="/lab"><img src="/studio/brand/icons/flask-conical.svg" alt=""/> <span>Lab</span></a><a href="/studio/index.html#train"><img src="/studio/brand/icons/cpu.svg" alt=""/> <span>Train</span></a>
+    <a href="/studio/index.html#bench"><img src="/studio/brand/icons/gauge.svg" alt=""/> <span>Bench</span></a><a href="/studio/index.html#models"><img src="/studio/brand/icons/globe.svg" alt=""/> <span>Hub</span></a>
+  </nav>
+  <p class="kr-side-status"><span aria-hidden="true">●</span> Local lessons<br><small>Progress stays on your device</small></p>
+</aside>
+<div class="kr-workspace">
+<header class="kr-top">
+  <a class="kr-back" href="../index.html#learn" aria-label="Back to KeraLLM">←</a>
+  <div class="kr-brand">
+    <span class="kr-mark">ക</span>
+    <div>
+      <h1>KeraLearn</h1>
+      <small>മലയാളം പഠിക്കാം · learn Malayalam</small>
+    </div>
+  </div>
+  <div class="kr-streak" id="streak"></div>
+</header>
+
+<nav class="kr-nav" id="nav" aria-label="Lessons"></nav>
+
+<main class="kr-main">
+  <p id="audioStatus" role="status" class="kr-note"></p>
+  <div class="kr-lesson-progress"><progress id="letterProgress" aria-label="Script items marked learned" value="0" max="78"></progress><span id="letterProgressLabel">0 / 78 learned</span></div>
+  <section id="view" aria-live="polite"></section>
+  <section class="kr-detail" id="detail" hidden></section>
+</main>
+
+<footer class="kr-foot">
+  <span id="selftest" class="kr-selftest">self-test: running…</span>
+  <span class="kr-foot-note">Uploaded lesson content · bundled synthetic audio, native review pending · progress stays on this device</span>
+</footer>
+</div>
+</div>
+
+<script src="translit.js" defer></script>
+<script src="learn.js" defer></script>
+</body>
+</html>

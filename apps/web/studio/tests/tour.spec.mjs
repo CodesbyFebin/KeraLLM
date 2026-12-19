@@ -1,0 +1,32 @@
+import {test,expect} from '@playwright/test';
+
+test('15-step ecosystem tour supports real navigation, keyboard, timing and offline quiz',async({page,context})=>{
+ test.setTimeout(90000);
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/studio/tour/index.html');
+ await expect(page.getByRole('heading',{name:'Home',exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await expect(page.getByRole('navigation',{name:'Tour steps'}).getByRole('button')).toHaveCount(15);
+ await page.keyboard.press('ArrowRight');
+ await expect(page.getByRole('heading',{name:'KeraChat',exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Previous tour frame'}).click();
+ await expect(page.getByRole('heading',{name:'Home',exact:true})).toBeVisible();
+ await page.getByRole('combobox',{name:'Speed'}).selectOption('330');
+ await page.getByRole('button',{name:'Play tour'}).click();
+ await expect.poll(async()=>Number(await page.locator('#progress').getAttribute('value'))).toBeGreaterThan(1);
+ await page.getByRole('button',{name:'Pause tour'}).click();
+ const stopped=await page.locator('#step-number').textContent();
+ await page.waitForTimeout(500);
+ await expect(page.locator('#step-number')).toHaveText(stopped);
+ await page.getByRole('button',{name:'Stop',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Home',exact:true})).toBeVisible();
+ await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+ await expect.poll(()=>page.evaluate(()=>Boolean(navigator.serviceWorker.controller)),{timeout:30000}).toBe(true);
+ await context.setOffline(true);
+ await page.reload();
+ await page.getByRole('button',{name:'Tour frame 5: KeraLearn Quiz'}).click();
+ await expect(page.getByRole('link',{name:'Open KeraLearn Quiz'})).toHaveAttribute('href','/studio/learn/index.html#quiz');
+ await page.getByRole('link',{name:'Open KeraLearn Quiz'}).click();
+ await expect(page.locator('.kr-option')).toHaveCount(4);
+ await expect(page.locator('#selftest')).toHaveText('self-test: 13/13 passed');
+});
