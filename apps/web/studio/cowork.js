@@ -55,6 +55,7 @@ async function tick(){
  const due=(await records('tasks')).filter(r=>r.state==='pending'&&r.due<=Date.now()).sort((a,b)=>a.due-b.due)[0];if(due)await execute(due);
 }
 async function remote(path,payload,method=payload===undefined?'GET':'POST',binary=false){
+ if(document.querySelector('meta[name=kerallm-static-preview]'))throw Error('This feature requires the authenticated KeraLLM server; GitHub Pages hosts local tools only.');
  if(!$('cloudConsent').checked||!navigator.onLine)throw Error('Enable cloud consent in Settings and connect to the internet.');
  const token=$('token').value;if(!token)throw Error('Enter your gateway bearer token in Settings.');
  const opts={method,headers:{authorization:'Bearer '+token},cache:'no-store',signal:remoteController?.signal};

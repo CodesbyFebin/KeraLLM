@@ -1,0 +1,66 @@
+import {chromium} from '@playwright/test';
+import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const root=fileURLToPath(new URL('../.next/pages-preview/',import.meta.url));
+const port=4189,origin='http://127.0.0.1:'+port,base=origin+'/KeraLLM/';
+const server=spawn('python3',['-m','http.server',String(port),'--bind','127.0.0.1','--directory',root],{stdio:'ignore'});
+let browser;
+try{
+ for(let i=0;i<100;i++){
+  try{if((await fetch(base)).ok)break;}catch{}
+  if(i===99)throw Error('Preview server unavailable');
+  await new Promise(r=>setTimeout(r,100));
+ }
+ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
+ const context=await browser.newContext({viewport:{width:1200,height:800}});
+ const page=await context.newPage(),errors=[],outside=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ context.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))outside.push(r.url());});
+ await page.goto(base);
+ await page.waitForFunction(()=>document.querySelector('#offline-state').textContent==='App cache installed',null,{timeout:90000});
+ console.log('PASS: cache installation');
+ await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+ const manifest=await (await page.request.get(base+'manifest.json')).json();
+ assert.equal(manifest.scope,'/KeraLLM/');
+ assert.equal(await page.locator('#cards a').count(),12);
+ await page.setViewportSize({width:390,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.setViewportSize({width:1200,height:800});
+ await page.locator('#cards a').filter({hasText:'KeraChat'}).click();
+ await page.locator('#settings').waitFor();
+ await page.waitForFunction(()=>!document.querySelector('#settings').disabled);
+ assert.equal(await page.locator('#provider option[value=cloud]').isDisabled(),true);
+ await page.locator('#settings').click();
+ assert.equal(await page.locator('#token').isDisabled(),true);
+ assert.equal(await page.locator('#cloudConsent').isDisabled(),true);
+ assert.equal(await page.locator('#cloudConsent').isChecked(),false);
+ await page.locator('#close').click();
+ await page.goto(base+'studio/index.html#lab');
+ await page.locator('#datasetInput').setInputFiles({name:'local.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([{district:'കൊച്ചി',n:7},{district:'കൊച്ചി',n:35}]))});
+ await page.locator('#sqlQuery').fill('SELECT CAST(sum(n) AS INTEGER) AS total FROM dataset');
+ await page.locator('#sqlRun').click();
+ await page.waitForFunction(()=>document.querySelector('#sqlStatus').textContent.includes('1 result rows'),null,{timeout:90000});
+ assert.equal(JSON.parse(await page.locator('#sqlOutput').textContent())[0].total,42);
+ console.log('PASS: real DuckDB WASM SQL, subpath, mobile, cloud gates');
+ await context.setOffline(true);
+ await page.reload();
+ await page.locator('#sqlQuery').fill('SELECT CAST(count(*) AS INTEGER) AS n FROM dataset');
+ await page.locator('#sqlRun').click();
+ await page.waitForFunction(()=>document.querySelector('#sqlStatus').textContent.includes('1 result rows'),null,{timeout:90000});
+ assert.equal(JSON.parse(await page.locator('#sqlOutput').textContent())[0].n,2);
+ await page.goto(base+'studio/learn/index.html');
+ await page.getByText('self-test: 13/13 passed').waitFor();
+ await page.getByRole('button',{name:/Manglish/}).click();
+ await page.locator('textarea').fill('njan innu veetil varam');
+ assert.equal(await page.locator('.kr-translit-out').textContent(),'ഞാൻ ഇന്ന് വീട്ടിൽ വരാം');
+ await page.goto(base);
+ await page.locator('#cards a').filter({hasText:'KeraLearn'}).waitFor();
+ await page.goto(base+'studio/tour/index.html');
+ await page.getByRole('heading',{name:'Home',exact:true}).waitFor();
+ await page.goto(base+'server.html');
+ await page.getByRole('heading',{name:'Connected services'}).waitFor();
+ assert.deepEqual(outside,[]);
+ assert.deepEqual(errors,[]);
+ console.log('PASS: offline SQL, Malayalam lessons, home, tour, server notice; no out-of-scope requests or page errors');
+}finally{await browser?.close();server.kill();}

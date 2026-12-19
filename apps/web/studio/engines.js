@@ -25,6 +25,7 @@ export async function generate(provider,messages,opts){const {signal,onText,onPr
   const session=await api.create({signal,monitor(m){m.addEventListener('downloadprogress',e=>onProgress(`Native model: ${Math.round(e.loaded*100)}%`));}});try{for await(const chunk of session.promptStreaming(messages.map(m=>m.role+': '+m.content).join('\n'),{signal})){check(signal);onText(chunk);}}finally{session.destroy();}return {};
  }
  if(provider==='cloud'){
+  if(globalThis.document?.querySelector('meta[name=kerallm-static-preview]'))throw Error('Cloud inference is unavailable on GitHub Pages.');
   if(!token)throw Error('Gateway token required');const request=async(path,body)=>{const r=await fetch('/api/'+path,{method:'POST',headers:{authorization:'Bearer '+token,'content-type':'application/json'},body:JSON.stringify(body),signal});if(!r.ok)throw Error('Gateway HTTP '+r.status);return r;};
   const prompt=messages.at(-1).content;const sid=cloudSession|| (await (await request('sessions',{title:prompt.slice(0,80)})).json()).id;
   const r=await request('chat',{session_id:sid,prompt});let done=false;for await(const e of events(r.body)){if(e.type==='token')onText(e.text||'');if(e.type==='error')throw Error(e.message);if(e.type==='done')done=true;}if(!done)throw Error('Gateway stream incomplete');return {cloudSession:sid};
