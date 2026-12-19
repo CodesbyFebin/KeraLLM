@@ -1,5 +1,7 @@
 # Model card — implementation, not released weights
 
+KeraLLM is the workspace brand, not an assertion that any current chat runtime loads KeraLLM-trained weights. Browser chat identifies its upstream runtime/model; imported GGUF filenames and remote gateway identifiers are not checkpoint provenance. The separate KeraCore experimental float32 engine is not a GGUF or a production chat checkpoint. The Stories-15M test is an English smoke test and neither its speed nor its output establishes Malayalam quality.
+
 KeraLLM v0.1.0 is code; no KeraLLM-7B / 105B or fine-tuned speech weights
 have been trained, evaluated, published or licensed by this change.
 

@@ -1,71 +1,4 @@
-<div align="center">
-
-<img width="2736" height="912" alt="readme-banner-for-kerallm" src="https://github.com/user-attachments/assets/1ed87bbc-f881-4987-9cce-9dd676513971" />
-
-### KeraLLM                  മലയാളത്തിന്റെ AI · Kerala's own AI workspace
-
-Malayalam-first AI ecosystem. GGUF inference in the browser, local notebooks,
-voice, model training and a data workspace. Built in Kerala. Self-hosted. Open source.
- <a href="https://github.com/CodesbyFebin/KeraLLM/actions/workflows/ci.yml">
-   <img alt="CI" src="https://github.com/CodesbyFebin/KeraLLM/actions/workflows/ci.yml/badge.svg" /></a>
-  <img alt="License" src="docs/badges/license.svg" />
-  <img alt="Node" src="docs/badges/node.svg" />
-  <img alt="Python" src="docs/badges/python.svg" />
-  <img alt="Next.js" src="docs/badges/nextjs.svg" />
-  <img alt="TypeScript" src="docs/badges/typescript.svg" />
-  <img alt="pnpm" src="docs/badges/pnpm.svg" />
-  <img alt="Docker" src="docs/badges/docker.svg" />
-<br />
-  <img alt="Inference" src="docs/badges/inference.svg" />
-  <img alt="GGUF" src="docs/badges/gguf.svg" />
-  <img alt="Offline" src="docs/badges/offline.svg" />
-  <img alt="WebGPU" src="docs/badges/webgpu.svg" />
-  <img alt="Isolation" src="docs/badges/isolation.svg" />
-  <img alt="Inference location" src="docs/badges/inbrowser.svg" />
-  <img alt="Runtime" src="docs/badges/wasm.svg" />
-<br />
-  <img alt="Malayalam" src="docs/badges/malayalam.svg" />
-  <img alt="Script items" src="docs/badges/script.svg" />
-  <img alt="Audio" src="docs/badges/audio.svg" />
-  <img alt="Tokenizer" src="docs/badges/tokenizer.svg" />
-  <img alt="Token efficiency" src="docs/badges/fertility.svg" />
-  <img alt="Corpus" src="docs/badges/corpus.svg" />
-  <img alt="DuckDB" src="docs/badges/duckdb.svg" />
-  <img alt="Arrow" src="docs/badges/arrow.svg" />
-<br />
-  <img alt="JS tests" src="docs/badges/tests-js.svg" />
-  <img alt="Python tests" src="docs/badges/tests-py.svg" />
-  <img alt="Browser tests" src="docs/badges/tests-pw.svg" />
-  <img alt="Audit" src="docs/badges/audit.svg" />
-  <img alt="Status" src="docs/badges/status.svg" />
-  <img alt="PRs" src="docs/badges/prs.svg" />
-
-[Quick start](#quick-start--existing-inference-provider) ·
-[Docker](#local-docker-deployment) ·
-[What is implemented](#what-is-implemented) ·
-[Tests](#tests) ·
-[Browser studio](#kerallm-20--browser-studio) ·
-[KeraLLM 3.0](#kerallm-30--local-ai-ecosystem-feature-branch) ·
-[KeraLab](#kerallab-server-workspace-and-master-registry) ·
-[Upstream audit](docs/UPSTREAM-AUDIT.md) ·
-[KeraLearn](apps/web/public/learn/)
-
-</div>
-<img width="1024" height="576" alt="full-app" src="https://github.com/user-attachments/assets/8b8ae222-6cdb-4e52-ab88-2eb7d6b08dee" />
-
-<sub>KeraLearn's 78-item script · real GGUF generation in the browser · the workspace — captured from a local run</sub>
-<img width="2560" height="864" alt="image" src="https://github.com/user-attachments/assets/a693c376-8767-4ac3-a9b9-32a329b16c0e" />
-
-<br />
-
-<table>
-<tr><td><b>Inference</b></td><td>GGUF through wllama (llama.cpp → WebAssembly), in the browser</td></tr>
-<tr><td><b>Language</b></td><td>Malayalam-first: 78 script items with 78 recorded clips</td></tr>
-<tr><td><b>Data</b></td><td>DuckDB WASM + Arrow in the browser; Polars + safetensors for corpus work</td></tr>
-<tr><td><b>Offline</b></td><td>Banner, badges and audio ship with the repo — nothing to fetch at render time</td></tr>
-<tr><td><b>Honest limits</b></td><td>No trained model bundled. Measured numbers are labelled with the model they came from.</td></tr>
-</table>
----
+# KeraLLM · മലയാളത്തിന്റെ AI
 
 Malayalam-first AI workspace. A Next.js 15 web application, Python gateway,
 GPU inference services, a real MCP STDIO server, and model training/evaluation tools.
@@ -173,7 +106,7 @@ retain their own licenses. Review them before commercial deployment.
 The existing authenticated FastAPI workspace (including MCP/backend tools and media) remains at `/`. The new local-first studio is linked from it at `/studio/index.html`. It uses real SDKs and shows provider errors rather than generating synthetic answers.
 
 - **Transformers.js:** CPU/WASM, onnx-community/SmolLM2-135M-Instruct-ONNX (q4). Small model intended for hardware compatibility; Malayalam answer quality is not guaranteed.
-- **WebLLM:** WebGPU and models in the installed SDK catalog; default Qwen2.5 0.5B. The selected model ID is validated.
+- **WebLLM:** WebGPU and models in the installed SDK catalog; the actual selected catalog ID. The selected model ID is validated.
 - **wllama:** choose a compatible GGUF file in settings; single-threaded WASM; chat template compatibility depends on the GGUF.
 - **Chrome Prompt API:** browser-provided LanguageModel, if available; download and language support depend on Chrome and device.
 - **Cloud:** explicit opt-in and in-memory bearer token; existing authenticated gateway/session/NDJSON chat. No silent cloud fallback or automatic replays. Cloud messages are stored by the service according to its configuration.

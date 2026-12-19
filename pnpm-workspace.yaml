@@ -3,3 +3,6 @@ packages:
 allowBuilds:
   onnxruntime-node: false
   protobufjs: false
+# Next.js pins an older PostCSS release affected by two high-severity advisories.
+overrides:
+  postcss: 8.5.35

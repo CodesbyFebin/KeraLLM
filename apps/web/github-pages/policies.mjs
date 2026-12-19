@@ -12,9 +12,9 @@ const modelSources=[
  'https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/',
 ];
 // DuckDB/Arrow constructs functions dynamically; keep unsafe-eval limited to Studio.
-const studio=shared+"; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self' blob: "+modelSources.join(' ');
-export function injectPolicy(html,isStudio=false){
- const policy=isStudio?studio:local;
+const studio=shared.replace("frame-src 'none'","frame-src 'self'")+"; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; connect-src 'self' blob: "+modelSources.join(' ');
+export function injectPolicy(html,isStudio=false,bootstrapHash){
+ const policy=isStudio?studio.replace("script-src 'self'","script-src 'self' 'sha256-"+bootstrapHash+"'"):local;
  // Put CSP immediately after <head>, before scripts, styles and resource hints.
  return html.replace(/<head>/i,'<head><meta http-equiv="Content-Security-Policy" content="'+policy+'">');
 }

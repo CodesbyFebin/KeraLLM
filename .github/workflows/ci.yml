@@ -121,8 +121,8 @@ jobs:
           python test_tokenizer.py
           python test_corpus.py
           python test_profiles.py
+          python test_cpt_tokens.py
           python tokenizer/test_indic_shift.py
-          python tokenizer/test_count_corpus.py
           python ../../scripts/check_upstream_audit.py
 
       - run: python -m unittest discover -s tests -v

@@ -16,3 +16,14 @@ export function modelDetails(provider,id){
  }
  return modelCard[provider]||'Unknown model.';
 }
+
+// A workspace brand is not evidence of the checkpoint being executed.
+export function inferenceIdentity(provider,{gpuModel,gguf}={}){
+ if(provider==='transformers')return 'SmolLM2-135M-Instruct · upstream ONNX q4';
+ if(provider==='webllm')return modelIds.includes(gpuModel)?gpuModel+' · upstream MLC':'WebLLM · model not selected';
+ if(provider==='wllama')return gguf?.name?'Imported GGUF: '+gguf.name+' (identity unverified)':'wllama · import GGUF weights';
+ if(provider==='chrome')return 'Browser-native LanguageModel · checkpoint not exposed';
+ if(provider==='cloud')return 'Authenticated gateway · checkpoint not verified by browser';
+ if(provider==='hybrid')return 'Hybrid · actual checkpoint depends on selected runtime';
+ return 'Unknown model';
+}

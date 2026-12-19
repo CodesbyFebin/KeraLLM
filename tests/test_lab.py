@@ -42,6 +42,23 @@ class LabTests(unittest.TestCase):
         self.assertEqual(response.status_code, 201, response.text)
         return response.json(), rows
 
+    def test_record_routes_require_authorization(self):
+        dataset, _ = self.data()
+        item = {"title": "Private notebook", "cells": ["print(42)"], "dataset_id": dataset["id"]}
+        result = self.client.post("/lab/notebooks", headers=ALICE, json=item)
+        self.assertEqual(result.status_code, 201)
+        notebook = "/lab/notebooks/" + result.json()["id"]
+        data = "/lab/datasets/" + dataset["id"]
+        for headers in ({}, {"Authorization": "Bearer " + "z" * 40}):
+            for route in ("/lab/datasets", "/lab/notebooks", data, notebook, "/lab/competitions"):
+                self.assertEqual(self.client.get(route, headers=headers).status_code, 401)
+            for route in (data, notebook):
+                self.assertEqual(self.client.delete(route, headers=headers).status_code, 401)
+            self.assertEqual(self.client.post("/lab/notebooks", headers=headers, json=item).status_code, 401)
+            self.assertEqual(self.client.post(notebook, headers=headers, json=dict(item, version=1)).status_code, 401)
+        self.assertEqual(self.client.get(notebook, headers=ALICE).json()["cells"], item["cells"])
+        self.assertEqual(self.client.get(data, headers=ALICE).status_code, 200)
+
     def test_datasets_persist_and_isolate(self):
         result, rows = self.data()
         url = "/lab/datasets/" + result["id"]

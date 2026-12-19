@@ -1,0 +1,27 @@
+{
+  "kind": "kerallm-cpt-token-profile-v1",
+  "corpus_sha256": "9f01bad6b7d11230579e3020a5162a86c66557c9e1c572037e0196a15d0a8090",
+  "tokenizer_sha256": "49a65ef9f7a2de8adae4e1283d011d5cff45c1e7bf8f15c04730c381d4f76b49",
+  "tokenizers_version": "0.23.3",
+  "pyarrow_version": "26.0.1",
+  "special_tokens": false,
+  "documents": 321,
+  "characters": 1863266,
+  "whitespace_words": 185868,
+  "tokens": 357043,
+  "targets": [
+    {
+      "tokens": 100000000,
+      "coverage_percent": 0.357043,
+      "corpus_multiple": 280.07830989544675,
+      "whole_corpus_passes": 281
+    },
+    {
+      "tokens": 500000000,
+      "coverage_percent": 0.0714086,
+      "corpus_multiple": 1400.3915494772339,
+      "whole_corpus_passes": 1401
+    }
+  ],
+  "limitations": "Token totals do not establish rights, unique training signal, or model readiness. Repeated epochs are not new data."
+}

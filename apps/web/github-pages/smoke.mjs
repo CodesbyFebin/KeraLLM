@@ -64,6 +64,12 @@ try{
  await page.locator('#sqlRun').click();
  await page.waitForFunction(()=>document.querySelector('#sqlStatus').textContent.includes('1 result rows'),null,{timeout:90000});
  assert.equal(JSON.parse(await page.locator('#sqlOutput').textContent())[0].n,2);
+ await page.getByRole('textbox',{name:'Python cell 1'}).fill('print(6*7)');
+ await page.locator('#runNotebook').click();
+ await page.waitForFunction(()=>document.querySelector('#labOutput').textContent.includes('42'),null,{timeout:90000});
+ await page.waitForFunction(()=>!document.querySelector('iframe[title="Isolated Python execution"]'),null,{timeout:90000});
+ await page.waitForFunction(()=>document.querySelector('#labResult').textContent.includes('Completed'),null,{timeout:90000});
+ console.log('PASS: offline isolated CPython after reload');
  await page.goto(base+'studio/learn/index.html');
  await page.getByText('self-test: 13/13 passed').waitFor();
  await page.getByRole('button',{name:/Manglish/}).click();

@@ -33,16 +33,18 @@ function projectPaths(text){
    .replace(/href:\s*'\/lab#(datasets|competitions)'/g,(_,section)=>"href:'"+base+"server.html#"+section+"'")
    .replace(/scope:\s*(['"`])\/\1/g,(_,q)=>'scope:'+q+base+q);
 }
+const bootstrap=await readFile(resolve(web,'studio/sandbox-bootstrap.js'));
+const bootstrapHash=createHash('sha256').update(bootstrap).digest('base64');
 for(const f of await walk(resolve(out,'studio'),'studio/')){
  // Vendor runtime files are copied untouched. Rewrite compiled app literals and local navigation.
  if(!/\.(?:html|js|mjs|css)$/.test(f)||/studio\/(?:ort|python|duckdb|licenses)\//.test(f))continue;
  const file=resolve(out,f);
  let text=projectPaths(await readFile(file,'utf8'));
- if(f.endsWith('.html'))text=injectPolicy(text,f==='studio/index.html');
+ if(f.endsWith('.html')&&f!=='studio/lab-sandbox.html')text=injectPolicy(text,f==='studio/index.html',bootstrapHash);
  if(f==='studio/index.html'){
   text=text.replace('</head>','<meta name="kerallm-static-preview" content="true"><meta name="referrer" content="no-referrer"></head>')
     .replace('Hybrid · consented cloud / local WASM','Hybrid · local WASM only')
-    .replace('<option value="cloud">KeraLLM · cloud</option>','<option value="cloud" disabled>Cloud · server required</option>')
+    .replace('<option value="cloud">Authenticated gateway · cloud</option>','<option value="cloud" disabled>Cloud · server required</option>')
     .replace('KeraLab · Server workspace','KeraLab · Local workspace')
     .replace('Cloud workspace · MCP &amp; media','Cloud services · server required')
     .replace('Cloud workspace · MCP & media','Cloud services · server required')
