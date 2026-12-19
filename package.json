@@ -7,6 +7,28 @@
     "dev": "pnpm --filter @kerallm/web dev",
     "build": "pnpm --filter @kerallm/web build",
     "typecheck": "pnpm --filter @kerallm/web typecheck",
-    "test": "pnpm --filter @kerallm/web test"
-  }
+    "test": "pnpm --filter @kerallm/web test",
+    "lint": "python -m ruff check agents inference training tests scripts",
+    "test:coverage": "pnpm --filter @kerallm/web test:coverage",
+    "test:coverage:python": "python -c \"from pathlib import Path; Path('reports').mkdir(exist_ok=True)\" && python -m coverage run -m unittest discover -s tests -v && python -m coverage report -m && python -m coverage xml"
+  },
+  "description": "KeraLLM \u2014 Malayalam-first local and hybrid AI workspace, gateway and tooling",
+  "keywords": [
+    "malayalam",
+    "local-ai",
+    "webassembly",
+    "rag",
+    "fastapi",
+    "pwa"
+  ],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CodesbyFebin/KeraLLM.git"
+  },
+  "author": "CodesbyFebin",
+  "bugs": {
+    "url": "https://github.com/CodesbyFebin/KeraLLM/issues"
+  },
+  "homepage": "https://codesbyfebin.github.io/KeraLLM/"
 }

@@ -27,6 +27,8 @@ try{
  assert.equal(await page.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]')!==null),true);
  await page.waitForFunction(()=>document.querySelector('#offline-state').textContent==='App cache installed',null,{timeout:90000});
  console.log('PASS: cache installation');
+ const llms=await page.evaluate(async url=>{const r=await fetch(url);if(!r.ok)throw Error('llms.txt unavailable');return r.text();},base+'llms.txt');
+ assert.match(llms,/No trained production KeraLLM/);
  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
  const manifest=await (await page.request.get(base+'manifest.json')).json();
  assert.equal(manifest.scope,'/KeraLLM/');

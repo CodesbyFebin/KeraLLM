@@ -5,6 +5,10 @@ COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY apps/web/package.json apps/web/package.json
 RUN pnpm install --frozen-lockfile
 COPY apps/web apps/web
+# Studio imports evidence JSON and ships source documentation at build time.
+COPY llms.txt llms.txt
+COPY docs docs
+COPY training/v3/verification training/v3/verification
 RUN pnpm build
 FROM node:24-bookworm-slim
 WORKDIR /app

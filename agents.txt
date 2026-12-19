@@ -1,0 +1,10 @@
+# KeraLLM — orientation for coding agents
+
+See AGENTS.md for contributor conventions, README.md for real setup, and
+docs/SPEC_COVERAGE.md for implemented features and limitations.
+
+KeraLLM is a Malayalam-first AI workspace and training toolkit, not a
+published model or npm package. Clone the repository; configure actual
+providers and install dependencies. Run pnpm lint, pnpm typecheck, pnpm test,
+Python unittest and relevant browser tests. Keep credentials out of source
+and never fabricate model results.

@@ -1,0 +1,26 @@
+# KeraLLM
+
+> Malayalam-first local and hybrid AI workspace and training toolkit.
+> Open-source Apache-2.0 code; pre-release. No trained production KeraLLM
+> chat checkpoint or provider credentials are bundled.
+
+## Documentation
+
+- [KeraDocs](https://codesbyfebin.github.io/KeraLLM/studio/docs/index.html): Guides, tutorials and references.
+- [Browser preview](https://codesbyfebin.github.io/KeraLLM/): Local-only PWA.
+- [Source and setup](https://github.com/CodesbyFebin/KeraLLM#readme): Clone the monorepo, configure actual providers and install dependencies.
+- [Architecture](https://github.com/CodesbyFebin/KeraLLM/blob/main/docs/ARCHITECTURE.md)
+- [API](https://github.com/CodesbyFebin/KeraLLM/blob/main/docs/API.md)
+- [Deployment](https://github.com/CodesbyFebin/KeraLLM/blob/main/docs/DEPLOYMENT.md)
+- [Training](https://github.com/CodesbyFebin/KeraLLM/blob/main/docs/TRAINING.md)
+- [Model card and limitations](https://github.com/CodesbyFebin/KeraLLM/blob/main/docs/MODEL_CARD.md)
+- [Security policy](https://github.com/CodesbyFebin/KeraLLM/blob/main/SECURITY.md)
+- [Specification coverage](https://github.com/CodesbyFebin/KeraLLM/blob/main/docs/SPEC_COVERAGE.md)
+
+## Use
+
+Browser inference requires supported models and device capabilities. Connected
+voice, media, model serving and shared workspaces require a configured
+authenticated gateway. All models and datasets retain their own license and
+usage requirements. See the source docs for provider-specific setup and
+measured evidence.

@@ -1,5 +1,13 @@
 # KeraLLM · മലയാളത്തിന്റെ AI
 
+
+[![CI](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/ci.yml)
+[![Dependency audit](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/dependency-audit.yml/badge.svg?branch=main)](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/dependency-audit.yml)
+[![Pages preview](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/pages.yml)
+[![CodeQL](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/codeql.yml)
+
+[Live browser preview](https://codesbyfebin.github.io/KeraLLM/) · [KeraDocs](https://codesbyfebin.github.io/KeraLLM/studio/docs/index.html) · [License (Apache-2.0)](LICENSE) · [Issues](https://github.com/CodesbyFebin/KeraLLM/issues) · [Stargazers](https://github.com/CodesbyFebin/KeraLLM/stargazers) · [Forks](https://github.com/CodesbyFebin/KeraLLM/forks)
+
 Malayalam-first AI workspace. A Next.js 15 web application, Python gateway,
 GPU inference services, a real MCP STDIO server, and model training/evaluation tools.
 
@@ -7,6 +15,16 @@ GPU inference services, a real MCP STDIO server, and model training/evaluation t
 no model is claimed trained, and no generated responses are fabricated. An
 operator must configure and test inference checkpoints and credentials. A healthy
 gateway means only that the gateway and its database are reachable.
+
+## Contents
+
+- [Quick start](#quick-start--existing-inference-provider)
+- [Docker deployment](#local-docker-deployment)
+- [Implemented features](#what-is-implemented)
+- [Tests and coverage](#tests)
+- [Documentation](#documentation)
+- [Troubleshooting and FAQ](#troubleshooting-and-faq)
+- [Security, releases and contribution](#security-releases-and-contribution)
 
 ## Quick start — existing inference provider
 
@@ -35,6 +53,7 @@ uvicorn agents.api:app --port 8080
 
 ```bash
 set -a; source .env; set +a
+pnpm --filter @kerallm/web build:studio
 pnpm dev
 ```
 
@@ -91,9 +110,26 @@ Run `python scripts/live_smoke.py --all --audio /path/to/malayalam.wav` against
 an actual running deployment after exporting KERALLM_API_URL and KERALLM_TOKEN.
 This is a strict live test and fails if an expected service is unavailable.
 
+### Coverage and reproducibility
+
+```bash
+pnpm test:coverage
+mkdir -p reports
+python -m coverage run -m unittest discover -s tests -v
+python -m coverage report -m
+python -m coverage xml
+```
+
+CI collects measured Node unit coverage and uploads the Python XML report.
+Coverage describes the exercised test suite, not end-to-end GPU/model quality.
+Python coverage omits the separately validated training/v3 pipeline. Suite skips
+and untested provider/device paths remain visible. Use `nvm use` with the pinned
+`.nvmrc`; CI tests both Node 22 and Node 24. Run `pnpm lint` for Ruff and
+`pnpm typecheck` for strict TypeScript.
+
 ## Documentation
 
-[**KeraDocs — searchable offline guides, tutorials and references**](https://codesbyfebin.github.io/KeraLLM/studio/docs/index.html) · [GitHub Wiki](https://github.com/CodesbyFebin/KeraLLM/wiki) · [Source documents](docs/)
+[**KeraDocs — searchable offline guides, tutorials and references**](https://codesbyfebin.github.io/KeraLLM/studio/docs/index.html) · [GitHub Wiki](https://github.com/CodesbyFebin/KeraLLM/wiki) · [Source documents](docs/) · [LLM-readable index](llms.txt)
 
 [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) ·
 [Deployment](docs/DEPLOYMENT.md) · [Training](docs/TRAINING.md) ·
@@ -191,3 +227,28 @@ agents. See [Cowork setup and archive audit](docs/COWORK.md). Cloud services
 require server-side credentials; scheduled inference runs only while the app is open.
 
 - [Upstream repository audit and new local SQL / training inspection workflows](docs/UPSTREAM-AUDIT.md)
+
+
+## Troubleshooting and FAQ
+
+| Symptom | What to check |
+|---|---|
+| Browser model does not load | Check consent, network, storage/memory, model compatibility and WebGPU capability. Choose the supported CPU/WASM runtime or import compatible GGUF weights. |
+| Offline launch fails | Allow the app cache to install while online; use the preview's missing-files repair control. Model weights are separate and browser storage can be evicted. |
+| HTTP 401 | Enter the operator-issued workspace token. Do not paste provider keys into browser chat. |
+| HTTP 503 | The required provider is not configured or available. Set the actual server-side endpoint/model/key and test it. No fake inference is returned. |
+| Missing Studio assets in dev | Run `pnpm --filter @kerallm/web build:studio` before launching Next.js. |
+| Compose asks for POSTGRES_PASSWORD | Copy `.env.example` to a private `.env`, set a strong URL-safe password and generate user credentials. Never commit them. |
+| Speech unavailable on Pages | Cloud speech needs the authenticated gateway and provider credentials; the static preview deliberately disables this path. |
+| Where are KeraLLM 7B/Nano weights? | No trained production KeraLLM chat checkpoint has been released. Upstream models are separate and their licenses apply. |
+
+For full instructions, use [KeraDocs](https://codesbyfebin.github.io/KeraLLM/studio/docs/index.html),
+[deployment](docs/DEPLOYMENT.md), and [security](docs/SECURITY.md).
+
+## Security, releases and contribution
+
+- [Private vulnerability reporting policy](SECURITY.md) and [technical security notes](docs/SECURITY.md).
+- [Contributing guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md), and [changelog](CHANGELOG.md).
+- [Code scanning](https://github.com/CodesbyFebin/KeraLLM/actions/workflows/codeql.yml), dependency audit, and weekly Dependabot updates.
+- The root `Dockerfile` builds the non-root gateway; Compose also builds the web and optional GPU services. CI builds and smoke-tests API/web containers, without GPU weights.
+- The [release workflow](.github/workflows/release.yml) packages a tested browser preview and SHA-256 checksum when a maintainer pushes a valid version tag on main. No automatic tag, stable release, package publication or checkpoint is implied. See [repository quality](docs/REPOSITORY-QUALITY.md) for coverage and remaining limits.

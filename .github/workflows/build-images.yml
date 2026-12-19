@@ -10,7 +10,13 @@ jobs:
     environment: release
     strategy:
       matrix:
-        service: [web, api, gpu]
+        include:
+          - service: web
+            dockerfile: infra/docker/web.Dockerfile
+          - service: api
+            dockerfile: Dockerfile
+          - service: gpu
+            dockerfile: infra/docker/gpu.Dockerfile
     steps:
       - name: Configure Git object format
         shell: bash
@@ -38,6 +44,6 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
-          file: infra/docker/${{ matrix.service }}.Dockerfile
+          file: ${{ matrix.dockerfile }}
           push: true
           tags: ${{ steps.tags.outputs.tag }}

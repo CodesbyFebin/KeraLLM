@@ -8,3 +8,20 @@ node_modules
 .venv
 data
 checkpoints
+
+# Generated outputs and local artifacts are not image inputs.
+apps/web/public/studio
+apps/web/public/kerallm-sw.js
+apps/web/public/llms.txt
+apps/web/test-results
+reports
+coverage
+htmlcov
+**/.coverage*
+**/.pytest_cache
+**/.ruff_cache
+training/v3/datasets/raw
+training/v3/datasets/processed/**/*.parquet
+training/v3/tokenizer/trained/*.json
+training/v3/tokenizer/baselines/*.json
+training/v3/tokenizer/data

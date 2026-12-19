@@ -1,0 +1,73 @@
+name: Package browser preview release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate version tag and configure Git object format
+        env:
+          TAG: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "Invalid version tag"; exit 1; }
+          if [[ ${#GITHUB_SHA} -eq 64 ]]; then
+            echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify tagged commit is on main
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$(git rev-parse "$GITHUB_REF^{commit}")"
+          git merge-base --is-ancestor HEAD origin/main
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter @kerallm/web build:studio
+      - run: node apps/web/github-pages/build.mjs
+      - run: pnpm --filter @kerallm/web exec playwright install --with-deps chromium
+      - run: node apps/web/github-pages/smoke.mjs
+      - name: Package checked browser preview
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          mkdir -p release
+          (cd apps/web/.next/pages-preview && zip -q -r "$GITHUB_WORKSPACE/release/kerallm-browser-$TAG.zip" KeraLLM)
+          (cd release && sha256sum "kerallm-browser-$TAG.zip" > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-release
+          path: release/
+          if-no-files-found: error
+  publish:
+    runs-on: ubuntu-latest
+    needs: package
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: browser-release
+          path: release/
+      - name: Verify checksum and publish a pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          (cd release && sha256sum --check SHA256SUMS)
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --title "KeraLLM $TAG — browser preview" --notes "Tested local-browser application and source release. No trained KeraLLM checkpoint or server credentials are bundled." "release/kerallm-browser-$TAG.zip" release/SHA256SUMS

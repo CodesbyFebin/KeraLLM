@@ -15,16 +15,24 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["ruff>=0.11,<1", "pytest>=8,<10"]
+dev = ["ruff>=0.11,<1", "pytest>=8,<10", "coverage>=7.6,<8"]
 gpu = ["torch>=2.5", "transformers>=4.55,<6", "diffusers>=0.36,<1", "accelerate>=1.0", "scipy>=1.14", "sentencepiece", "imageio[ffmpeg]", "soundfile", "protobuf"]
 train = ["torch>=2.5", "transformers>=4.55,<6", "datasets>=3,<6", "tokenizers>=0.21", "accelerate>=1.0", "trl>=0.20,<2"]
 
 [tool.setuptools.packages.find]
 include = ["agents*", "inference*", "training*"]
-[tool.ruff]
-line-length = 110
-target-version = "py311"
-[tool.ruff.lint]
-select = ["E4", "E7", "E9", "F"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["agents", "inference", "training"]
+data_file = "reports/.coverage"
+omit = ["training/v3/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
+
+[tool.coverage.xml]
+output = "reports/coverage.xml"

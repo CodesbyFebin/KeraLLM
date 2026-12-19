@@ -27,7 +27,8 @@ const bootstrapHash=createHash('sha256').update(bootstrap).digest('base64');
 const sandboxPolicy="default-src 'none'; script-src 'sha256-"+bootstrapHash+"' blob: 'wasm-unsafe-eval'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'";
 await writeFile(resolve(dist,'lab-sandbox.html'),'<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+sandboxPolicy+'"><title>Isolated notebook</title></head><body><script>'+bootstrap+'</script></body></html>');
 const assets=(await walk(dist)).filter(p=>p!=='sw.js'&&(!p.endsWith('.wasm')||p.startsWith('assets/wllama-')||p==='keracore.wasm')&&!p.startsWith('ort/')&&!p.startsWith('python/')&&!p.startsWith('duckdb/'));
-const rootFiles=['manifest.json','favicon.svg','favicon.ico','kerallm-192.png','kerallm-512.png','offline.html'];
+await copyFile(new URL('../../../llms.txt',import.meta.url),resolve('public','llms.txt'));
+const rootFiles=['manifest.json','favicon.svg','favicon.ico','kerallm-192.png','kerallm-512.png','offline.html','llms.txt'];
 const hash=createHash('sha256');for(const f of assets.sort())hash.update(await readFile(resolve(dist,f)));for(const f of rootFiles)hash.update(await readFile(resolve('public',f)));hash.update(await readFile(resolve(py,'package.json')));for(const f of ['duckdb-browser-eh.worker.js','duckdb-eh.wasm'])hash.update(await readFile(resolve(dist,'duckdb',f)));hash.update(await readFile(new URL('./worker-source.mjs',import.meta.url)));
 await writeFile(resolve('public','kerallm-sw.js'),workerSource(hash.digest('hex').slice(0,16),[...rootFiles.map(f=>'/'+f),...assets.map(f=>'/studio/'+f)]));
 // Retire the legacy narrower worker; it must stop intercepting before the unified root scope controls Studio.

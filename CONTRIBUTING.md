@@ -25,3 +25,8 @@ Publications in KeraLab are authenticated, explicitly shared text and metadata,
 not verified artifacts or endorsements. Keep personal data, private data,
 credentials and unauthorized material out of publications. For security issues,
 use the project's documented private reporting channel if configured.
+
+
+Read the [Code of Conduct](CODE_OF_CONDUCT.md) and [security policy](SECURITY.md).
+Do not report vulnerability details publicly. Run `pnpm test:coverage` for
+Node unit coverage and `pnpm test:coverage:python` for Python unit coverage. Preserve the results and disclose skips.

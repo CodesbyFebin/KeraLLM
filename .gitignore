@@ -1,6 +1,4 @@
-.env
-.env.local
-.env.*.local
+.env*
 !.env.example
 node_modules/
 .next/
@@ -34,3 +32,12 @@ apps/web/public/kerallm-sw.js
 !apps/web/public/learn/data/*.json
 !apps/web/public/learn/data/audio/
 !apps/web/public/learn/data/audio/*.mp3
+
+# Local coverage reports
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+
+# Generated from the canonical repository llms.txt
+apps/web/public/llms.txt
