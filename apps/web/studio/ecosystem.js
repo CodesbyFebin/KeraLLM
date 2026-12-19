@@ -1,3 +1,4 @@
+import {initLexicon,resetLexicon} from './lexicon-ui.js';
 import {get,put,clear,all,remove} from './storage.js';
 import {correctionRecord,correctionRecords,candidateExport} from './contribution.mjs';
 import registry from './registry.json';
@@ -55,10 +56,10 @@ function initCorrections(){
  };
  $('exportCorrections').onclick=async()=>{if(!confirm('Download unreviewed text drafts and local consent receipts? Share only with authorized reviewers. This export grants no training rights.'))return;try{const data=candidateExport(await all('workspace'));if(data.records.length)download('kerallm-correction-drafts.json',JSON.stringify(data,null,2));}catch(e){$('correctionStatus').textContent='Export failed: '+e.message;}};
 }
-export async function resetEcosystem(){stopNotebook('Stopped');await clear('workspace');state=defaults();renderLearn();renderNotebook();resetCorrectionForm();await renderCorrections();}
+export async function resetEcosystem(){stopNotebook('Stopped');await clear('workspace');state=defaults();renderLearn();resetLexicon();renderNotebook();resetCorrectionForm();await renderCorrections();}
 export async function exportEcosystem(){return await all('workspace');}
 export async function initEcosystem(actions){chatActions=actions;state=await get('workspace','ecosystem')||defaults();
- for(const name of routes){const b=button(titles[name],()=>navigate(name));b.dataset.view=name;$('moduleNav').append(b);}window.addEventListener('hashchange',()=>selectRoute(location.hash.slice(1)));selectRoute(location.hash.slice(1));renderLearn();renderData();renderTrain();renderBench();renderNotebook();initCorrections();await renderCorrections();
+ for(const name of routes){const b=button(titles[name],()=>navigate(name));b.dataset.view=name;$('moduleNav').append(b);}window.addEventListener('hashchange',()=>selectRoute(location.hash.slice(1)));selectRoute(location.hash.slice(1));renderLearn();await initLexicon(speakLocal);renderData();renderTrain();renderBench();renderNotebook();initCorrections();await renderCorrections();
  $('tutor').onclick=()=>stagePrompt('എന്നെ മലയാളം പഠിപ്പിക്കുക. Give me a short beginner lesson, with Malayalam examples and English explanations.');
  $('printLesson').onclick=()=>{document.body.classList.add('print-lesson');try{window.print();}finally{document.body.classList.remove('print-lesson');}};
  $('resetQuiz').onclick=async()=>{state.answers={};await save();renderLearn();};
