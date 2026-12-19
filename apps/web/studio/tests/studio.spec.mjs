@@ -14,11 +14,12 @@ test('real IndexedDB migration, export and safe display',async({page})=>{
  await page.goto('/studio/index.html');await page.locator('#history button').click();await expect(page.locator('.message.user')).toContainText('<img src=x onerror=alert(1)>');await expect(page.locator('.message img')).toHaveCount(0);
  await page.locator('#settings').click();const download=page.waitForEvent('download');await page.locator('#export').click();expect((await download).suggestedFilename()).toBe('kerallm-local.json');page.on('dialog',d=>d.accept());await page.locator('#clear').click();await expect(page.locator('#history button')).toHaveCount(0);
 });
-test('live Transformers CPU generation (requires model-host access)',async({page})=>{
+test('live Transformers CPU generation (requires model-host access)',async({page,context})=>{
  test.skip(process.env.KERALLM_LIVE_BROWSER!=='1','Enable real model download with KERALLM_LIVE_BROWSER=1');
  await page.goto('/studio/index.html');await page.locator('#settings').click();await page.locator('#downloads').check();await page.locator('#close').click();
  await page.locator('#prompt').fill('Give one word for a color.');await expect(page.locator('#prompt')).toHaveValue('Give one word for a color.');await page.locator('#send').click();await expect(page.locator('#notice')).toContainText('tok/s',{timeout:165000});await expect(page.locator('.assistant')).not.toBeEmpty();
- await page.reload();await page.locator('#history button').click();await expect(page.locator('.assistant')).not.toBeEmpty();
+ await page.evaluate(()=>navigator.serviceWorker.ready);await context.setOffline(true);await page.reload();await page.locator('#history button').click();await expect(page.locator('.assistant')).not.toBeEmpty();
+ await page.locator('#prompt').fill('Say one word for a fruit.');await page.locator('#send').click();await expect(page.locator('#notice')).toContainText('tok/s',{timeout:165000});await expect(page.locator('.assistant').last()).not.toBeEmpty();
 });
 function pdfFixture(text=''){const stream=text?`BT /F1 18 Tf 40 700 Td (${text}) Tj ET`:'';const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`];let out='%PDF-1.4\n';const offsets=[];for(const [i,obj] of objects.entries()){offsets.push(out.length);out+=`${i+1} 0 obj\n${obj}\nendobj\n`;}const xref=out.length;out+='xref\n0 6\n0000000000 65535 f \n'+offsets.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;return Buffer.from(out);}
 test('real PDF.js parses an empty document and refuses an empty index',async({page})=>{
@@ -41,4 +42,26 @@ test('live WebLLM real Malayalam prompt (requires WebGPU and model host)',async(
  await expect(page.locator('.assistant')).not.toBeEmpty();
  // Require Malayalam output, not a timing-based claim.
  expect(await page.locator('.assistant').textContent()).toMatch(/[\u0D00-\u0D7F]/u);
+});
+test('live wllama GGUF generates real text in offline browser after import',async({page,context})=>{
+ test.skip(!process.env.KERALLM_GGUF_PATH,'Supply an actual compatible GGUF artifact via KERALLM_GGUF_PATH');
+ await page.goto('/studio/index.html');await page.evaluate(()=>navigator.serviceWorker.ready);
+ await page.locator('#settings').click();await page.locator('#gguf').setInputFiles(process.env.KERALLM_GGUF_PATH);
+ await page.locator('#close').click();await page.locator('#provider').selectOption('wllama');
+ await context.setOffline(true);
+ await page.locator('#prompt').fill('Say hello in one sentence.');await page.locator('#send').click();
+ await expect(page.locator('#notice')).toContainText('Completed · wllama',{timeout:165000});
+ await expect(page.locator('.assistant')).not.toBeEmpty();
+});
+test('live pinned GGUF browser download persists and generates after offline reload',async({page,context})=>{
+ test.skip(process.env.KERALLM_LIVE_GGUF_DOWNLOAD!=='1','Enable real 105 MB browser model download');
+ test.setTimeout(300000);
+ await page.goto('/studio/index.html');await page.evaluate(()=>navigator.serviceWorker.ready);
+ await page.locator('#settings').click();await page.locator('#downloads').check();
+ await page.locator('#downloadGGUF').click();
+ await expect(page.locator('#prepareStatus')).toContainText('full SHA-256 verified and stored locally',{timeout:220000});
+ await context.setOffline(true);await page.reload();
+ await page.locator('#provider').selectOption('hybrid');await page.locator('#prompt').fill('Say hello in one short sentence.');
+ await page.locator('#send').click();await expect(page.locator('#notice')).toContainText('Completed · wllama',{timeout:150000});
+ await expect(page.locator('.assistant')).not.toBeEmpty();
 });

@@ -10,6 +10,10 @@ on:
         description: Run real CPU model download and generation
         type: boolean
         default: false
+      live_gguf_download:
+        description: Download the pinned real GGUF and verify offline generation after reload
+        type: boolean
+        default: false
       live_webgpu:
         description: Run real WebLLM generation on a WebGPU-capable runner
         type: boolean
@@ -53,6 +57,7 @@ jobs:
         env:
           KERALLM_NEXT_BROWSER: '1'
           KERALLM_LIVE_BROWSER: ${{ inputs.live_browser && '1' || '0' }}
+          KERALLM_LIVE_GGUF_DOWNLOAD: ${{ inputs.live_gguf_download && '1' || '0' }}
           KERALLM_LIVE_WEBGPU: ${{ inputs.live_webgpu && '1' || '0' }}
       - uses: actions/setup-python@v5
         with:

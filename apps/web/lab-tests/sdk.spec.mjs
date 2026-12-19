@@ -41,3 +41,33 @@ test('ecosystem home has working module navigation, measured capability labels a
  await page.goto('/cloud');
  await expect(page.getByRole('heading',{level:1,name:'Chat studio'})).toBeVisible();
 });
+test('one root-scoped install manifest and offline Studio fallback on mobile and desktop',async({page,context})=>{
+ await page.goto('/');
+ await expect(page.getByRole('status').filter({hasText:'Offline Studio shell ready'})).toBeVisible({timeout:30000});
+ const manifest=await page.evaluate(async()=>await (await fetch('/manifest.json')).json());
+ expect(manifest.id).toBe('/');expect(manifest.scope).toBe('/');expect(manifest.start_url).toBe('/');
+ const scopes=await page.evaluate(async()=> (await navigator.serviceWorker.getRegistrations()).map(r=>new URL(r.scope).pathname));
+ expect(scopes).toEqual(['/']);
+ await context.setOffline(true);await page.goto('/');
+ await expect(page).toHaveURL(/\/studio\/index.html/);
+ await expect(page.getByRole('heading',{name:'നമസ്കാരം!'})).toBeVisible();
+ expect(await page.locator('link[rel=manifest]').getAttribute('href')).toBe('/manifest.json');
+ await page.setViewportSize({width:390,height:844});await expect(page.locator('#prompt')).toBeVisible();
+ await page.goto('/lab');await expect(page.getByRole('heading',{name:'KeraLLM is offline'})).toBeVisible();
+ await page.getByRole('link',{name:'Open offline Studio'}).click();await expect(page.locator('#prompt')).toBeVisible();
+ const cached=await page.evaluate(async()=>{const names=await caches.keys();const entries=await Promise.all(names.map(async n=>(await (await caches.open(n)).keys()).map(r=>new URL(r.url).pathname)));return entries.flat();});
+ expect(cached.some(p=>p.includes('wllama-')&&p.endsWith('.wasm'))).toBe(true);
+ expect(cached.some(p=>p.startsWith('/api/'))).toBe(false);
+});
+test('live hybrid switches from real unavailable gateway to local GGUF without fake response',async({page})=>{
+ test.skip(!process.env.KERALLM_GGUF_PATH,'Supply real GGUF model for end-to-end hybrid test');
+ await page.goto('/studio/index.html');await page.evaluate(()=>navigator.serviceWorker.ready);
+ await page.locator('#settings').click();await page.locator('#gguf').setInputFiles(process.env.KERALLM_GGUF_PATH);
+ await page.locator('#cloudConsent').check();await page.locator('#token').fill('a'.repeat(40));
+ await page.locator('#close').click();await page.locator('#provider').selectOption('hybrid');
+ await page.locator('#prompt').fill('Say hello in one short sentence.');
+ const unavailable=page.waitForResponse(r=>r.url().endsWith('/api/chat')&&r.status()===503);
+ await page.locator('#send').click();await unavailable;
+ await expect(page.locator('#notice')).toContainText('Completed · wllama',{timeout:150000});
+ await expect(page.locator('.assistant')).not.toBeEmpty();
+});

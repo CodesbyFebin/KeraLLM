@@ -19,6 +19,7 @@ const modules=[
 type Cap={name:string;kind:string;status:string};
 const size=(n:number)=>new Intl.NumberFormat("en-IN",{maximumFractionDigits:1}).format(n/(1024**2))+" MiB";
 export default function EcosystemHome(){
+ const [installEvent,setInstallEvent]=useState<(Event & {prompt:()=>Promise<void>})|null>(null),[pwa,setPwa]=useState("Preparing offline Studio…");
  const [query,setQuery]=useState(""),[caps,setCaps]=useState<Cap[]>([]),[storage,setStorage]=useState<{usage:number;quota:number}|null>(null),[storageChecked,setStorageChecked]=useState(false);
  useEffect(()=>{
   const nav=navigator as Navigator & {gpu?:unknown};
@@ -31,8 +32,15 @@ export default function EcosystemHome(){
    {name:"KeraLLM gateway",kind:"Cloud / MCP",status:"Connect to check"},
   ]);
   let alive=true;
+  const install=(event:Event)=>{event.preventDefault();setInstallEvent(event as Event & {prompt:()=>Promise<void>});};
+  const installed=()=>{setInstallEvent(null);setPwa("Installed · offline Studio available");};
+  window.addEventListener("beforeinstallprompt",install);window.addEventListener("appinstalled",installed);
+  if("serviceWorker" in navigator){
+   void navigator.serviceWorker.register("/kerallm-sw.js",{scope:"/"}).then(()=>navigator.serviceWorker.ready).then(()=>{if(alive)setPwa("Offline Studio shell ready · model files require download or import");}).catch(()=>{if(alive)setPwa("Offline installation unavailable in this browser");});
+  }else setPwa("Offline installation unavailable in this browser");
+
   if(navigator.storage?.estimate){void navigator.storage.estimate().then(r=>{if(alive&&Number.isFinite(r.usage)&&Number.isFinite(r.quota))setStorage({usage:r.usage!,quota:r.quota!});}).catch(()=>{}).finally(()=>{if(alive)setStorageChecked(true);});}else setStorageChecked(true);
-  return()=>{alive=false;};
+  return()=>{alive=false;window.removeEventListener("beforeinstallprompt",install);window.removeEventListener("appinstalled",installed);};
  },[]);
  const filtered=modules.filter(m=>(m.name+" "+m.desc).toLowerCase().includes(query.toLowerCase().trim()));
  return <div className="ecosystem-layout">
@@ -43,7 +51,7 @@ export default function EcosystemHome(){
   </aside>
   <main className="ecosystem-main"><header className="eco-header"><label className="eco-search"><span aria-hidden="true">⌕</span><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search KeraLLM modules…" aria-label="Search KeraLLM modules"/></label><a className="eco-primary" href={studio+"#create"}>＋ Create</a><a className="eco-cloud" href="/cloud">Cloud workspace</a></header>
    <div className="eco-content"><section className="eco-hero"><div className="eco-intro"><p className="eco-eyebrow">KeraLLM ecosystem</p><h1><span lang="ml">മലയാളത്തിന്റെ സ്വന്തം AI</span> KeraLLM</h1><p>Malayalam-first AI — chat, voice, creation, learning, data, training and the KeraLab workspace. Choose local inference or your configured cloud provider.</p><div className="eco-actions"><a className="eco-primary" href={studio+"#chat"}>Open KeraChat</a><a className="eco-outline" href="/lab">Open KeraLab workspace →</a></div></div>
-     <section className="eco-engines" aria-label="Browser engine capabilities"><h2>Inference engines</h2><p>Browser capabilities, not loaded model status.</p>{caps.length?caps.map(c=><div className="eco-engine" key={c.name}><div><strong>{c.name}</strong><small>{c.kind}</small></div><span>{c.status}</span></div>):<p>Checking this browser…</p>}<p>Models require compatible hardware and consent before download. No automatic cloud fallback.</p></section>
+     <section className="eco-engines" aria-label="Browser engine capabilities"><h2>Inference engines</h2><p>Browser capabilities, not loaded model status.</p>{caps.length?caps.map(c=><div className="eco-engine" key={c.name}><div><strong>{c.name}</strong><small>{c.kind}</small></div><span>{c.status}</span></div>):<p>Checking this browser…</p>}<p>Models require compatible hardware and consent before download. Hybrid requires explicit cloud consent; offline uses local engines.</p><p role="status">{pwa}</p>{installEvent?<button className="eco-install" onClick={()=>{void installEvent.prompt();setInstallEvent(null);}}>Install KeraLLM</button>:<p>Install from your browser menu or Add to Home Screen on mobile.</p>}</section>
    </section>
    <section className="eco-catalog"><div className="eco-catalog-title"><h2>Explore KeraLLM</h2><span>{filtered.length} modules</span></div><div className="eco-module-grid">{filtered.map(m=><a className="eco-module" href={m.href} key={m.name}><span className="eco-module-symbol" aria-hidden="true">{m.symbol}</span><div><h3>{m.name}</h3><p>{m.desc}</p></div><span aria-hidden="true">→</span></a>)}</div>{!filtered.length&&<p>No modules match your search.</p>}</section>
    </div>

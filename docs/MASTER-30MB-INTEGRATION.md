@@ -101,3 +101,42 @@ previous authenticated cloud chat is preserved at `/cloud` and linked from the
 home and Studio. The existing `/voice`, `/settings`, `/lab` and local Studio
 remain accessible. The screenshot is a visual reference, not a claim of model
 or service readiness.
+
+## One browser and mobile PWA, offline hybrid runtime
+
+The root and Studio share one application manifest (identity and scope `/`),
+one root worker and the same same-origin IndexedDB. The root worker caches
+only public Studio assets (including wllama WASM), the offline screen,
+manifest and icons. It never caches authenticated API responses; offline
+visits to the root redirect to local Studio and offline cloud-only pages
+show a clear unavailable screen. Old narrow Studio workers retire on update.
+
+Use Settings → **Download & prepare selected models** once after granting
+download consent. It loads the real 135M Transformers.js WASM model and
+optional RAG embedding/WebLLM models via their upstream SDKs, then releases
+memory; the SDKs cache model files where quota permits. Separately prepare the
+native browser model if supported, or explicitly import/retain your own GGUF
+file for offline wllama. A saved file's header is checked, but actual load
+and token generation are the model validation. Browser storage can be
+evicted; download preparation is not an offline verification claim.
+
+Hybrid mode selects local WASM if offline or cloud consent/token unavailable.
+With explicit online cloud consent/token, it attempts the configured gateway
+first, and falls back to a local WASM engine only on the gateway's explicit
+HTTP 503 before any output. It does not retry cloud streams after partial
+output or transfer local RAG excerpts to cloud. No time-based fabricated
+responses. Session budgets and compact mode force local routing.
+
+To verify real offline token generation with operator-provided GGUF weights,
+run `KERALLM_GGUF_PATH=/absolute/path/model.gguf pnpm --filter @kerallm/web test:browser`.
+The normal CI reports this opt-in test skipped if no real artifact is supplied.
+Existing Transformers.js/WebLLM model tests also require model-host access.
+
+The optional pinned GGUF downloader retrieves the upstream
+`bartowski/SmolLM2-135M-Instruct-GGUF` Q4_K_M artifact at revision
+`09816acd5d99df7be770d85ea30822623dab342c`, then checks its exact 105,454,432
+byte size and full SHA-256 before writing the File to local IndexedDB.
+It never substitutes synthetic weights and does not replace an already saved
+user model. This general-purpose upstream model is not a verified KeraLLM or
+Malayalam-quality checkpoint. Opt-in real browser download test:
+`KERALLM_LIVE_GGUF_DOWNLOAD=1 pnpm --filter @kerallm/web test:browser`.

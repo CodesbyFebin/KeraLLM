@@ -26,3 +26,5 @@ training/v3/datasets/processed/**/*.parquet
 training/v3/tokenizer/trained/*.json
 training/v3/tokenizer/baselines/*.json
 training/v3/tokenizer/data/
+
+apps/web/public/kerallm-sw.js

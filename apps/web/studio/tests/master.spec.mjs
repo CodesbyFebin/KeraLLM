@@ -43,3 +43,23 @@ test('district explorer searches Malayalam offline and stages an honest prompt',
  await page.getByRole('button',{name:'KeraData',exact:true}).click();
  await expect(page.locator('#packAudit')).toContainText('8,000 records / 4,012 distinct prompts');
 });
+test('saved GGUF file remains local after reload; invalid files and unavailable hybrid fail honestly',async({page,context})=>{
+ await page.goto('/studio/index.html');
+ await page.evaluate(()=>navigator.serviceWorker.ready);
+ await page.locator('#settings').click();
+ await page.locator('#gguf').setInputFiles({name:'invalid.gguf',mimeType:'application/octet-stream',buffer:Buffer.from('not a model')});
+ await page.locator('#saveGGUF').click();
+ await expect(page.locator('#ggufStatus')).toContainText('Select a nonempty GGUF model file');
+ // Header-only fixture tests storage, not inference or model validity.
+ const header=Buffer.alloc(24);header.write('GGUF');header.writeUInt32LE(3,4);header.writeBigUInt64LE(1n,8);
+ await page.locator('#gguf').setInputFiles({name:'header-fixture.gguf',mimeType:'application/octet-stream',buffer:header});
+ page.once('dialog',d=>d.accept());await page.locator('#saveGGUF').click();
+ await expect(page.locator('#ggufStatus')).toContainText('Saved locally: header-fixture.gguf');
+ await context.setOffline(true);await page.reload();await page.locator('#settings').click();
+ await expect(page.locator('#ggufStatus')).toContainText('Saved locally: header-fixture.gguf');
+ await page.locator('#deleteGGUF').click();await expect(page.locator('#ggufStatus')).toHaveText('No saved GGUF model.');
+ await page.locator('#close').click();await page.locator('#provider').selectOption('hybrid');
+ await page.locator('#prompt').fill('നമസ്കാരം');await page.locator('#send').click();
+ await expect(page.locator('#notice')).toContainText('Hybrid requires an imported GGUF');
+ await expect(page.locator('#messages .message')).toHaveCount(0);
+});
