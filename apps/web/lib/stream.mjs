@@ -1,0 +1,29 @@
+// NDJSON response parser preserves Unicode across arbitrary network chunks.
+export async function* events(stream) {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let pending = "";
+  try {
+    while (true) {
+      const {value, done} = await reader.read();
+      pending += done ? decoder.decode() : decoder.decode(value, {stream: true});
+      const lines = pending.split("\n");
+      pending = lines.pop() ?? "";
+      for (const line of lines) if (line.trim()) yield JSON.parse(line);
+      if (done) break;
+    }
+    if (pending.trim()) yield JSON.parse(pending);
+  } finally {
+    await reader.cancel().catch(()=>{});
+    reader.releaseLock();
+  }
+}
+
+export function allowed(path, method) {
+  const uuid = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+  if (method === "GET") return /^(sessions|capabilities)$/.test(path) ||
+    new RegExp("^sessions/"+uuid+"$","i").test(path) ||
+    new RegExp("^media/"+uuid+"(/content)?$","i").test(path);
+  if (method === "DELETE") return new RegExp("^sessions/"+uuid+"$","i").test(path);
+  return method === "POST" && /^(sessions|feedback|chat|image|video|speech|voice)$/.test(path);
+}

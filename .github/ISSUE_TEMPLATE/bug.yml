@@ -1,0 +1,15 @@
+name: Bug report
+description: Report an observable failure without including tokens or sensitive data.
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true

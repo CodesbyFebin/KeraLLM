@@ -1,0 +1,117 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: infra/docker/web.Dockerfile
+    environment:
+      KERALLM_API_URL: http://gateway:8080
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      gateway:
+        condition: service_healthy
+  gateway:
+    build:
+      context: .
+      dockerfile: infra/docker/api.Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://kerallm:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/kerallm
+      REDIS_URL: redis://redis:6379/0
+      MEDIA_ROOT: /data/media
+    volumes: ["media:/data"]
+    ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: kerallm
+      POSTGRES_DB: kerallm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U kerallm -d kerallm"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--appendonly","yes"]
+    volumes: ["redisdata:/data"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  vllm:
+    profiles: ["text"]
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:latest}
+    gpus: all
+    command: ["--model", "${MODEL_PATH:-}", "--served-model-name", "${VLLM_MODEL_NAME:-}", "--api-key", "${VLLM_API_KEY:-}", "--max-model-len", "8192"]
+    volumes: ["vllm-cache:/root/.cache/huggingface"]
+    shm_size: 4gb
+  flux:
+    profiles: ["image"]
+    build:
+      context: .
+      dockerfile: infra/docker/gpu.Dockerfile
+    gpus: all
+    environment:
+      MODEL_PATH: ${IMAGE_MODEL_PATH:-}
+      INFERENCE_API_KEY: ${FLUX_API_KEY:-}
+    command: ["uvicorn","inference.image.server:app","--host","0.0.0.0","--port","8100"]
+    volumes: ["hf-cache:/cache"]
+  stt:
+    profiles: ["voice"]
+    build:
+      context: .
+      dockerfile: infra/docker/gpu.Dockerfile
+    gpus: all
+    environment:
+      MODEL_PATH: ${STT_MODEL_PATH:-}
+      INFERENCE_API_KEY: ${STT_API_KEY:-}
+    command: ["uvicorn","inference.stt.server:app","--host","0.0.0.0","--port","8400"]
+    volumes: ["hf-cache:/cache"]
+  tts:
+    profiles: ["voice"]
+    build:
+      context: .
+      dockerfile: infra/docker/gpu.Dockerfile
+    gpus: all
+    environment:
+      MODEL_PATH: ${TTS_MODEL_PATH:-}
+      INFERENCE_API_KEY: ${TTS_API_KEY:-}
+    command: ["uvicorn","inference.tts.server:app","--host","0.0.0.0","--port","8500"]
+    volumes: ["hf-cache:/cache"]
+  video-worker:
+    profiles: ["video"]
+    build:
+      context: .
+      dockerfile: infra/docker/gpu.Dockerfile
+    gpus: all
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://kerallm:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/kerallm
+      REDIS_URL: redis://redis:6379/0
+      MEDIA_ROOT: /data/media
+    command: ["rq","worker","--url","redis://redis:6379/0","kerallm-video"]
+    volumes: ["hf-cache:/cache","media:/data"]
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+volumes:
+  pgdata:
+  redisdata:
+  media:
+  hf-cache:
+  vllm-cache:

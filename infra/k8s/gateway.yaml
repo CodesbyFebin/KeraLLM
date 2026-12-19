@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: kerallm
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: kerallm-gateway}
+  template:
+    metadata:
+      labels: {app: kerallm-gateway}
+    spec:
+      securityContext:
+        fsGroup: 10001
+      containers:
+        - name: gateway
+          image: kerallm-api:replace
+          ports: [{containerPort: 8080}]
+          envFrom:
+            - secretRef: {name: kerallm-gateway-env}
+          env:
+            - {name: MEDIA_ROOT, value: /data/media}
+          volumeMounts:
+            - {name: media, mountPath: /data}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+            initialDelaySeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "2", memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+      volumes:
+        - name: media
+          persistentVolumeClaim: {claimName: kerallm-media}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  namespace: kerallm
+spec:
+  selector: {app: kerallm-gateway}
+  ports: [{port: 8080, targetPort: 8080}]

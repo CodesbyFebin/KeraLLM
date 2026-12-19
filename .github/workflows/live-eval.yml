@@ -1,0 +1,44 @@
+name: Live inference evaluation
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: 'Path to operator-reviewed benchmark JSONL in repository'
+        required: true
+        default: training/eval/cases.jsonl
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    environment: evaluation
+    runs-on: ubuntu-latest
+    env:
+      VLLM_BASE_URL: ${{ secrets.VLLM_BASE_URL }}
+      VLLM_API_KEY: ${{ secrets.VLLM_API_KEY }}
+      VLLM_MODEL_NAME: ${{ vars.VLLM_MODEL_NAME }}
+      EVAL_INPUT: ${{ inputs.dataset }}
+    steps:
+      - name: Configure Git object format
+        shell: bash
+        run: |
+          if [[ ${#GITHUB_SHA} -eq 64 ]]; then
+            echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - name: Verify checked-out commit
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -e .
+      - run: python -m training.eval.run_evals --input "$EVAL_INPUT" --output reports/eval.jsonl
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-evaluation
+          path: reports/eval.jsonl

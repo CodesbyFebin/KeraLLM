@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: kerallm
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: kerallm-web}
+  template:
+    metadata:
+      labels: {app: kerallm-web}
+    spec:
+      containers:
+        - name: web
+          image: kerallm-web:replace
+          env:
+            - {name: KERALLM_API_URL, value: "http://gateway:8080"}
+          ports: [{containerPort: 3000}]
+          readinessProbe:
+            httpGet: {path: /, port: 3000}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "2", memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: kerallm
+spec:
+  selector: {app: kerallm-web}
+  ports: [{port: 80, targetPort: 3000}]
