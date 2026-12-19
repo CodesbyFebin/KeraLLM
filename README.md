@@ -100,3 +100,27 @@ This is a strict live test and fails if an expected service is unavailable.
 
 Code is Apache-2.0 under the repository LICENSE. External models and datasets
 retain their own licenses. Review them before commercial deployment.
+
+## KeraLLM 2.0 — browser studio
+
+The existing authenticated FastAPI workspace (including MCP/backend tools and media) remains at `/`. The new local-first studio is linked from it at `/studio/index.html`. It uses real SDKs and shows provider errors rather than generating synthetic answers.
+
+- **Transformers.js:** CPU/WASM, onnx-community/SmolLM2-135M-Instruct-ONNX (q4). Small model intended for hardware compatibility; Malayalam answer quality is not guaranteed.
+- **WebLLM:** WebGPU and models in the installed SDK catalog; default Qwen2.5 0.5B. The selected model ID is validated.
+- **wllama:** choose a compatible GGUF file in settings; single-threaded WASM; chat template compatibility depends on the GGUF.
+- **Chrome Prompt API:** browser-provided LanguageModel, if available; download and language support depend on Chrome and device.
+- **Cloud:** explicit opt-in and in-memory bearer token; existing authenticated gateway/session/NDJSON chat. No silent cloud fallback or automatic replays. Cloud messages are stored by the service according to its configuration.
+- **Local documents:** text/Markdown/PDF text extraction, multilingual E5 embeddings, cosine retrieval and page-level retrieved sources. No OCR; untrusted document text is passed as context, not executed. Retrieval labels are not guarantees of model citation accuracy.
+- **Privacy:** IndexedDB chats/documents/preferences, export and delete. Credentials never intentionally saved; no upload of local document content. Model hosts receive asset requests on first use. Browser speech recognition requires separate confirmation because it may use a remote speech service. Browser site-data controls clear model caches. Stored transcripts are not encrypted; other users of the same browser profile may access them.
+
+The production build vendors font files as inline data URLs, chunks engine code, hosts runtime WASM assets and generates a scoped service worker. Offline loading requires an initial successful online visit; offline inference additionally requires already downloaded compatible models/runtime assets. Service worker never caches gateway calls. HTTPS (or localhost) is needed for browser APIs.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm typecheck && pnpm test && pnpm build
+pnpm --filter @kerallm/web exec playwright install chromium
+pnpm --filter @kerallm/web test:browser
+KERALLM_LIVE_BROWSER=1 pnpm --filter @kerallm/web test:browser
+```
+
+The live browser test requests a real CPU model and is opt-in because it downloads weights; no generated test doubles are used. GPU/native/GGUF generation requires the relevant hardware/browser/model. Existing deployment workflows and secrets are unchanged; a production deployment is not part of opening this review PR.

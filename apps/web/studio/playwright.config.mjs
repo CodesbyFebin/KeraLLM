@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({testDir:'./tests',timeout:180000,workers:1,use:{baseURL:'http://127.0.0.1:4173',headless:true,launchOptions:process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}},webServer:{cwd:new URL('..',import.meta.url).pathname,command:'python3 -m http.server 4173 --bind 127.0.0.1 --directory public',url:'http://127.0.0.1:4173/studio/index.html',reuseExistingServer:false,timeout:30000}});
