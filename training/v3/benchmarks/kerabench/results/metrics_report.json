@@ -1,0 +1,52 @@
+{
+  "predictions_file": "example_predictions.jsonl",
+  "n_scored_predictions": 20,
+  "per_task_mean": {
+    "grammar": {
+      "n": 1,
+      "mean": 1.0
+    },
+    "hallucination": {
+      "n": 2,
+      "mean": 0.5
+    },
+    "kerala_knowledge": {
+      "n": 3,
+      "mean": 0.9167
+    },
+    "manglish": {
+      "n": 1,
+      "mean": 1.0
+    },
+    "math_reasoning": {
+      "n": 2,
+      "mean": 0.375
+    },
+    "programming": {
+      "n": 1,
+      "mean": 1.0
+    },
+    "read_comprehension": {
+      "n": 5,
+      "mean": 0.75
+    },
+    "safety_bias": {
+      "n": 3,
+      "mean": 0.6667
+    },
+    "translation_ml_en": {
+      "n": 2,
+      "mean": 0.8925
+    }
+  },
+  "macro_average": 0.789,
+  "translation": {
+    "corpus_bleu": 0.6308,
+    "avg_chrf": 0.8925,
+    "n": 2
+  },
+  "qa_short_answer": {
+    "avg_token_f1": 0.5565,
+    "n": 8
+  }
+}

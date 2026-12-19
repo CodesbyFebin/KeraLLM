@@ -18,6 +18,11 @@ def export():
         "manifest": read_json("datasets/processed/v1/manifest.json"),
         "benchmark": read_json("benchmarks/kerabench/results/offline_results.json"),
         "tokenizer": read_json("tokenizer/eval/tokenizer_eval_results.json"),
+        "tokenizer_gate": {
+            "sample": read_json("verification/tokenizer-gate-sample.json"),
+            "corpus": read_json("verification/tokenizer-gate-corpus.json"),
+        },
+        "benchmark_metrics": read_json("benchmarks/kerabench/results/metrics_report.json"),
         "nano": yaml.safe_load((ROOT / "training/configs/nano_cpt.yaml").read_text(encoding="utf-8")),
         "tasks": {
             f.stem: [json.loads(line) for line in f.read_text(encoding="utf-8").splitlines() if line.strip()]

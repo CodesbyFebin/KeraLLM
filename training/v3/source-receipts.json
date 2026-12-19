@@ -68,5 +68,10 @@
     "file": "registry.yaml",
     "sha256": "e467679f6d5d542e35073f01f30fc893a5cf9975674fa9c6ac6cbe284cbc5a0a",
     "bytes": 3449
+  },
+  {
+    "file": "KeraLLM-training (2).zip",
+    "sha256": "0a06acc7c89a72159912777af18a7dfe6763eb1bb6925faa699b1dba1055f096",
+    "bytes": 9016681
   }
 ]

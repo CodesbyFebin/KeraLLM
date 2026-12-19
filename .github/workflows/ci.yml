@@ -106,8 +106,11 @@ jobs:
           cd training/v3
           python datasets/validation/validate_fixtures.py
           python benchmarks/kerabench/harness/eval.py --offline benchmarks/kerabench/results/example_predictions.jsonl
+          python benchmarks/kerabench/harness/metrics.py --self-test
+          python benchmarks/kerabench/harness/metrics.py --pred benchmarks/kerabench/results/example_predictions.jsonl --output benchmarks/kerabench/results/metrics_report.json
+          python test_evaluation.py
           python export_registry.py
-          git diff --exit-code -- benchmarks/kerabench/results/offline_results.json ../../apps/web/studio/registry.json
+          git diff --exit-code -- benchmarks/kerabench/results/offline_results.json benchmarks/kerabench/results/metrics_report.json ../../apps/web/studio/registry.json
           python test_tokenizer.py
           python test_corpus.py
 

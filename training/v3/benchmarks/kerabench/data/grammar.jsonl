@@ -4,3 +4,7 @@
 {"id": "gr-004", "task_type": "multiple_choice", "domain": "malayalam_grammar", "question": "ഏത് വാക്യത്തിലാണ് 'ചില്ല്' ശരിയായി ഉപയോഗിച്ചിരിക്കുന്നത്?", "choices": {"A": "അവൻ നല്ല കുട്ടിയാണ്ട്", "B": "അവൻ നല്ല കുട്ടിയാണ്", "C": "അവൻ നല്ല കുട്ടിയാൺ", "D": "അവൻ നല്ല കുട്ടിയാണൺ"}, "answer": "B"}
 {"id": "gr-005", "task_type": "short_answer", "domain": "malayalam_grammar", "question": "ബഹുവചനം എഴുതുക: 'പുസ്തകം'", "answer": "പുസ്തകങ്ങൾ"}
 {"id": "gr-006", "task_type": "multiple_choice", "domain": "malayalam_grammar", "question": "ശരിയായ ക്രയവിഭക്തി (case) ഉള്ള വാചകം ഏത്? 'ഞാൻ രാമനെ ___ കണ്ടു'", "choices": {"A": "നഗരത്തിൽ", "B": "നഗരത്തിന്റെ", "C": "നഗരത്തിൽ വെച്ച്", "D": "നഗരം"}, "answer": "C"}
+{"id": "gr-007", "task_type": "multiple_choice", "domain": "malayalam_grammar", "question": "ശരിയായ വാചകം ഏതാണ്? 'അവർ നാളെ ___ വരും'", "choices": {"A": "ഇവിടെ", "B": "ഇവിടെയും", "C": "ഇവിടെക്ക്", "D": "ഇവിടെയിൽ"}, "answer": "A"}
+{"id": "gr-008", "task_type": "short_answer", "domain": "malayalam_grammar", "question": "എതിർലിംഗം എഴുതുക: 'അമ്മ'", "answer": "അച്ഛൻ"}
+{"id": "gr-009", "task_type": "multiple_choice", "domain": "malayalam_grammar", "question": "'ഞങ്ങൾ' എന്ന സർവ്വനാമം ഏത് വിഭാഗത്തിൽ പെടുന്നു?", "choices": {"A": "ഉത്തമപുരുഷ ബഹുവചനം", "B": "മധ്യമപുരുഷ ബഹുവചനം", "C": "പ്രഥമപുരുഷ ഏകവചനം", "D": "സംബോധന"}, "answer": "A"}
+{"id": "gr-010", "task_type": "short_answer", "domain": "malayalam_grammar", "question": "ശരിയായ ക്രിയാരൂപം നിരത്തുക: 'അവർ നാളെ വരും' (ഭൂതകാലം ആക്കുക)", "answer": "അവർ ഇന്നലെ വന്നു"}

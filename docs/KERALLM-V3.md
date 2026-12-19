@@ -73,3 +73,13 @@ The source-like legacy sample raw/Manglish files are omitted from the public PR.
 Pattern-validation source values are replaced by artificial runtime-constructed
 values, and the legacy self-test uses the integrated offline suite. This keeps
 the public source free of the uploaded contact-like fixture records.
+
+## Updated training archive
+
+The uploaded KeraLLM-training (2).zip supplements PR #3 with 35 additional
+benchmark items, tokenizer fragmentation measurements on supplied artifacts,
+and the BLEU/chrF/F1 supplementary report. See
+[training tracker](../training/v3/docs/TRACKER_3.0.md) and
+[tokenizer decision](../training/v3/docs/TOKENIZER_DECISION.md). The public
+repo excludes raw corpus and vocabulary files, including external vocabulary
+artifacts, and does not publish source text fragments in aggregate reports.

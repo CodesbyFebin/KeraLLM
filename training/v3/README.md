@@ -26,3 +26,5 @@ public repository. The validation suite constructs artificial pattern values
 from marker strings at runtime; it never publishes the uploaded contact-like
 values. Use your own approved data for the legacy build command. The legacy
 self-test now delegates to the integrated real offline test suite.
+
+Updated archive: see [tracker](docs/TRACKER_3.0.md), [tokenizer gate](docs/TOKENIZER_DECISION.md), and [migration plan](docs/tokenizer-migration.md). Perplexity CLI requires a locally available checkpoint; no model perplexity has been measured. Supplementary benchmark metrics are diagnostics over example predictions, not model quality.

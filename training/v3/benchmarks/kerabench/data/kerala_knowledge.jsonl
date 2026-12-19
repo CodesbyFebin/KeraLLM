@@ -6,3 +6,7 @@
 {"id": "hk-006", "task_type": "multiple_choice", "domain": "kerala_culture", "question": "മോഹിനിയാട്ടം എന്നത് ഏത് ഇനത്തിൽപ്പെട്ട കലയാണ്?", "choices": {"A": "ആയോധന കല", "B": "ശാസ്ത്രീയ നൃത്തം", "C": "കൃഷി കല", "D": "കഥാപ്രസംഗം"}, "answer": "B"}
 {"id": "hk-007", "task_type": "short_answer", "domain": "kerala_history", "question": "1924-ൽ കേരളത്തിൽ നടന്ന പ്രസിദ്ധമായ സത്യാഗ്രഹം ഏതാണ്? (ഇത് ഒരു ക്ഷേത്രപ്രവേശന സമരമായിരുന്നു)", "answer": "വൈക്കം സത്യാഗ്രഹം"}
 {"id": "hk-008", "task_type": "short_answer", "domain": "kerala_geography", "question": "കേരളത്തിലെ ഏക ആർട്ടിക്ക് കാലാവസ്ഥാ ഗവേഷണ കേന്ദ്രമുള്ള ജില്ല ഏതാണ്? (വയനാട് ജില്ലയിലെ പ്രസിദ്ധമായ ഒരു സ്ഥലം)", "answer": "വയനാട്"}
+{"id": "hk-009", "task_type": "short_answer", "domain": "kerala_geography", "question": "കേരളത്തിലെ ഏറ്റവും നീളം കൂടിയ നദി ഏതാണ്?", "answer": "പെരിയാർ"}
+{"id": "hk-010", "task_type": "multiple_choice", "domain": "kerala_history", "question": "കേരളത്തിലെ ജനകീയ പദ്ധതികളിൽ 'അശോക' എന്നറിയപ്പെടുന്നത് എന്തിനെയാണ്?", "choices": {"A": "ക്ഷേത്രപരിപാലന പദ്ധതി", "B": "ആരോഗ്യ ഇൻഷുറൻസ്", "C": "വിദ്യാഭ്യാസ വായ്പ", "D": "കാർഷിക വായ്പ"}, "answer": "B"}
+{"id": "hk-011", "task_type": "short_answer", "domain": "kerala_culture", "question": "കേരളത്തിലെ പ്രസിദ്ധമായ ബോട്ട് റേസ് എന്താണ്? (ഇത് ആലപ്പുഴയിലെ പുന്നമാട കായലിൽ നടക്കുന്നു)", "answer": "നെഹ്റു ട്രോഫി വള്ളംകളി"}
+{"id": "hk-012", "task_type": "multiple_choice", "domain": "kerala_geography", "question": "കേരളത്തിൽ ഏറ്റവും കൂടുതൽ വനമേഖലയുള്ള ജില്ല ഏതാണ്?", "choices": {"A": "ഇടുക്കി", "B": "ആലപ്പുഴ", "C": "കാസർഗോഡ്", "D": "പത്തനംതിട്ട"}, "answer": "A"}

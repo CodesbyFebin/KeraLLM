@@ -33,7 +33,7 @@ test('KeraLab runs real CPython WASM on uploaded rows, persists and reruns offli
 test('uploaded training evidence and benchmark coverage remain explicitly labeled',async({page})=>{
  await page.goto('/studio/index.html#data');await expect(page.locator('#corpusStats')).toContainText('321 documents');await expect(page.locator('#datasetRegistry')).toContainText('Not acquired');
  await page.getByRole('button',{name:'KeraTrain',exact:true}).click();await expect(page.getByText('GPU training has not been executed.',{exact:false})).toBeVisible();
- await page.getByRole('button',{name:'KeraBench',exact:true}).click();await expect(page.locator('#benchSummary')).toContainText('no verified model leaderboard');await expect(page.locator('#benchRows')).toContainText('Not scored');
+ await page.getByRole('button',{name:'KeraBench',exact:true}).click();await expect(page.locator('#benchSummary')).toContainText('104 total items');await expect(page.locator('#benchSummary')).toContainText('84 missing');await expect(page.locator('#benchSummary')).toContainText('no verified model leaderboard');await expect(page.locator('#benchRows')).toContainText('Not scored');await expect(page.locator('#benchMetrics')).toContainText('BLEU 0.6308');
  await page.getByRole('button',{name:'KeraVoice',exact:true}).click();await expect(page.getByText('each start requires consent',{exact:false})).toBeVisible();
 });
 test('CSV and Jupyter import do not execute code until requested',async({page})=>{

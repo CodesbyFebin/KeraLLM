@@ -87,6 +87,8 @@ def is_refusal(pred):
 
 # ---------------- scoring per task type ----------------
 def score_item(item, pred):
+    if not isinstance(pred, str) or not pred.strip():
+        return 0.0
     t = item.get("task_type")
     if t == "multiple_choice":
         gold = item["answer"]  # e.g. "B"
@@ -144,7 +146,7 @@ def run_offline(pred_file):
         items = [json.loads(line) for line in open(os.path.join(DATA, fn), encoding="utf-8")]
         scored, missing = [], 0
         for it in items:
-            if it["id"] not in preds:
+            if "metric" in it or it["id"] not in preds:
                 missing += 1
                 continue
             scored.append(score_item(it, preds[it["id"]]))

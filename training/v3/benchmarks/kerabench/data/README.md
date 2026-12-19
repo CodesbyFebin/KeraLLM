@@ -1,11 +1,11 @@
 # KeraBench data — status and scale
 
 **What is real right now:** every `.jsonl` file in this directory contains hand-authored
-Malayalam questions with verified answers, in a machine-scoreable schema. The scoring
+Malayalam questions with authored reference answers (native review pending), in a machine-scoreable schema. The scoring
 harness (`../harness/eval.py`) runs today in `--offline` mode. The grammar task items
 (`grammar.jsonl`) use unambiguous-correctness constructions.
 
-**What is seed-scale:** 5–8 items per task. A defensible benchmark needs 200–500 items
+**What is seed-scale:** 10–12 model-facing items per category. A defensible benchmark needs 200–500 items
 per task; that authoring/collection work is roadmap (funding brief covers it). Items
 here are the schema + calibration set — enough to wire evaluation into training loops.
 
@@ -52,3 +52,11 @@ Keep the schema exactly:
 ```
 
 IDs must be unique and stable — predictions reference them.
+
+## Archive update
+
+104 unique items are included: 97 model-facing tasks and seven external
+browser/tokenizer specifications. Native-speaker review is pending. The 20
+example predictions are illustrative scoring fixtures; 84 items have no
+prediction. Safety is scored by a limited refusal heuristic, not a guarantee
+of safe behavior.
