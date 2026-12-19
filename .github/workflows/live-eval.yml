@@ -25,6 +25,13 @@ jobs:
             echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
           fi
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - name: Verify checked-out commit
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
