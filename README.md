@@ -2,8 +2,7 @@
 
 # KeraLLM · മലയാളത്തിന്റെ AI
 
-
-  <img width="1024" height="576" alt="full-app Gif" src="https://github.com/user-attachments/assets/2bd64170-cd3f-4dc4-9320-85b0b4a71b1a" /><img width="2736" height="912" alt="image" src="https://github.com/user-attachments/assets/8665cb21-7786-454a-a16e-f376d31b1749" />
+<img width="2736" height="912" alt="image" src="https://github.com/user-attachments/assets/8665cb21-7786-454a-a16e-f376d31b1749" />
   <h1 align="center" style="border-bottom: none">KeraLLM</h1>
   <p align="center"><em>A Malayalam-first multimodal LLM + dedicated voice agent</em></p>
   <p align="center">
@@ -56,7 +55,6 @@ gateway means only that the gateway and its database are reachable.
 - [Troubleshooting and FAQ](#troubleshooting-and-faq)
 - [Security, releases and contribution](#security-releases-and-contribution)
 
-<img width="1024" height="576" alt="full-app" src="https://github.com/user-attachments/assets/b372599f-fd30-4c00-9410-739b9e559918" />
 
 
 
