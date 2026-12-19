@@ -120,6 +120,9 @@ jobs:
           git diff --exit-code -- benchmarks/kerabench/results/offline_results.json benchmarks/kerabench/results/metrics_report.json ../../apps/web/studio/registry.json
           python test_tokenizer.py
           python test_corpus.py
+          python test_profiles.py
+          python tokenizer/test_indic_shift.py
+          python ../../scripts/check_upstream_audit.py
 
       - run: python -m unittest discover -s tests -v
         env:

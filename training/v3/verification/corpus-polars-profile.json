@@ -1,0 +1,31 @@
+{
+  "kind": "kerallm-corpus-profile-v1",
+  "engine": {
+    "name": "polars",
+    "version": "1.38.1"
+  },
+  "sha256": "9f01bad6b7d11230579e3020a5162a86c66557c9e1c572037e0196a15d0a8090",
+  "bytes": 1812060,
+  "stats": {
+    "rows": 321,
+    "nonempty_rows": 321,
+    "unique_nonempty_texts": 321,
+    "characters": 1863266,
+    "malayalam_block_characters": 1563172,
+    "rows_with_malayalam_block": 321,
+    "rows_missing_license": 0,
+    "rows_missing_source": 0,
+    "exact_duplicate_nonempty_rows": 0
+  },
+  "license_declarations": {
+    "CC0-1.0": 0,
+    "CC-BY-4.0": 0,
+    "CC-BY-SA-4.0": 0,
+    "CC-BY-SA-3.0": 0,
+    "Apache-2.0": 0,
+    "MIT": 0,
+    "ODC-BY-1.0": 0,
+    "other_declared": 321
+  },
+  "limitations": "Unicode block counts are not language identification; license declarations are not rights verification."
+}

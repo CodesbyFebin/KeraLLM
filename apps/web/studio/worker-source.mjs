@@ -14,7 +14,7 @@ self.addEventListener('fetch',event=>{
  if(req.mode==='navigate'&&['/lab','/cloud','/voice','/settings'].includes(u.pathname)){
   event.respondWith(fetch(req).catch(async()=>await (await caches.open(CACHE)).match('/offline.html')||Response.error()));return;
  }
- if(!PUBLIC.has(u.pathname)&&!u.pathname.startsWith('/studio/assets/')&&!u.pathname.startsWith('/studio/ort/')&&!u.pathname.startsWith('/studio/python/'))return;
+ if(!PUBLIC.has(u.pathname)&&!u.pathname.startsWith('/studio/assets/')&&!u.pathname.startsWith('/studio/ort/')&&!u.pathname.startsWith('/studio/python/')&&!['/studio/duckdb/duckdb-browser-eh.worker.js','/studio/duckdb/duckdb-eh.wasm'].includes(u.pathname))return;
  event.respondWith(caches.open(CACHE).then(async c=>{
   const cached=await c.match(req);if(cached)return cached;
   const response=await fetch(req);

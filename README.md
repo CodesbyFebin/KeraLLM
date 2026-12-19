@@ -187,3 +187,5 @@ Use the same installable Studio for projects, reusable skills and agent prompts,
 scheduled local tasks, Document AI, Token Factory, Sarvam API and consented voice
 agents. See [Cowork setup and archive audit](docs/COWORK.md). Cloud services
 require server-side credentials; scheduled inference runs only while the app is open.
+
+- [Upstream repository audit and new local SQL / training inspection workflows](docs/UPSTREAM-AUDIT.md)

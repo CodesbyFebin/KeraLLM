@@ -10,6 +10,8 @@ const config: NextConfig = {
       {key:"Permissions-Policy",value:"microphone=(self), camera=(), geolocation=()"}
     ]},{source:"/studio/lab-worker.js",headers:[
       {key:"Content-Security-Policy",value:"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'"}
+    ]},{source:"/studio/duckdb/duckdb-browser-eh.worker.js",headers:[
+      {key:"Content-Security-Policy",value:"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'none'; object-src 'none'"}
     ]}];
   }
 };
