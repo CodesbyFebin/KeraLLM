@@ -17,6 +17,6 @@ test('real IndexedDB migration, export and safe display',async({page})=>{
 test('live Transformers CPU generation (requires model-host access)',async({page})=>{
  test.skip(process.env.KERALLM_LIVE_BROWSER!=='1','Enable real model download with KERALLM_LIVE_BROWSER=1');
  await page.goto('/studio/index.html');await page.locator('#settings').click();await page.locator('#downloads').check();await page.locator('#close').click();
- await page.locator('#prompt').fill('Give one word for a color.');await page.locator('#send').click();await expect(page.locator('#notice')).toContainText('tok/s',{timeout:165000});await expect(page.locator('.assistant')).not.toBeEmpty();
+ await page.locator('#prompt').fill('Give one word for a color.');await expect(page.locator('#prompt')).toHaveValue('Give one word for a color.');await page.locator('#send').click();await expect(page.locator('#notice')).toContainText('tok/s',{timeout:165000});await expect(page.locator('.assistant')).not.toBeEmpty();
  await page.reload();await page.locator('#history button').click();await expect(page.locator('.assistant')).not.toBeEmpty();
 });
