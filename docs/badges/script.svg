@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="20" role="img" aria-label="Script: 78 items">
+  <title>Script: 78 items</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="r"><rect width="124" height="20" rx="3" fill="#fff"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="55" height="20" fill="#555"/>
+    <rect x="55" width="69" height="20" fill="#e3742f"/>
+    <rect width="124" height="20" fill="url(#s)"/>
+  </g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="28" y="15" fill="#010101" fill-opacity=".3">Script</text>
+    <text x="28" y="14">Script</text>
+    <text x="90" y="15" fill="#010101" fill-opacity=".3">78 items</text>
+    <text x="90" y="14">78 items</text>
+  </g>
+</svg>

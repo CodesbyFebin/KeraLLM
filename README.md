@@ -1,4 +1,77 @@
-# KeraLLM · മലയാളത്തിന്റെ AI
+<div align="center">
+
+<img src="docs/banner.svg" alt="KeraLLM — Malayalam-first AI, running in the browser" width="900" />
+
+### മലയാളത്തിന്റെ AI · Kerala's own AI workspace
+
+Malayalam-first AI ecosystem. GGUF inference in the browser, local notebooks,
+voice, model training and a data workspace. Built in Kerala. Self-hosted. Open source.
+
+<img src="docs/demo.gif" alt="KeraLearn, browser inference and the workspace, running locally" width="860" />
+
+<sub>KeraLearn's 78-item script · real GGUF generation in the browser · the workspace — captured from a local run</sub>
+
+<br />
+
+<table>
+<tr><td><b>Inference</b></td><td>GGUF through wllama (llama.cpp → WebAssembly), in the browser</td></tr>
+<tr><td><b>Language</b></td><td>Malayalam-first: 78 script items with 78 recorded clips</td></tr>
+<tr><td><b>Data</b></td><td>DuckDB WASM + Arrow in the browser; Polars + safetensors for corpus work</td></tr>
+<tr><td><b>Offline</b></td><td>Banner, badges and audio ship with the repo — nothing to fetch at render time</td></tr>
+<tr><td><b>Honest limits</b></td><td>No trained model bundled. Measured numbers are labelled with the model they came from.</td></tr>
+</table>
+
+<br />
+
+  <a href="https://github.com/CodesbyFebin/KeraLLM/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/CodesbyFebin/KeraLLM/actions/workflows/ci.yml/badge.svg" /></a>
+  <img alt="License" src="docs/badges/license.svg" />
+  <img alt="Node" src="docs/badges/node.svg" />
+  <img alt="Python" src="docs/badges/python.svg" />
+  <img alt="Next.js" src="docs/badges/nextjs.svg" />
+  <img alt="TypeScript" src="docs/badges/typescript.svg" />
+  <img alt="pnpm" src="docs/badges/pnpm.svg" />
+  <img alt="Docker" src="docs/badges/docker.svg" />
+<br />
+  <img alt="Inference" src="docs/badges/inference.svg" />
+  <img alt="GGUF" src="docs/badges/gguf.svg" />
+  <img alt="Offline" src="docs/badges/offline.svg" />
+  <img alt="WebGPU" src="docs/badges/webgpu.svg" />
+  <img alt="Isolation" src="docs/badges/isolation.svg" />
+  <img alt="Inference location" src="docs/badges/inbrowser.svg" />
+  <img alt="Runtime" src="docs/badges/wasm.svg" />
+  <img alt="Server" src="docs/badges/noserver.svg" />
+<br />
+  <img alt="Malayalam" src="docs/badges/malayalam.svg" />
+  <img alt="Script items" src="docs/badges/script.svg" />
+  <img alt="Audio" src="docs/badges/audio.svg" />
+  <img alt="Tokenizer" src="docs/badges/tokenizer.svg" />
+  <img alt="Token efficiency" src="docs/badges/fertility.svg" />
+  <img alt="Corpus" src="docs/badges/corpus.svg" />
+  <img alt="DuckDB" src="docs/badges/duckdb.svg" />
+  <img alt="Arrow" src="docs/badges/arrow.svg" />
+<br />
+  <img alt="JS tests" src="docs/badges/tests-js.svg" />
+  <img alt="Python tests" src="docs/badges/tests-py.svg" />
+  <img alt="Browser tests" src="docs/badges/tests-pw.svg" />
+  <img alt="Audit" src="docs/badges/audit.svg" />
+  <img alt="Status" src="docs/badges/status.svg" />
+  <img alt="PRs" src="docs/badges/prs.svg" />
+
+<br />
+
+[Quick start](#quick-start--existing-inference-provider) ·
+[Docker](#local-docker-deployment) ·
+[What is implemented](#what-is-implemented) ·
+[Tests](#tests) ·
+[Browser studio](#kerallm-20--browser-studio) ·
+[KeraLLM 3.0](#kerallm-30--local-ai-ecosystem-feature-branch) ·
+[KeraLab](#kerallab-server-workspace-and-master-registry) ·
+[Upstream audit](docs/UPSTREAM-AUDIT.md) ·
+[KeraLearn](apps/web/public/learn/)
+
+</div>
+
+---
 
 Malayalam-first AI workspace. A Next.js 15 web application, Python gateway,
 GPU inference services, a real MCP STDIO server, and model training/evaluation tools.
