@@ -59,7 +59,7 @@ jobs:
           KERALLM_LIVE_BROWSER: ${{ inputs.live_browser && '1' || '0' }}
           KERALLM_LIVE_GGUF_DOWNLOAD: ${{ inputs.live_gguf_download && '1' || '0' }}
           KERALLM_LIVE_WEBGPU: ${{ inputs.live_webgpu && '1' || '0' }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - run: pip install -e .
@@ -98,7 +98,7 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
           cache: pip
