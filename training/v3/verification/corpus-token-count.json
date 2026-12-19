@@ -1,0 +1,14 @@
+{
+  "documents": 321,
+  "characters": 1863266,
+  "whitespace_words": 185868,
+  "document_tokens": 357043,
+  "independent_word_tokens": 451031,
+  "corpus_sha256": "9f01bad6b7d11230579e3020a5162a86c66557c9e1c572037e0196a15d0a8090",
+  "tokenizer_sha256": "49a65ef9f7a2de8adae4e1283d011d5cff45c1e7bf8f15c04730c381d4f76b49",
+  "vocab_size": 32000,
+  "tokenizers_version": "0.23.3",
+  "pyarrow_version": "24.0.0",
+  "method": "Encode each document as stored; separately encode each Python whitespace-split word. No special tokens.",
+  "limitation": "Not the tokenizer of Qwen3. CPT packing, separators, deduplication and validation splits change totals."
+}
