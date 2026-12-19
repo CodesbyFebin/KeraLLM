@@ -1,0 +1,714 @@
+{
+ "vowels": [
+  {
+   "letter": "അ",
+   "roman": "a",
+   "example": "അമ്മ",
+   "exampleRoman": "amma",
+   "meaning": "mother",
+   "note": null,
+   "clipKey": "vowels-0"
+  },
+  {
+   "letter": "ആ",
+   "roman": "aa",
+   "example": "ആന",
+   "exampleRoman": "aana",
+   "meaning": "elephant",
+   "note": null,
+   "clipKey": "vowels-1"
+  },
+  {
+   "letter": "ഇ",
+   "roman": "i",
+   "example": "ഇല",
+   "exampleRoman": "ila",
+   "meaning": "leaf",
+   "note": null,
+   "clipKey": "vowels-2"
+  },
+  {
+   "letter": "ഈ",
+   "roman": "ee",
+   "example": "ഈച്ച",
+   "exampleRoman": "eechcha",
+   "meaning": "fly",
+   "note": null,
+   "clipKey": "vowels-3"
+  },
+  {
+   "letter": "ഉ",
+   "roman": "u",
+   "example": "ഉപ്പ്",
+   "exampleRoman": "uppu",
+   "meaning": "salt",
+   "note": null,
+   "clipKey": "vowels-4"
+  },
+  {
+   "letter": "ഊ",
+   "roman": "oo",
+   "example": "ഊഞ്ഞാൽ",
+   "exampleRoman": "oonjaal",
+   "meaning": "swing",
+   "note": null,
+   "clipKey": "vowels-5"
+  },
+  {
+   "letter": "ഋ",
+   "roman": "ru",
+   "example": "ഋഷി",
+   "exampleRoman": "rishi",
+   "meaning": "sage",
+   "note": "literary; rare in speech",
+   "clipKey": "vowels-6"
+  },
+  {
+   "letter": "എ",
+   "roman": "e",
+   "example": "എലി",
+   "exampleRoman": "eli",
+   "meaning": "rat",
+   "note": null,
+   "clipKey": "vowels-7"
+  },
+  {
+   "letter": "ഏ",
+   "roman": "ae",
+   "example": "ഏണി",
+   "exampleRoman": "eni",
+   "meaning": "ladder",
+   "note": null,
+   "clipKey": "vowels-8"
+  },
+  {
+   "letter": "ഐ",
+   "roman": "ai",
+   "example": "ഐക്യം",
+   "exampleRoman": "aikyam",
+   "meaning": "unity",
+   "note": null,
+   "clipKey": "vowels-9"
+  },
+  {
+   "letter": "ഒ",
+   "roman": "o",
+   "example": "ഒട്ടകം",
+   "exampleRoman": "ottakam",
+   "meaning": "camel",
+   "note": null,
+   "clipKey": "vowels-10"
+  },
+  {
+   "letter": "ഓ",
+   "roman": "o",
+   "example": "ഓണം",
+   "exampleRoman": "onam",
+   "meaning": "the Onam festival",
+   "note": null,
+   "clipKey": "vowels-11"
+  },
+  {
+   "letter": "ഔ",
+   "roman": "au",
+   "example": "ഔഷധം",
+   "exampleRoman": "aushadham",
+   "meaning": "medicine",
+   "note": null,
+   "clipKey": "vowels-12"
+  }
+ ],
+ "marks": [
+  {
+   "letter": "അം",
+   "roman": "am",
+   "example": "അംഗം",
+   "exampleRoman": "angam",
+   "meaning": "part, limb",
+   "note": "anusvara — a nasal sound, not a vowel",
+   "clipKey": "marks-0"
+  },
+  {
+   "letter": "അഃ",
+   "roman": "ah",
+   "example": null,
+   "exampleRoman": null,
+   "meaning": null,
+   "note": "visarga — rare, Sanskrit loans only (ദുഃഖം)",
+   "clipKey": "marks-1"
+  }
+ ],
+ "consonants": [
+  {
+   "letter": "ക",
+   "roman": "ka",
+   "example": "കപ്പൽ",
+   "exampleRoman": "kappal",
+   "meaning": "ship",
+   "note": null,
+   "clipKey": "consonants-0"
+  },
+  {
+   "letter": "ഖ",
+   "roman": "kha",
+   "example": "ഖനി",
+   "exampleRoman": "khani",
+   "meaning": "mine",
+   "note": "mostly Sanskrit loans",
+   "clipKey": "consonants-1"
+  },
+  {
+   "letter": "ഗ",
+   "roman": "ga",
+   "example": "ഗജം",
+   "exampleRoman": "gajam",
+   "meaning": "elephant",
+   "note": null,
+   "clipKey": "consonants-2"
+  },
+  {
+   "letter": "ഘ",
+   "roman": "gha",
+   "example": "ഘടം",
+   "exampleRoman": "ghatam",
+   "meaning": "pot",
+   "note": "mostly Sanskrit loans",
+   "clipKey": "consonants-3"
+  },
+  {
+   "letter": "ങ",
+   "roman": "nga",
+   "example": "മങ്ങൽ",
+   "exampleRoman": "mangal",
+   "meaning": "dullness",
+   "note": "never word-initial; appears as ങ്ങ",
+   "clipKey": "consonants-4"
+  },
+  {
+   "letter": "ച",
+   "roman": "cha",
+   "example": "ചക്ക",
+   "exampleRoman": "chakka",
+   "meaning": "jackfruit",
+   "note": null,
+   "clipKey": "consonants-5"
+  },
+  {
+   "letter": "ഛ",
+   "roman": "chha",
+   "example": "അച്ഛൻ",
+   "exampleRoman": "achchan",
+   "meaning": "father",
+   "note": "rare alone; common as ച്ച",
+   "clipKey": "consonants-6"
+  },
+  {
+   "letter": "ജ",
+   "roman": "ja",
+   "example": "ജലം",
+   "exampleRoman": "jalam",
+   "meaning": "water",
+   "note": null,
+   "clipKey": "consonants-7"
+  },
+  {
+   "letter": "ഝ",
+   "roman": "jha",
+   "example": "ഝടിതി",
+   "exampleRoman": "jhatithi",
+   "meaning": "suddenness",
+   "note": "rare; Sanskrit loans only",
+   "clipKey": "consonants-8"
+  },
+  {
+   "letter": "ഞ",
+   "roman": "nja",
+   "example": "ഞാൻ",
+   "exampleRoman": "njaan",
+   "meaning": "I",
+   "note": null,
+   "clipKey": "consonants-9"
+  },
+  {
+   "letter": "ട",
+   "roman": "ta",
+   "example": "തടി",
+   "exampleRoman": "thadi",
+   "meaning": "log, trunk",
+   "note": "retroflex",
+   "clipKey": "consonants-10"
+  },
+  {
+   "letter": "ഠ",
+   "roman": "tha",
+   "example": "പാഠം",
+   "exampleRoman": "paathham",
+   "meaning": "lesson",
+   "note": "retroflex; rare word-initially",
+   "clipKey": "consonants-11"
+  },
+  {
+   "letter": "ഡ",
+   "roman": "da",
+   "example": "ഡപ്പി",
+   "exampleRoman": "dappi",
+   "meaning": "small box",
+   "note": "retroflex",
+   "clipKey": "consonants-12"
+  },
+  {
+   "letter": "ഢ",
+   "roman": "dha",
+   "example": null,
+   "exampleRoman": null,
+   "meaning": null,
+   "note": "retroflex; rare, Sanskrit loans only",
+   "clipKey": "consonants-13"
+  },
+  {
+   "letter": "ണ",
+   "roman": "na",
+   "example": "കണ്ണ്",
+   "exampleRoman": "kannu",
+   "meaning": "eye",
+   "note": "retroflex nasal",
+   "clipKey": "consonants-14"
+  },
+  {
+   "letter": "ത",
+   "roman": "tha",
+   "example": "തല",
+   "exampleRoman": "thala",
+   "meaning": "head",
+   "note": "dental",
+   "clipKey": "consonants-15"
+  },
+  {
+   "letter": "ഥ",
+   "roman": "thha",
+   "example": "കഥ",
+   "exampleRoman": "katha",
+   "meaning": "story",
+   "note": "dental; rare word-initially",
+   "clipKey": "consonants-16"
+  },
+  {
+   "letter": "ദ",
+   "roman": "da",
+   "example": "ദിവസം",
+   "exampleRoman": "divasam",
+   "meaning": "day",
+   "note": "dental",
+   "clipKey": "consonants-17"
+  },
+  {
+   "letter": "ധ",
+   "roman": "dha",
+   "example": "ധനം",
+   "exampleRoman": "dhanam",
+   "meaning": "wealth",
+   "note": "dental",
+   "clipKey": "consonants-18"
+  },
+  {
+   "letter": "ന",
+   "roman": "na",
+   "example": "നാട്",
+   "exampleRoman": "naadu",
+   "meaning": "country, land",
+   "note": "dental nasal",
+   "clipKey": "consonants-19"
+  },
+  {
+   "letter": "പ",
+   "roman": "pa",
+   "example": "പശു",
+   "exampleRoman": "pashu",
+   "meaning": "cow",
+   "note": null,
+   "clipKey": "consonants-20"
+  },
+  {
+   "letter": "ഫ",
+   "roman": "pha",
+   "example": "ഫലം",
+   "exampleRoman": "phalam",
+   "meaning": "fruit, result",
+   "note": "mostly loans",
+   "clipKey": "consonants-21"
+  },
+  {
+   "letter": "ബ",
+   "roman": "ba",
+   "example": "ബസ്",
+   "exampleRoman": "bas",
+   "meaning": "bus",
+   "note": null,
+   "clipKey": "consonants-22"
+  },
+  {
+   "letter": "ഭ",
+   "roman": "bha",
+   "example": "ഭക്ഷണം",
+   "exampleRoman": "bhakshanam",
+   "meaning": "food",
+   "note": null,
+   "clipKey": "consonants-23"
+  },
+  {
+   "letter": "മ",
+   "roman": "ma",
+   "example": "മരം",
+   "exampleRoman": "maram",
+   "meaning": "tree",
+   "note": null,
+   "clipKey": "consonants-24"
+  },
+  {
+   "letter": "യ",
+   "roman": "ya",
+   "example": "യാത്ര",
+   "exampleRoman": "yaathra",
+   "meaning": "journey",
+   "note": null,
+   "clipKey": "consonants-25"
+  },
+  {
+   "letter": "ര",
+   "roman": "ra",
+   "example": "രാവിലെ",
+   "exampleRoman": "raavile",
+   "meaning": "morning",
+   "note": null,
+   "clipKey": "consonants-26"
+  },
+  {
+   "letter": "ല",
+   "roman": "la",
+   "example": "ലത",
+   "exampleRoman": "latha",
+   "meaning": "creeper, vine",
+   "note": null,
+   "clipKey": "consonants-27"
+  },
+  {
+   "letter": "വ",
+   "roman": "va",
+   "example": "വഴി",
+   "exampleRoman": "vazhi",
+   "meaning": "way, road",
+   "note": null,
+   "clipKey": "consonants-28"
+  },
+  {
+   "letter": "ശ",
+   "roman": "sha",
+   "example": "ശരി",
+   "exampleRoman": "shari",
+   "meaning": "correct, OK",
+   "note": null,
+   "clipKey": "consonants-29"
+  },
+  {
+   "letter": "ഷ",
+   "roman": "sha",
+   "example": "ഷർട്ട്",
+   "exampleRoman": "shirtu",
+   "meaning": "shirt",
+   "note": "distinct from ശ",
+   "clipKey": "consonants-30"
+  },
+  {
+   "letter": "സ",
+   "roman": "sa",
+   "example": "സമയം",
+   "exampleRoman": "samayam",
+   "meaning": "time",
+   "note": null,
+   "clipKey": "consonants-31"
+  },
+  {
+   "letter": "ഹ",
+   "roman": "ha",
+   "example": "ഹൃദയം",
+   "exampleRoman": "hrudayam",
+   "meaning": "heart",
+   "note": null,
+   "clipKey": "consonants-32"
+  },
+  {
+   "letter": "ള",
+   "roman": "la",
+   "example": "വെള്ളം",
+   "exampleRoman": "vellam",
+   "meaning": "water",
+   "note": "common as ള്ള",
+   "clipKey": "consonants-33"
+  },
+  {
+   "letter": "ഴ",
+   "roman": "zha",
+   "example": "മഴ",
+   "exampleRoman": "mazha",
+   "meaning": "rain",
+   "note": "unique to Malayalam and Tamil",
+   "clipKey": "consonants-34"
+  },
+  {
+   "letter": "റ",
+   "roman": "ra",
+   "example": "ആറ്",
+   "exampleRoman": "aaru",
+   "meaning": "river; six",
+   "note": "alveolar, distinct from ര",
+   "clipKey": "consonants-35"
+  }
+ ],
+ "chillu": [
+  {
+   "letter": "ൺ",
+   "roman": "n",
+   "example": "പെൺ",
+   "exampleRoman": "pen",
+   "meaning": "female, woman",
+   "note": "final retroflex nasal",
+   "clipKey": "chillu-0"
+  },
+  {
+   "letter": "ൻ",
+   "roman": "n",
+   "example": "അവൻ",
+   "exampleRoman": "avan",
+   "meaning": "he",
+   "note": "final dental nasal",
+   "clipKey": "chillu-1"
+  },
+  {
+   "letter": "ർ",
+   "roman": "r",
+   "example": "അവർ",
+   "exampleRoman": "avar",
+   "meaning": "they",
+   "note": "final alveolar r",
+   "clipKey": "chillu-2"
+  },
+  {
+   "letter": "ൽ",
+   "roman": "l",
+   "example": "മണൽ",
+   "exampleRoman": "manal",
+   "meaning": "sand",
+   "note": "final dental l",
+   "clipKey": "chillu-3"
+  },
+  {
+   "letter": "ൾ",
+   "roman": "l",
+   "example": "മകൾ",
+   "exampleRoman": "makal",
+   "meaning": "daughter",
+   "note": "final retroflex l",
+   "clipKey": "chillu-4"
+  },
+  {
+   "letter": "ൿ",
+   "roman": "k",
+   "example": null,
+   "exampleRoman": null,
+   "meaning": null,
+   "note": "archaic; modern Malayalam writes ക്",
+   "clipKey": "chillu-5"
+  }
+ ],
+ "conjuncts": [
+  {
+   "letter": "ക്ക",
+   "roman": "kka",
+   "example": "ചക്ക",
+   "exampleRoman": "chakka",
+   "meaning": "jackfruit",
+   "note": null,
+   "clipKey": "conjuncts-0"
+  },
+  {
+   "letter": "ച്ച",
+   "roman": "chcha",
+   "example": "കൊച്ചി",
+   "exampleRoman": "kochchi",
+   "meaning": "Kochi",
+   "note": null,
+   "clipKey": "conjuncts-1"
+  },
+  {
+   "letter": "ട്ട",
+   "roman": "tta",
+   "example": "കോട്ട",
+   "exampleRoman": "kotta",
+   "meaning": "fort",
+   "note": null,
+   "clipKey": "conjuncts-2"
+  },
+  {
+   "letter": "ത്ത",
+   "roman": "ttha",
+   "example": "പത്ത്",
+   "exampleRoman": "patthu",
+   "meaning": "ten",
+   "note": null,
+   "clipKey": "conjuncts-3"
+  },
+  {
+   "letter": "ന്ന",
+   "roman": "nna",
+   "example": "അന്ന്",
+   "exampleRoman": "annu",
+   "meaning": "that day",
+   "note": null,
+   "clipKey": "conjuncts-4"
+  },
+  {
+   "letter": "മ്മ",
+   "roman": "mma",
+   "example": "അമ്മ",
+   "exampleRoman": "amma",
+   "meaning": "mother",
+   "note": null,
+   "clipKey": "conjuncts-5"
+  },
+  {
+   "letter": "ല്ല",
+   "roman": "lla",
+   "example": "മുല്ല",
+   "exampleRoman": "mulla",
+   "meaning": "jasmine",
+   "note": null,
+   "clipKey": "conjuncts-6"
+  },
+  {
+   "letter": "ള്ള",
+   "roman": "lla",
+   "example": "വെള്ളം",
+   "exampleRoman": "vellam",
+   "meaning": "water",
+   "note": null,
+   "clipKey": "conjuncts-7"
+  },
+  {
+   "letter": "ങ്ങ",
+   "roman": "nga",
+   "example": "മങ്ങൽ",
+   "exampleRoman": "mangal",
+   "meaning": "dullness",
+   "note": null,
+   "clipKey": "conjuncts-8"
+  },
+  {
+   "letter": "ഞ്ച",
+   "roman": "ncha",
+   "example": "നഞ്ച്",
+   "exampleRoman": "nanju",
+   "meaning": "poison (archaic)",
+   "note": null,
+   "clipKey": "conjuncts-9"
+  },
+  {
+   "letter": "മ്പ",
+   "roman": "mpa",
+   "example": "കമ്പി",
+   "exampleRoman": "kampi",
+   "meaning": "wire",
+   "note": null,
+   "clipKey": "conjuncts-10"
+  },
+  {
+   "letter": "ന്ത",
+   "roman": "ntha",
+   "example": "ചന്ത",
+   "exampleRoman": "chantha",
+   "meaning": "market",
+   "note": null,
+   "clipKey": "conjuncts-11"
+  },
+  {
+   "letter": "ന്ദ",
+   "roman": "nda",
+   "example": "ചന്ദ്രൻ",
+   "exampleRoman": "chandran",
+   "meaning": "moon",
+   "note": null,
+   "clipKey": "conjuncts-12"
+  },
+  {
+   "letter": "സ്ത",
+   "roman": "sta",
+   "example": "അസ്തമയം",
+   "exampleRoman": "asthamayam",
+   "meaning": "sunset",
+   "note": null,
+   "clipKey": "conjuncts-13"
+  },
+  {
+   "letter": "സ്ക",
+   "roman": "ska",
+   "example": "സ്കൂൾ",
+   "exampleRoman": "skool",
+   "meaning": "school",
+   "note": null,
+   "clipKey": "conjuncts-14"
+  },
+  {
+   "letter": "പ്ര",
+   "roman": "pra",
+   "example": "പ്രകാശം",
+   "exampleRoman": "prakaasham",
+   "meaning": "light",
+   "note": null,
+   "clipKey": "conjuncts-15"
+  },
+  {
+   "letter": "ക്ര",
+   "roman": "kra",
+   "example": "ക്രമം",
+   "exampleRoman": "kramam",
+   "meaning": "order",
+   "note": null,
+   "clipKey": "conjuncts-16"
+  },
+  {
+   "letter": "ത്ര",
+   "roman": "thra",
+   "example": "പുത്രൻ",
+   "exampleRoman": "puthran",
+   "meaning": "son",
+   "note": null,
+   "clipKey": "conjuncts-17"
+  },
+  {
+   "letter": "ശ്ര",
+   "roman": "shra",
+   "example": "ശ്രമം",
+   "exampleRoman": "shramam",
+   "meaning": "effort",
+   "note": null,
+   "clipKey": "conjuncts-18"
+  },
+  {
+   "letter": "ക്ഷ",
+   "roman": "ksha",
+   "example": "ക്ഷമ",
+   "exampleRoman": "kshama",
+   "meaning": "patience, forgiveness",
+   "note": null,
+   "clipKey": "conjuncts-19"
+  },
+  {
+   "letter": "ജ്ഞ",
+   "roman": "jnja",
+   "example": "ജ്ഞാനം",
+   "exampleRoman": "jnjaanam",
+   "meaning": "knowledge",
+   "note": null,
+   "clipKey": "conjuncts-20"
+  }
+ ]
+}

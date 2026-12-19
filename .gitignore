@@ -28,3 +28,9 @@ training/v3/tokenizer/baselines/*.json
 training/v3/tokenizer/data/
 
 apps/web/public/kerallm-sw.js
+
+# KeraLearn ships its own data and audio (78 clips, 2.3 MB)
+!apps/web/public/learn/data/
+!apps/web/public/learn/data/*.json
+!apps/web/public/learn/data/audio/
+!apps/web/public/learn/data/audio/*.mp3
