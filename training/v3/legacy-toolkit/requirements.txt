@@ -3,7 +3,7 @@
 
 # --- data pipeline + tokenizer ---
 numpy>=2.5.5
-PyYAML>=6.0
+PyYAML>=6.0.5
 tokenizers>=0.20          # 1.x also works; the scripts detect the API differences
 
 # --- optional: Hugging Face dataset download (build_dataset.py --fetch) ---
