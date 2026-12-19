@@ -3,6 +3,13 @@ import {useEffect,useState} from "react";
 
 const studio="/studio/index.html";
 const modules=[
+ {name:"Cowork",desc:"Projects, skills, prompts, agents and scheduled local work",href:studio+"#cowork",symbol:"▣"},
+ {name:"Sarvam API",desc:"Authenticated Malayalam cloud inference and speech",href:studio+"#sarvam",symbol:"⌘"},
+ {name:"Voice Agents",desc:"Real transcription, chat and speech pipeline",href:studio+"#sarvam",symbol:"◉"},
+ {name:"Content Studio",desc:"Malayalam creative workflows using real chat engines",href:studio+"#create",symbol:"✳"},
+ {name:"Document AI",desc:"Local multilingual document retrieval and citations",href:studio+"#document",symbol:"▤"},
+ {name:"Code",desc:"On-device CPython WebAssembly notebooks",href:studio+"#lab",symbol:"⊞"},
+ {name:"Token Factory",desc:"Measure actual model tokens and tokenizer fertility",href:studio+"#token",symbol:"△"},
  {name:"KeraChat",desc:"Browser inference, conversations and local RAG",href:studio+"#chat",symbol:"◫"},
  {name:"KeraVoice",desc:"Malayalam dictation and locally installed speech voices",href:studio+"#voice",symbol:"◉"},
  {name:"KeraCreate",desc:"Prepare prompts for creative Malayalam content",href:studio+"#create",symbol:"✳"},

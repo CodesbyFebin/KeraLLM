@@ -180,3 +180,10 @@ prototype records API or demo inference is deployed.
 district/topic explorer, authenticated JavaScript and Python gateway clients,
 and fail-closed browser model artifact / lexical evaluation gates. New custom
 weights are not published or registered until verified.
+
+### Cowork workspace
+
+Use the same installable Studio for projects, reusable skills and agent prompts,
+scheduled local tasks, Document AI, Token Factory, Sarvam API and consented voice
+agents. See [Cowork setup and archive audit](docs/COWORK.md). Cloud services
+require server-side credentials; scheduled inference runs only while the app is open.

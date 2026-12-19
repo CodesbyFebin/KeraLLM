@@ -28,3 +28,12 @@ test("community proxy routes reject arbitrary paths and wrong verbs",()=>{
  assert(!allowed("lab/community/models/"+id+"/vote","GET"));
  assert(!allowed("lab/community/admin","POST"));assert(!allowed("lab/community/discussions/../data","GET"));
 });
+
+test("Cowork proxy approves only fixed operation paths",()=>{
+ assert(allowed("cowork/connectors","GET"));
+ for(const path of ["custom","sarvam/chat","sarvam/speech","sarvam/transcribe","sarvam/voice"]){
+  assert(allowed("cowork/"+path,"POST"));assert(!allowed("cowork/"+path,"GET"));
+ }
+ assert(!allowed("cowork/connectors","POST"));assert(!allowed("cowork/sarvam/../chat","POST"));
+ assert(!allowed("cowork/sarvam/https://example.com","POST"));
+});

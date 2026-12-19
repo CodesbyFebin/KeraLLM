@@ -20,6 +20,8 @@ export async function* events(stream) {
 }
 
 export function allowed(path, method) {
+  if (method === "GET" && path === "cowork/connectors") return true;
+  if (method === "POST" && /^cowork\/(custom|sarvam\/(chat|speech|transcribe|voice))$/.test(path)) return true;
   const uuid = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
   const labItem = new RegExp("^lab/(datasets|notebooks|competitions)/"+uuid+"$","i");
   const labList = /^lab\/(datasets|notebooks|competitions)$/;

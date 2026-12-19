@@ -11,8 +11,8 @@ const vowels=[['അ','a'],['ആ','aa'],['ഇ','i'],['ഈ','ee'],['ഉ','u'],['�
 const consonants=[['ക','ka'],['ഖ','kha'],['ഗ','ga'],['ഘ','gha'],['ങ','nga'],['ച','cha'],['ജ','ja'],['ഞ','nja'],['ട','ta'],['ഡ','da'],['ണ','na'],['ത','tha'],['ദ','da'],['ന','na'],['പ','pa'],['ബ','ba'],['മ','ma'],['യ','ya'],['ര','ra'],['ല','la'],['വ','va'],['ശ','sha'],['സ','sa'],['ഹ','ha'],['ള','la'],['ഴ','zha'],['റ','ra']];
 const vocabulary=[['നമസ്കാരം','namaskaram','Hello'],['നന്ദി','nandi','Thank you'],['വെള്ളം','vellam','Water'],['വീട്','veedu','House'],['അമ്മ','amma','Mother'],['യാത്ര','yathra','Journey'],['ചായ','chaya','Tea'],['പുസ്തകം','pusthakam','Book']];
 const quiz=vocabulary.map(([ml,roman,en],i)=>({ml,roman,en,options:[en,vocabulary[(i+1)%vocabulary.length][2],vocabulary[(i+3)%vocabulary.length][2]].sort()}));
-const routes=['chat','learn','create','voice','lab','data','train','bench','models','tools','wave2'];
-const titles={chat:'KeraChat',learn:'KeraLearn',create:'KeraCreate',voice:'KeraVoice',lab:'KeraLab',data:'KeraData',train:'KeraTrain',bench:'KeraBench',models:'KeraHub',tools:'KeraTools',wave2:'KeraWave'};
+const routes=['chat','cowork','sarvam','document','token','learn','create','voice','lab','data','train','bench','models','tools','wave2'];
+const titles={chat:'KeraChat',cowork:'Cowork',sarvam:'Sarvam API · Voice Agents',document:'Document AI',token:'Token Factory',learn:'KeraLearn',create:'KeraCreate',voice:'KeraVoice',lab:'KeraLab',data:'KeraData',train:'KeraTrain',bench:'KeraBench',models:'KeraHub',tools:'KeraTools',wave2:'KeraWave'};
 let active='chat', state, runner, currentRun=0, startedAt=0;
 let chatActions;
 function msg(s){$('ecoStatus').textContent=s;}

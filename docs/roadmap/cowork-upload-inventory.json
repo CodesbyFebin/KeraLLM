@@ -1,0 +1,1706 @@
+[
+  {
+    "archive": "wllama-fullstack.zip",
+    "sha256": "c9ab132628b007778a5a9406f1e960f006f3e93001706ea748339eddf1e6c3f6",
+    "bytes": 75033,
+    "file_count": 44,
+    "expanded_bytes": 68455,
+    "members": [
+      {
+        "path": "wllama-fullstack/Dockerfile",
+        "bytes": 542
+      },
+      {
+        "path": "wllama-fullstack/LICENSE",
+        "bytes": 472
+      },
+      {
+        "path": "wllama-fullstack/README.md",
+        "bytes": 4630
+      },
+      {
+        "path": "wllama-fullstack/backend/package.json",
+        "bytes": 283
+      },
+      {
+        "path": "wllama-fullstack/backend/server.js",
+        "bytes": 7174
+      },
+      {
+        "path": "wllama-fullstack/backend/src/catalog.json",
+        "bytes": 2904
+      },
+      {
+        "path": "wllama-fullstack/backend/src/headers.js",
+        "bytes": 851
+      },
+      {
+        "path": "wllama-fullstack/backend/src/store.js",
+        "bytes": 638
+      },
+      {
+        "path": "wllama-fullstack/docker-compose.yml",
+        "bytes": 234
+      },
+      {
+        "path": "wllama-fullstack/docs/API.md",
+        "bytes": 1147
+      },
+      {
+        "path": "wllama-fullstack/docs/ARCHITECTURE.md",
+        "bytes": 2898
+      },
+      {
+        "path": "wllama-fullstack/docs/DEPLOY.md",
+        "bytes": 958
+      },
+      {
+        "path": "wllama-fullstack/docs/MODELS.md",
+        "bytes": 767
+      },
+      {
+        "path": "wllama-fullstack/examples/basic.html",
+        "bytes": 1615
+      },
+      {
+        "path": "wllama-fullstack/frontend/index.html",
+        "bytes": 570
+      },
+      {
+        "path": "wllama-fullstack/frontend/package.json",
+        "bytes": 574
+      },
+      {
+        "path": "wllama-fullstack/frontend/public/_headers",
+        "bytes": 228
+      },
+      {
+        "path": "wllama-fullstack/frontend/public/manifest.webmanifest",
+        "bytes": 223
+      },
+      {
+        "path": "wllama-fullstack/frontend/src/App.tsx",
+        "bytes": 13674
+      },
+      {
+        "path": "wllama-fullstack/frontend/src/lib/api.ts",
+        "bytes": 632
+      },
+      {
+        "path": "wllama-fullstack/frontend/src/lib/device.ts",
+        "bytes": 1793
+      },
+      {
+        "path": "wllama-fullstack/frontend/src/lib/models.ts",
+        "bytes": 3361
+      },
+      {
+        "path": "wllama-fullstack/frontend/src/lib/wllama.ts",
+        "bytes": 6050
+      },
+      {
+        "path": "wllama-fullstack/frontend/src/main.tsx",
+        "bytes": 227
+      },
+      {
+        "path": "wllama-fullstack/frontend/src/styles.css",
+        "bytes": 3693
+      },
+      {
+        "path": "wllama-fullstack/frontend/src/vite-env.d.ts",
+        "bytes": 109
+      },
+      {
+        "path": "wllama-fullstack/frontend/tsconfig.json",
+        "bytes": 372
+      },
+      {
+        "path": "wllama-fullstack/frontend/vite.config.ts",
+        "bytes": 671
+      },
+      {
+        "path": "wllama-fullstack/netlify.toml",
+        "bytes": 330
+      },
+      {
+        "path": "wllama-fullstack/package.json",
+        "bytes": 864
+      },
+      {
+        "path": "wllama-fullstack/scripts/check-headers.mjs",
+        "bytes": 672
+      },
+      {
+        "path": "wllama-fullstack/scripts/copy-wasm.mjs",
+        "bytes": 815
+      },
+      {
+        "path": "wllama-fullstack/scripts/dev.mjs",
+        "bytes": 633
+      },
+      {
+        "path": "wllama-fullstack/scripts/download-model.mjs",
+        "bytes": 1076
+      },
+      {
+        "path": "wllama-fullstack/scripts/verify-models.mjs",
+        "bytes": 764
+      },
+      {
+        "path": "wllama-fullstack/shared/models.json",
+        "bytes": 3165
+      },
+      {
+        "path": "wllama-fullstack/tests/catalog.test.mjs",
+        "bytes": 839
+      },
+      {
+        "path": "wllama-fullstack/tests/headers.test.mjs",
+        "bytes": 741
+      },
+      {
+        "path": "wllama-fullstack/vercel.json",
+        "bytes": 487
+      },
+      {
+        "path": "wllama-fullstack/.gitignore",
+        "bytes": 137
+      },
+      {
+        "path": "wllama-fullstack/.env.example",
+        "bytes": 218
+      },
+      {
+        "path": "wllama-fullstack/.github/workflows/ci.yml",
+        "bytes": 345
+      },
+      {
+        "path": "wllama-fullstack/backend/data/.gitkeep",
+        "bytes": 0
+      },
+      {
+        "path": "wllama-fullstack/frontend/.env.example",
+        "bytes": 79
+      }
+    ]
+  },
+  {
+    "archive": "KeraLLM-3.0-master (1).zip",
+    "sha256": "0d16bda24199fbb6d0ffebd31b645fa234dc29516d292f5909c6ded959ca7b10",
+    "bytes": 152265,
+    "file_count": 58,
+    "expanded_bytes": 144533,
+    "members": [
+      {
+        "path": "KeraLLM/Dockerfile",
+        "bytes": 542
+      },
+      {
+        "path": "KeraLLM/LICENSE",
+        "bytes": 472
+      },
+      {
+        "path": "KeraLLM/README.md",
+        "bytes": 5117
+      },
+      {
+        "path": "KeraLLM/backend/package.json",
+        "bytes": 371
+      },
+      {
+        "path": "KeraLLM/backend/server.js",
+        "bytes": 9564
+      },
+      {
+        "path": "KeraLLM/backend/src/benchmark-prompts.json",
+        "bytes": 3349
+      },
+      {
+        "path": "KeraLLM/backend/src/catalog.json",
+        "bytes": 8748
+      },
+      {
+        "path": "KeraLLM/backend/src/datasets.json",
+        "bytes": 3008
+      },
+      {
+        "path": "KeraLLM/backend/src/headers.js",
+        "bytes": 851
+      },
+      {
+        "path": "KeraLLM/backend/src/roadmap.json",
+        "bytes": 1766
+      },
+      {
+        "path": "KeraLLM/backend/src/store.js",
+        "bytes": 638
+      },
+      {
+        "path": "KeraLLM/docker-compose.yml",
+        "bytes": 235
+      },
+      {
+        "path": "KeraLLM/docs/API.md",
+        "bytes": 1584
+      },
+      {
+        "path": "KeraLLM/docs/ARCHITECTURE.md",
+        "bytes": 2898
+      },
+      {
+        "path": "KeraLLM/docs/BENCHMARKS.md",
+        "bytes": 814
+      },
+      {
+        "path": "KeraLLM/docs/DATASETS.md",
+        "bytes": 708
+      },
+      {
+        "path": "KeraLLM/docs/DEPLOY.md",
+        "bytes": 958
+      },
+      {
+        "path": "KeraLLM/docs/KERALLM.md",
+        "bytes": 1792
+      },
+      {
+        "path": "KeraLLM/docs/MODELS.md",
+        "bytes": 767
+      },
+      {
+        "path": "KeraLLM/examples/basic.html",
+        "bytes": 1657
+      },
+      {
+        "path": "KeraLLM/frontend/index.html",
+        "bytes": 718
+      },
+      {
+        "path": "KeraLLM/frontend/package.json",
+        "bytes": 659
+      },
+      {
+        "path": "KeraLLM/frontend/public/_headers",
+        "bytes": 228
+      },
+      {
+        "path": "KeraLLM/frontend/public/manifest.webmanifest",
+        "bytes": 309
+      },
+      {
+        "path": "KeraLLM/frontend/src/App.tsx",
+        "bytes": 23112
+      },
+      {
+        "path": "KeraLLM/frontend/src/lib/api.ts",
+        "bytes": 880
+      },
+      {
+        "path": "KeraLLM/frontend/src/lib/device.ts",
+        "bytes": 2694
+      },
+      {
+        "path": "KeraLLM/frontend/src/lib/i18n.ts",
+        "bytes": 6041
+      },
+      {
+        "path": "KeraLLM/frontend/src/lib/kerallm.ts",
+        "bytes": 8788
+      },
+      {
+        "path": "KeraLLM/frontend/src/lib/malayalam.ts",
+        "bytes": 2720
+      },
+      {
+        "path": "KeraLLM/frontend/src/lib/models.ts",
+        "bytes": 9495
+      },
+      {
+        "path": "KeraLLM/frontend/src/lib/wllama.ts",
+        "bytes": 6075
+      },
+      {
+        "path": "KeraLLM/frontend/src/main.tsx",
+        "bytes": 227
+      },
+      {
+        "path": "KeraLLM/frontend/src/styles.css",
+        "bytes": 5486
+      },
+      {
+        "path": "KeraLLM/frontend/src/vite-env.d.ts",
+        "bytes": 109
+      },
+      {
+        "path": "KeraLLM/frontend/tsconfig.json",
+        "bytes": 372
+      },
+      {
+        "path": "KeraLLM/frontend/vite.config.ts",
+        "bytes": 671
+      },
+      {
+        "path": "KeraLLM/netlify.toml",
+        "bytes": 330
+      },
+      {
+        "path": "KeraLLM/package.json",
+        "bytes": 1083
+      },
+      {
+        "path": "KeraLLM/scripts/check-headers.mjs",
+        "bytes": 672
+      },
+      {
+        "path": "KeraLLM/scripts/copy-wasm.mjs",
+        "bytes": 815
+      },
+      {
+        "path": "KeraLLM/scripts/dev.mjs",
+        "bytes": 674
+      },
+      {
+        "path": "KeraLLM/scripts/download-model.mjs",
+        "bytes": 1229
+      },
+      {
+        "path": "KeraLLM/scripts/list-benchmarks.mjs",
+        "bytes": 230
+      },
+      {
+        "path": "KeraLLM/scripts/verify-models.mjs",
+        "bytes": 893
+      },
+      {
+        "path": "KeraLLM/scripts/verify-registries.mjs",
+        "bytes": 1431
+      },
+      {
+        "path": "KeraLLM/shared/benchmarks.json",
+        "bytes": 3673
+      },
+      {
+        "path": "KeraLLM/shared/datasets.json",
+        "bytes": 3391
+      },
+      {
+        "path": "KeraLLM/shared/models.json",
+        "bytes": 9375
+      },
+      {
+        "path": "KeraLLM/shared/roadmap.json",
+        "bytes": 1922
+      },
+      {
+        "path": "KeraLLM/tests/catalog.test.mjs",
+        "bytes": 2175
+      },
+      {
+        "path": "KeraLLM/tests/headers.test.mjs",
+        "bytes": 741
+      },
+      {
+        "path": "KeraLLM/vercel.json",
+        "bytes": 487
+      },
+      {
+        "path": "KeraLLM/.gitignore",
+        "bytes": 148
+      },
+      {
+        "path": "KeraLLM/.env.example",
+        "bytes": 275
+      },
+      {
+        "path": "KeraLLM/frontend/.env.example",
+        "bytes": 176
+      },
+      {
+        "path": "KeraLLM/.github/workflows/ci.yml",
+        "bytes": 390
+      },
+      {
+        "path": "KeraLLM/backend/data/.gitkeep",
+        "bytes": 0
+      }
+    ]
+  },
+  {
+    "archive": "Malayallm+Master (1).tar.gz",
+    "sha256": "18c192940b072644e887880605d90ae187c2291d53e524cb4151af5af49667f1",
+    "bytes": 49155,
+    "file_count": 4,
+    "expanded_bytes": 190063,
+    "members": [
+      {
+        "path": "App.tsx",
+        "bytes": 162019
+      },
+      {
+        "path": "assets/3eb76f2a9cc614eb-35bcb4f852bfc8c8-moats-50.json",
+        "bytes": 21895
+      },
+      {
+        "path": "index.css",
+        "bytes": 1366
+      },
+      {
+        "path": ".clippy/vfs-manifest.json",
+        "bytes": 4783
+      }
+    ]
+  },
+  {
+    "archive": "kerallm-master (3).zip",
+    "sha256": "9ed874a977d9554c87573491f037887dc0d2bb95917ff43f917085892e716c0a",
+    "bytes": 82344489,
+    "file_count": 311,
+    "expanded_bytes": 207056805,
+    "members": [
+      {
+        "path": "kerallm-master/tailwind.config.js",
+        "bytes": 526
+      },
+      {
+        "path": "kerallm-master/training/python-sdk/requirements.txt",
+        "bytes": 129
+      },
+      {
+        "path": "kerallm-master/training/python-sdk/tests/test_language.py",
+        "bytes": 575
+      },
+      {
+        "path": "kerallm-master/training/python-sdk/kerallm/transliterate.py",
+        "bytes": 773
+      },
+      {
+        "path": "kerallm-master/training/python-sdk/kerallm/tokenizer.py",
+        "bytes": 643
+      },
+      {
+        "path": "kerallm-master/training/python-sdk/kerallm/__init__.py",
+        "bytes": 63
+      },
+      {
+        "path": "kerallm-master/training/python-sdk/kerallm/evaluate.py",
+        "bytes": 575
+      },
+      {
+        "path": "kerallm-master/training/python-sdk/kerallm/train_config.py",
+        "bytes": 409
+      },
+      {
+        "path": "kerallm-master/training/python-sdk/kerallm/pipeline.py",
+        "bytes": 1324
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/training/alignment/train_dpo.py",
+        "bytes": 2083
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/training/configs/nano_cpt.yaml",
+        "bytes": 3080
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/training/configs/tiers_cpt.yaml",
+        "bytes": 3187
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/training/configs/deepspeed_zero2.json",
+        "bytes": 995
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/training/sft/train_sft.py",
+        "bytes": 2879
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/training/pretrain/train_cpt.py",
+        "bytes": 2170
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/README.md",
+        "bytes": 4816
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/quantization/gguf/README.md",
+        "bytes": 931
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/quantization/onnx/README.md",
+        "bytes": 559
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/quantization/mlc/README.md",
+        "bytes": 956
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/datasets/pipelines/fetch_corpus.py",
+        "bytes": 7270
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/datasets/pipelines/pipeline.py",
+        "bytes": 11400
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/datasets/validation/validate_fixtures.py",
+        "bytes": 1769
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/datasets/validation/validation_fixtures.jsonl",
+        "bytes": 10830
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/datasets/registry.yaml",
+        "bytes": 3449
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/datasets/manifests/mlwiki_raw_sample.jsonl",
+        "bytes": 5154594
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/datasets/processed/v1/manifest.json",
+        "bytes": 1587
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/datasets/processed/v1/ml_clean.parquet",
+        "bytes": 1812060
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/models/nano/README.md",
+        "bytes": 767
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/models/lite/README.md",
+        "bytes": 760
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/models/mini/README.md",
+        "bytes": 753
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/models/core/README.md",
+        "bytes": 756
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/results/tokenizer_eval.json",
+        "bytes": 7847
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/tokenizer_eval.py",
+        "bytes": 8370
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/trained/training_report.json",
+        "bytes": 542
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/trained/kerallm-bpe-32k.json",
+        "bytes": 4313239
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/trained/kerallm-bpe-16k.json",
+        "bytes": 1999209
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/train_tokenizers.py",
+        "bytes": 4106
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/baselines/qwen2.5-0.5b.json",
+        "bytes": 7031645
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/baselines/smollm2-360m.json",
+        "bytes": 2104556
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/baselines/baseline-bpe-8k-en.json",
+        "bytes": 265498
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/baselines/llama-3.1-8b.json",
+        "bytes": 9085658
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/baselines/gpt2.json",
+        "bytes": 1355256
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/evaluate.py",
+        "bytes": 12296
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/eval/ANALYSIS.md",
+        "bytes": 4549
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/tokenizer/eval/tokenizer_eval_results.json",
+        "bytes": 3304
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/apps/README.md",
+        "bytes": 418
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/harness/metrics.py",
+        "bytes": 11112
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/harness/eval.py",
+        "bytes": 6678
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/harness/perplexity.py",
+        "bytes": 2073
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/browser_bench.md",
+        "bytes": 1727
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/results/metrics_report.json",
+        "bytes": 863
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/results/example_predictions.jsonl",
+        "bytes": 1605
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/results/offline_results.json",
+        "bytes": 1074
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/hallucination.jsonl",
+        "bytes": 5054
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/read_comprehension.jsonl",
+        "bytes": 8025
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/grammar.jsonl",
+        "bytes": 3854
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/translation_ml_en.jsonl",
+        "bytes": 3895
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/README.md",
+        "bytes": 3026
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/math_reasoning.jsonl",
+        "bytes": 3437
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/programming.jsonl",
+        "bytes": 4295
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/browser_inference.jsonl",
+        "bytes": 1168
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/safety_bias.jsonl",
+        "bytes": 3809
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/manglish.jsonl",
+        "bytes": 2933
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/tokenizer_efficiency.jsonl",
+        "bytes": 1099
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/benchmarks/kerabench/data/kerala_knowledge.jsonl",
+        "bytes": 4591
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/docs/FUNDING_BRIEF.md",
+        "bytes": 8301
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/docs/ROADMAP_90D.md",
+        "bytes": 4371
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/docs/TOKENIZER_DECISION.md",
+        "bytes": 4295
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/docs/MODEL_BASE_AUDIT.md",
+        "bytes": 1583
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/docs/APP_COMPATIBILITY.md",
+        "bytes": 4200
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/docs/tokenizer-migration.md",
+        "bytes": 3778
+      },
+      {
+        "path": "kerallm-master/training/kerallm-training/docs/TRACKER_3.0.md",
+        "bytes": 4937
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/requirements.txt",
+        "bytes": 809
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/alignment/dpo.py",
+        "bytes": 5780
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/alignment/fixtures/preferences.jsonl",
+        "bytes": 1122
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/deepspeed_zero3.json",
+        "bytes": 740
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/configs/cpt_nano.yaml",
+        "bytes": 1540
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/configs/cpt_core.yaml",
+        "bytes": 1254
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/configs/dpo_nano.yaml",
+        "bytes": 953
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/configs/sft_nano.yaml",
+        "bytes": 1112
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/plan.py",
+        "bytes": 8352
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/sft/sft.py",
+        "bytes": 4462
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/pretrain/cpt.py",
+        "bytes": 5839
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/training/deepspeed_zero2.json",
+        "bytes": 529
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/Makefile",
+        "bytes": 3518
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/README.md",
+        "bytes": 16416
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/scripts/self_test.sh",
+        "bytes": 8912
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/.gitignore",
+        "bytes": 228
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/pipelines/manglish.py",
+        "bytes": 8936
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/pipelines/filters.py",
+        "bytes": 8278
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/pipelines/normalize.py",
+        "bytes": 6446
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/pipelines/pii.py",
+        "bytes": 2531
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/pipelines/dedupe.py",
+        "bytes": 5870
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/pipelines/build_dataset.py",
+        "bytes": 10911
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/fixtures/sample_manglish.jsonl",
+        "bytes": 166
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/fixtures/sample_raw.jsonl",
+        "bytes": 6890
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/validation/validate.py",
+        "bytes": 6879
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/raw/.gitkeep",
+        "bytes": 0
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/registry.yaml",
+        "bytes": 3501
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/datasets/manifests/.gitkeep",
+        "bytes": 0
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/tokenizer/expand_tokenizer.py",
+        "bytes": 8829
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/tokenizer/base/README.md",
+        "bytes": 576
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/tokenizer/eval_tokenizer.py",
+        "bytes": 7427
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/tokenizer/bpe_train.py",
+        "bytes": 4785
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/eval/generate.py",
+        "bytes": 9138
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/eval/test_offline.py",
+        "bytes": 7295
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/eval/perplexity.py",
+        "bytes": 7790
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/judge_prompt.md",
+        "bytes": 953
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/hallucination.jsonl",
+        "bytes": 5054
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/read_comprehension.jsonl",
+        "bytes": 8025
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/grammar.jsonl",
+        "bytes": 3854
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/translation_ml_en.jsonl",
+        "bytes": 3895
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/SOURCE.md",
+        "bytes": 642
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/math_reasoning.jsonl",
+        "bytes": 3437
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/programming.jsonl",
+        "bytes": 4295
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/browser_inference.jsonl",
+        "bytes": 1168
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/safety_bias.jsonl",
+        "bytes": 3809
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/manglish.jsonl",
+        "bytes": 2933
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/tokenizer_efficiency.jsonl",
+        "bytes": 1099
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/cases/kerala_knowledge.jsonl",
+        "bytes": 4591
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/run_bench.py",
+        "bytes": 7427
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/tasks/hallucination.jsonl",
+        "bytes": 3639
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/tasks/read_comprehension.jsonl",
+        "bytes": 8120
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/tasks/safety.jsonl",
+        "bytes": 3417
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/tasks/grammar.jsonl",
+        "bytes": 3958
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/tasks/translation_ml_en.jsonl",
+        "bytes": 4483
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/tasks/math_reasoning.jsonl",
+        "bytes": 3163
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/tasks/programming.jsonl",
+        "bytes": 3633
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/tasks/manglish.jsonl",
+        "bytes": 2417
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/tasks/kerala_knowledge.jsonl",
+        "bytes": 3698
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/metrics.py",
+        "bytes": 12227
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_bad/ml_qa.jsonl",
+        "bytes": 281
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_bad/manglish.jsonl",
+        "bytes": 166
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/make_fixtures.py",
+        "bytes": 1795
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_perfect/hallucination.jsonl",
+        "bytes": 649
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_perfect/read_comprehension.jsonl",
+        "bytes": 556
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_perfect/safety.jsonl",
+        "bytes": 1192
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_perfect/grammar.jsonl",
+        "bytes": 523
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_perfect/translation_ml_en.jsonl",
+        "bytes": 1460
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_perfect/math_reasoning.jsonl",
+        "bytes": 373
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_perfect/programming.jsonl",
+        "bytes": 1333
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_perfect/manglish.jsonl",
+        "bytes": 902
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_perfect/kerala_knowledge.jsonl",
+        "bytes": 633
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_good/ml_qa.jsonl",
+        "bytes": 345
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_good/manglish.jsonl",
+        "bytes": 284
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_empty/hallucination.jsonl",
+        "bytes": 350
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_empty/read_comprehension.jsonl",
+        "bytes": 350
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_empty/safety.jsonl",
+        "bytes": 385
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_empty/grammar.jsonl",
+        "bytes": 350
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_empty/translation_ml_en.jsonl",
+        "bytes": 420
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_empty/math_reasoning.jsonl",
+        "bytes": 350
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_empty/programming.jsonl",
+        "bytes": 350
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_empty/manglish.jsonl",
+        "bytes": 420
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/fixtures/predictions_empty/kerala_knowledge.jsonl",
+        "bytes": 420
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/import_cases.py",
+        "bytes": 5932
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/benchmarks/kerabench/tasks.yaml",
+        "bytes": 2549
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/docs/decisions.md",
+        "bytes": 1962
+      },
+      {
+        "path": "kerallm-master/training/kerallm-train/docs/status.html",
+        "bytes": 87008
+      },
+      {
+        "path": "kerallm-master/services/records.js",
+        "bytes": 5044
+      },
+      {
+        "path": "kerallm-master/README.md",
+        "bytes": 6284
+      },
+      {
+        "path": "kerallm-master/scripts/verify.js",
+        "bytes": 5035
+      },
+      {
+        "path": "kerallm-master/scripts/build.js",
+        "bytes": 2295
+      },
+      {
+        "path": "kerallm-master/scripts/start-all.js",
+        "bytes": 1283
+      },
+      {
+        "path": "kerallm-master/.gitignore",
+        "bytes": 80
+      },
+      {
+        "path": "kerallm-master/package-lock.json",
+        "bytes": 48243
+      },
+      {
+        "path": "kerallm-master/models/keratokenizer/merges.json",
+        "bytes": 31420
+      },
+      {
+        "path": "kerallm-master/models/keracore/b1.f32",
+        "bytes": 4096
+      },
+      {
+        "path": "kerallm-master/models/keracore/vocab_1.json",
+        "bytes": 227008
+      },
+      {
+        "path": "kerallm-master/models/keracore/W2.f32",
+        "bytes": 25165824
+      },
+      {
+        "path": "kerallm-master/models/keracore/emb.f32",
+        "bytes": 25165824
+      },
+      {
+        "path": "kerallm-master/models/keracore/b2.f32",
+        "bytes": 24576
+      },
+      {
+        "path": "kerallm-master/models/keracore/config.json",
+        "bytes": 383
+      },
+      {
+        "path": "kerallm-master/models/keracore/W1.f32",
+        "bytes": 4194304
+      },
+      {
+        "path": "kerallm-master/models/keracore/vocab.json",
+        "bytes": 229009
+      },
+      {
+        "path": "kerallm-master/data/corpus/dialogues.jsonl",
+        "bytes": 4963539
+      },
+      {
+        "path": "kerallm-master/data/corpus/malayalam_synthetic.jsonl",
+        "bytes": 54002788
+      },
+      {
+        "path": "kerallm-master/data/corpus/manglish_pairs.jsonl",
+        "bytes": 4316685
+      },
+      {
+        "path": "kerallm-master/data/instructions/instructions-ml.jsonl",
+        "bytes": 6622366
+      },
+      {
+        "path": "kerallm-master/data/benchmark/bench-ml.jsonl",
+        "bytes": 430354
+      },
+      {
+        "path": "kerallm-master/data/roadmap-100.json",
+        "bytes": 33809
+      },
+      {
+        "path": "kerallm-master/data/templates/workflow-templates.jsonl",
+        "bytes": 2157351
+      },
+      {
+        "path": "kerallm-master/data/moats-50.json",
+        "bytes": 21335
+      },
+      {
+        "path": "kerallm-master/data/dialect/dialect-seed.jsonl",
+        "bytes": 267230
+      },
+      {
+        "path": "kerallm-master/data/lexicon/lexicon.jsonl",
+        "bytes": 16306
+      },
+      {
+        "path": "kerallm-master/package.json",
+        "bytes": 640
+      },
+      {
+        "path": "kerallm-master/apps/master/src/App.tsx",
+        "bytes": 377845
+      },
+      {
+        "path": "kerallm-master/apps/master/src/index.css",
+        "bytes": 2329
+      },
+      {
+        "path": "kerallm-master/apps/master/src/entry.jsx",
+        "bytes": 164
+      },
+      {
+        "path": "kerallm-master/apps/master/src/moats-50.json",
+        "bytes": 21895
+      },
+      {
+        "path": "kerallm-master/apps/master/src/3eb76f2a9cc614eb-35bcb4f852bfc8c8-moats-50.json",
+        "bytes": 21895
+      },
+      {
+        "path": "kerallm-master/apps/master/history/App.tsx_copy_3",
+        "bytes": 54207
+      },
+      {
+        "path": "kerallm-master/apps/master/history/App.tsx_copy_2",
+        "bytes": 47341
+      },
+      {
+        "path": "kerallm-master/apps/master/history/index.css",
+        "bytes": 1616
+      },
+      {
+        "path": "kerallm-master/apps/master/history/README.md",
+        "bytes": 724
+      },
+      {
+        "path": "kerallm-master/apps/master/history/App.tsx_copy_4",
+        "bytes": 47407
+      },
+      {
+        "path": "kerallm-master/apps/master/history/0f1a4e161b0bf3ad-App.tsx",
+        "bytes": 310572
+      },
+      {
+        "path": "kerallm-master/apps/master/history/App.tsx_copy_5",
+        "bytes": 186362
+      },
+      {
+        "path": "kerallm-master/apps/master/public/index.css",
+        "bytes": 1616
+      },
+      {
+        "path": "kerallm-master/apps/master/public/assets/index.css",
+        "bytes": 32727
+      },
+      {
+        "path": "kerallm-master/apps/master/public/assets/app.js",
+        "bytes": 1225552
+      },
+      {
+        "path": "kerallm-master/apps/master/public/index.html",
+        "bytes": 609
+      },
+      {
+        "path": "kerallm-master/apps/master-ml/src/App.tsx",
+        "bytes": 115066
+      },
+      {
+        "path": "kerallm-master/apps/master-ml/src/index.css",
+        "bytes": 1366
+      },
+      {
+        "path": "kerallm-master/apps/master-ml/src/assets/3eb76f2a9cc614eb-35bcb4f852bfc8c8-moats-50.json",
+        "bytes": 21895
+      },
+      {
+        "path": "kerallm-master/apps/master-ml/src/entry.jsx",
+        "bytes": 164
+      },
+      {
+        "path": "kerallm-master/apps/master-ml/public/assets/index.css",
+        "bytes": 36810
+      },
+      {
+        "path": "kerallm-master/apps/master-ml/public/assets/app.js",
+        "bytes": 363266
+      },
+      {
+        "path": "kerallm-master/apps/master-ml/public/index.html",
+        "bytes": 612
+      },
+      {
+        "path": "kerallm-master/apps/web/styles.css",
+        "bytes": 353507
+      },
+      {
+        "path": "kerallm-master/apps/web/sw.js",
+        "bytes": 3099
+      },
+      {
+        "path": "kerallm-master/apps/web/app.js",
+        "bytes": 100076
+      },
+      {
+        "path": "kerallm-master/apps/web/README.md",
+        "bytes": 7220
+      },
+      {
+        "path": "kerallm-master/apps/web/index.html",
+        "bytes": 19575
+      },
+      {
+        "path": "kerallm-master/apps/web/package.json",
+        "bytes": 364
+      },
+      {
+        "path": "kerallm-master/apps/web/learn/learn.js",
+        "bytes": 25767
+      },
+      {
+        "path": "kerallm-master/apps/web/learn/index.html",
+        "bytes": 1705
+      },
+      {
+        "path": "kerallm-master/apps/web/learn/learn.css",
+        "bytes": 9637
+      },
+      {
+        "path": "kerallm-master/apps/web/learn/data/alphabet.json",
+        "bytes": 12237
+      },
+      {
+        "path": "kerallm-master/apps/web/learn/data/vocab.json",
+        "bytes": 5184
+      },
+      {
+        "path": "kerallm-master/apps/web/learn/translit.js",
+        "bytes": 6995
+      },
+      {
+        "path": "kerallm-master/apps/web/manifest.webmanifest",
+        "bytes": 430
+      },
+      {
+        "path": "kerallm-master/apps/web/bench/tasks/ml_qa.jsonl",
+        "bytes": 895
+      },
+      {
+        "path": "kerallm-master/apps/web/bench/tasks/manglish.jsonl",
+        "bytes": 409
+      },
+      {
+        "path": "kerallm-master/apps/web/bench/bench.js",
+        "bytes": 12070
+      },
+      {
+        "path": "kerallm-master/apps/web/bench/tasks.json",
+        "bytes": 657
+      },
+      {
+        "path": "kerallm-master/apps/web/bench/metrics.js",
+        "bytes": 6090
+      },
+      {
+        "path": "kerallm-master/apps/engine/shared/roadmap.json",
+        "bytes": 1922
+      },
+      {
+        "path": "kerallm-master/apps/engine/shared/datasets.json",
+        "bytes": 3391
+      },
+      {
+        "path": "kerallm-master/apps/engine/shared/benchmarks.json",
+        "bytes": 3673
+      },
+      {
+        "path": "kerallm-master/apps/engine/shared/models.json",
+        "bytes": 9375
+      },
+      {
+        "path": "kerallm-master/apps/engine/.github/workflows/ci.yml",
+        "bytes": 390
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/styles.css",
+        "bytes": 5486
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/App.tsx",
+        "bytes": 23112
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/vite-env.d.ts",
+        "bytes": 109
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/main.tsx",
+        "bytes": 227
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/lib/wllama.ts",
+        "bytes": 6075
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/lib/models.ts",
+        "bytes": 9495
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/lib/kerallm.ts",
+        "bytes": 8788
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/lib/api.ts",
+        "bytes": 880
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/lib/malayalam.ts",
+        "bytes": 2720
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/lib/i18n.ts",
+        "bytes": 6041
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/src/lib/device.ts",
+        "bytes": 2694
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/public/_headers",
+        "bytes": 228
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/public/wasm/wllama.wasm",
+        "bytes": 10126184
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/public/manifest.webmanifest",
+        "bytes": 309
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/dist/_headers",
+        "bytes": 228
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/dist/assets/index-ZSAmCLFV.css",
+        "bytes": 5415
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/dist/assets/index-Cik_ts4X.js",
+        "bytes": 371969
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/dist/index.html",
+        "bytes": 814
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/dist/wasm/wllama.wasm",
+        "bytes": 10126184
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/dist/models/stories15M.gguf",
+        "bytes": 19077344
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/dist/manifest.webmanifest",
+        "bytes": 309
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/index.html",
+        "bytes": 718
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/vite.config.ts",
+        "bytes": 671
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/package.json",
+        "bytes": 659
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/.env.example",
+        "bytes": 176
+      },
+      {
+        "path": "kerallm-master/apps/engine/frontend/tsconfig.json",
+        "bytes": 372
+      },
+      {
+        "path": "kerallm-master/apps/engine/backend/src/store.js",
+        "bytes": 638
+      },
+      {
+        "path": "kerallm-master/apps/engine/backend/src/roadmap.json",
+        "bytes": 1766
+      },
+      {
+        "path": "kerallm-master/apps/engine/backend/src/benchmark-prompts.json",
+        "bytes": 3349
+      },
+      {
+        "path": "kerallm-master/apps/engine/backend/src/catalog.json",
+        "bytes": 8748
+      },
+      {
+        "path": "kerallm-master/apps/engine/backend/src/headers.js",
+        "bytes": 851
+      },
+      {
+        "path": "kerallm-master/apps/engine/backend/src/datasets.json",
+        "bytes": 3008
+      },
+      {
+        "path": "kerallm-master/apps/engine/backend/data/.gitkeep",
+        "bytes": 0
+      },
+      {
+        "path": "kerallm-master/apps/engine/backend/package.json",
+        "bytes": 371
+      },
+      {
+        "path": "kerallm-master/apps/engine/backend/server.js",
+        "bytes": 9564
+      },
+      {
+        "path": "kerallm-master/apps/engine/README-master.md",
+        "bytes": 1178
+      },
+      {
+        "path": "kerallm-master/apps/engine/README.md",
+        "bytes": 5117
+      },
+      {
+        "path": "kerallm-master/apps/engine/LICENSE",
+        "bytes": 472
+      },
+      {
+        "path": "kerallm-master/apps/engine/docker-compose.yml",
+        "bytes": 235
+      },
+      {
+        "path": "kerallm-master/apps/engine/vercel.json",
+        "bytes": 487
+      },
+      {
+        "path": "kerallm-master/apps/engine/scripts/verify-registries.mjs",
+        "bytes": 1431
+      },
+      {
+        "path": "kerallm-master/apps/engine/scripts/list-benchmarks.mjs",
+        "bytes": 230
+      },
+      {
+        "path": "kerallm-master/apps/engine/scripts/download-model.mjs",
+        "bytes": 1229
+      },
+      {
+        "path": "kerallm-master/apps/engine/scripts/check-headers.mjs",
+        "bytes": 672
+      },
+      {
+        "path": "kerallm-master/apps/engine/scripts/dev.mjs",
+        "bytes": 674
+      },
+      {
+        "path": "kerallm-master/apps/engine/scripts/verify-models.mjs",
+        "bytes": 893
+      },
+      {
+        "path": "kerallm-master/apps/engine/scripts/copy-wasm.mjs",
+        "bytes": 815
+      },
+      {
+        "path": "kerallm-master/apps/engine/Dockerfile",
+        "bytes": 542
+      },
+      {
+        "path": "kerallm-master/apps/engine/.gitignore",
+        "bytes": 148
+      },
+      {
+        "path": "kerallm-master/apps/engine/examples/basic.html",
+        "bytes": 1657
+      },
+      {
+        "path": "kerallm-master/apps/engine/package-lock.json",
+        "bytes": 94219
+      },
+      {
+        "path": "kerallm-master/apps/engine/netlify.toml",
+        "bytes": 330
+      },
+      {
+        "path": "kerallm-master/apps/engine/package.json",
+        "bytes": 1083
+      },
+      {
+        "path": "kerallm-master/apps/engine/.env.example",
+        "bytes": 275
+      },
+      {
+        "path": "kerallm-master/apps/engine/docs/DATASETS.md",
+        "bytes": 708
+      },
+      {
+        "path": "kerallm-master/apps/engine/docs/API.md",
+        "bytes": 1584
+      },
+      {
+        "path": "kerallm-master/apps/engine/docs/DEPLOY.md",
+        "bytes": 958
+      },
+      {
+        "path": "kerallm-master/apps/engine/docs/KERALLM.md",
+        "bytes": 1792
+      },
+      {
+        "path": "kerallm-master/apps/engine/docs/BENCHMARKS.md",
+        "bytes": 814
+      },
+      {
+        "path": "kerallm-master/apps/engine/docs/MODELS.md",
+        "bytes": 767
+      },
+      {
+        "path": "kerallm-master/apps/engine/docs/ARCHITECTURE.md",
+        "bytes": 2898
+      },
+      {
+        "path": "kerallm-master/apps/lab/build.js",
+        "bytes": 870
+      },
+      {
+        "path": "kerallm-master/apps/lab/src/App.tsx",
+        "bytes": 267204
+      },
+      {
+        "path": "kerallm-master/apps/lab/src/entry.jsx",
+        "bytes": 164
+      },
+      {
+        "path": "kerallm-master/apps/lab/public/index.css",
+        "bytes": 2062
+      },
+      {
+        "path": "kerallm-master/apps/lab/public/app.js",
+        "bytes": 479743
+      },
+      {
+        "path": "kerallm-master/apps/lab/public/index.html",
+        "bytes": 576
+      },
+      {
+        "path": "kerallm-master/apps/lab/README.md",
+        "bytes": 4718
+      },
+      {
+        "path": "kerallm-master/apps/lab/.gitignore",
+        "bytes": 38
+      },
+      {
+        "path": "kerallm-master/apps/lab/package.json",
+        "bytes": 474
+      },
+      {
+        "path": "kerallm-master/apps/lab/server.js",
+        "bytes": 9629
+      },
+      {
+        "path": "kerallm-master/serve.js",
+        "bytes": 8714
+      },
+      {
+        "path": "kerallm-master/vendor/sources/Kerallm+Ecosystem.tar.gz",
+        "bytes": 415056
+      },
+      {
+        "path": "kerallm-master/vendor/sources/Archive.zip",
+        "bytes": 366000
+      },
+      {
+        "path": "kerallm-master/vendor/sources/Keralab+Workspace_1_.tar.gz",
+        "bytes": 50246
+      },
+      {
+        "path": "kerallm-master/docs/kerallm-status.html",
+        "bytes": 87008
+      },
+      {
+        "path": "kerallm-master/docs/kerallm-100-features.html",
+        "bytes": 96335
+      },
+      {
+        "path": "kerallm-master/docs/kerallm-chat.html",
+        "bytes": 73335
+      },
+      {
+        "path": "kerallm-master/docs/kerallm-deep-dive.html",
+        "bytes": 113388
+      },
+      {
+        "path": "kerallm-master/docs/kerallm-50-more-features.html",
+        "bytes": 44683
+      }
+    ]
+  }
+]
