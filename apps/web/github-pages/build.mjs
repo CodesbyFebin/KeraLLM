@@ -12,7 +12,7 @@ const source=resolve(web,'public');
 await rm(out,{recursive:true,force:true});
 await mkdir(out,{recursive:true});
 await cp(resolve(source,'studio'),resolve(out,'studio'),{recursive:true});
-for(const f of ['kerallm-192.png','kerallm-512.png'])await copyFile(resolve(source,f),resolve(out,f));
+for(const f of ['favicon.svg','favicon.ico','kerallm-192.png','kerallm-512.png'])await copyFile(resolve(source,f),resolve(out,f));
 for(const f of ['index.html','server.html','preview.css','preview.js'])await copyFile(resolve(web,'github-pages',f),resolve(out,f));
 await copyFile(resolve(web,'app/ecosystem-home.css'),resolve(out,'ecosystem-home.css'));
 await writeFile(resolve(out,'.nojekyll'),'');
@@ -24,6 +24,8 @@ function projectPaths(text){
  return text.replaceAll('/studio/',base+'studio/')
    .replaceAll('/kerallm-sw.js',base+'kerallm-sw.js')
    .replaceAll('/manifest.json',base+'manifest.json')
+   .replaceAll('/favicon.svg',base+'favicon.svg')
+   .replaceAll('/favicon.ico',base+'favicon.ico')
    .replaceAll('/kerallm-192.png',base+'kerallm-192.png')
    .replaceAll('/kerallm-512.png',base+'kerallm-512.png')
    .replace(/href=(["'])\/\1/g,(_,q)=>'href='+q+base+q)

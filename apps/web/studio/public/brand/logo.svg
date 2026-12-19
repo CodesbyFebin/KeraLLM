@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <path d="M7 27 V6" stroke="#B8E62E" stroke-width="3.4" stroke-linecap="round"/>
-  <path d="M24 6 L11 17 L25 27" stroke="#B8E62E" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="25" cy="6" r="2.4" fill="#C6F542"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="KeraLLM">
+  <g fill="none" stroke="#B8E62E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 53 C12 45 13 23 23 11"/>
+    <path d="M47 13 L25 31"/>
+    <path d="M25 31 Q38 34 49 52"/>
+  </g>
+  <path fill="#C6F542" d="M45 7 C52 5 57 7 58 8 C56 15 51 19 44 16 L42 14Z"/>
+  <circle cx="19" cy="55" r="2.7" fill="#C6F542"/>
 </svg>

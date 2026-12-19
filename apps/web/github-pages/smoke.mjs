@@ -29,12 +29,27 @@ try{
  await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
  const manifest=await (await page.request.get(base+'manifest.json')).json();
  assert.equal(manifest.scope,'/KeraLLM/');
+ assert.equal(manifest.theme_color,'#04222b');
+ async function assertBrand(){
+  assert.equal(await page.locator('link[rel="icon"]').getAttribute('href').then(s=>new URL(s,page.url()).href),base+'favicon.svg');
+  const icon=await page.evaluate(async url=>{const response=await fetch(url);return {ok:response.ok,body:await response.text()};},base+'favicon.svg');
+  assert.ok(icon.ok);
+  assert.match(icon.body,/B8E62E/);
+ }
+ await assertBrand();
+ for(const icon of manifest.icons){
+  const size=Number(icon.sizes.split('x')[0]);
+  const dimensions=await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight];},new URL(icon.src,base).href);
+  assert.deepEqual(dimensions,[size,size]);
+ }
+ console.log('PASS: scoped favicon and installed app icon dimensions');
  assert.equal(await page.locator('#cards a').count(),12);
  await page.setViewportSize({width:390,height:844});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.setViewportSize({width:1200,height:800});
  await page.locator('#cards a').filter({hasText:'KeraChat'}).click();
  await page.locator('#settings').waitFor();
+ await assertBrand();
  await page.waitForFunction(()=>!document.querySelector('#settings').disabled);
  assert.equal(await page.locator('#provider option[value=cloud]').isDisabled(),true);
  await page.locator('#settings').click();
@@ -72,6 +87,7 @@ try{
  console.log('PASS: offline isolated CPython after reload');
  await page.goto(base+'studio/learn/index.html');
  await page.getByText('self-test: 13/13 passed').waitFor();
+ await assertBrand();
  await page.getByRole('button',{name:/Manglish/}).click();
  await page.locator('textarea').fill('njan innu veetil varam');
  assert.equal(await page.locator('.kr-translit-out').textContent(),'ഞാൻ ഇന്ന് വീട്ടിൽ വരാം');

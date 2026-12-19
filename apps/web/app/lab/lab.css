@@ -34,3 +34,5 @@
 .lab-chip{background:#143b35;border-color:#3b6653;color:#c7e6b4}
 .lab-shell :focus-visible{outline:2px solid #b8e62e;outline-offset:2px}
 @media(max-width:850px){.lab-shell{grid-template-columns:minmax(0,1fr)}.lab-nav{padding:13px 14px;gap:12px}.lab-nav nav{display:flex;flex-wrap:nowrap;overflow:auto}.lab-nav button{flex:none;white-space:nowrap}.lab-main{padding:16px}.lab-shell .lab-panel{padding:14px}}
+
+.lab-brand{display:flex;align-items:center;gap:9px}.lab-brand img{flex:0 0 32px;object-fit:contain}.lab-brand div{min-width:0}

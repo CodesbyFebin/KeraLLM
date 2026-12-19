@@ -108,3 +108,5 @@ dialog{border-radius:12px}
 #moduleNav button[data-view=wave2]::before{background-image:url('/studio/brand/icons/shield.svg')}
 #moduleNav button[aria-current=page]::before{filter:brightness(0)}
 .mic-icon img{width:41px;height:41px}.output-symbol img{width:44px;height:44px}
+
+#welcome .hero img{width:78%;height:78%;object-fit:contain;display:block;margin:auto}

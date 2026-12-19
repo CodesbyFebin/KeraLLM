@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0d5c63"/><text x="96" y="132" font-size="110" text-anchor="middle" fill="white" font-family="sans-serif">ക</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="KeraLLM">
+  <rect width="192" height="192" rx="36" fill="#04222B"/>
+  <g transform="translate(29 29) scale(2.09375)">
+    <g fill="none" stroke="#B8E62E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 53 C12 45 13 23 23 11"/>
+      <path d="M47 13 L25 31"/>
+      <path d="M25 31 Q38 34 49 52"/>
+    </g>
+    <path fill="#C6F542" d="M45 7 C52 5 57 7 58 8 C56 15 51 19 44 16 L42 14Z"/>
+    <circle cx="19" cy="55" r="2.7" fill="#C6F542"/>
+  </g>
+</svg>
