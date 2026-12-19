@@ -46,11 +46,11 @@ class Store:
     def init(self):
         with self.connection() as conn:
             for sql in (
-                "CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, owner TEXT NOT NULL, title TEXT NOT NULL, created REAL NOT NULL)",
-                "CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE, role TEXT NOT NULL, content TEXT NOT NULL, created REAL NOT NULL)",
+                "CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, owner TEXT NOT NULL, title TEXT NOT NULL, created DOUBLE PRECISION NOT NULL)",
+                "CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE, role TEXT NOT NULL, content TEXT NOT NULL, created DOUBLE PRECISION NOT NULL)",
                 "CREATE TABLE IF NOT EXISTS message_events (message_id TEXT PRIMARY KEY REFERENCES messages(id) ON DELETE CASCADE, events TEXT NOT NULL)",
-                "CREATE TABLE IF NOT EXISTS feedback (id TEXT PRIMARY KEY, message_id TEXT NOT NULL REFERENCES messages(id) ON DELETE CASCADE, rating INTEGER NOT NULL CHECK(rating IN (-1,1)), category TEXT NOT NULL, note TEXT NOT NULL, created REAL NOT NULL)",
-                "CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, owner TEXT NOT NULL, kind TEXT NOT NULL, state TEXT NOT NULL, path TEXT, created REAL NOT NULL)",
+                "CREATE TABLE IF NOT EXISTS feedback (id TEXT PRIMARY KEY, message_id TEXT NOT NULL REFERENCES messages(id) ON DELETE CASCADE, rating INTEGER NOT NULL CHECK(rating IN (-1,1)), category TEXT NOT NULL, note TEXT NOT NULL, created DOUBLE PRECISION NOT NULL)",
+                "CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, owner TEXT NOT NULL, kind TEXT NOT NULL, state TEXT NOT NULL, path TEXT, created DOUBLE PRECISION NOT NULL)",
                 "CREATE TABLE IF NOT EXISTS limits (owner TEXT NOT NULL, bucket INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(owner,bucket))",
                 "CREATE INDEX IF NOT EXISTS sessions_owner ON sessions(owner,created)",
                 "CREATE INDEX IF NOT EXISTS messages_session ON messages(session_id,created)",
