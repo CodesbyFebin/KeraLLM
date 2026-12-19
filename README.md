@@ -143,3 +143,5 @@ not production model performance; the example prediction scores are fixtures.
 No trained model weights, raw corpus or derived vocabulary binaries are deployed.
 
 - [50-feature moat roadmap and release gates](docs/KERALLM-MOATS.md)
+
+- [Uploaded product expansion: 50 requirements and acceptance gates](docs/KERALLM-PRODUCT-UPGRADE.md)

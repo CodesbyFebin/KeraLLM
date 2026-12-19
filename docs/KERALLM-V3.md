@@ -91,3 +91,11 @@ See [all 50 roadmap features](KERALLM-MOATS.md) and the machine-readable
 correction drafts from Learn/Create/Voice locally, with draft export and deletion.
 No automatic collection, native approval, training permission, network upload,
 royalty, or deletion of exported copies is claimed.
+
+## Second product expansion audit
+
+[50 uploaded product requirements](KERALLM-PRODUCT-UPGRADE.md) have explicit
+remaining release gates. KeraTools provides deterministic local utilities,
+document drafts, diagnostics, shaping inspection and speech controls. This
+does not certify output correctness, legal/clinical advice, device latency,
+actual model downloads or government integrations.
