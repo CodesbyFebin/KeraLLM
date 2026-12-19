@@ -23,6 +23,11 @@ export function allowed(path, method) {
   if (method === "GET" && path === "cowork/connectors") return true;
   if (method === "POST" && /^cowork\/(custom|sarvam\/(chat|speech|transcribe|voice))$/.test(path)) return true;
   const uuid = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+  const doc = new RegExp("^cowork/sarvam/document/"+uuid+"$","i");
+  if ((method === "GET" || method === "POST") && path === "cowork/sarvam/document") return true;
+  if ((method === "GET" || method === "DELETE") && doc.test(path)) return true;
+  if (method === "GET" && new RegExp("^cowork/sarvam/document/"+uuid+"/xlsx$","i").test(path)) return true;
+  if (method === "POST" && new RegExp("^cowork/sarvam/document/"+uuid+"/pdf$","i").test(path)) return true;
   const labItem = new RegExp("^lab/(datasets|notebooks|competitions)/"+uuid+"$","i");
   const labList = /^lab\/(datasets|notebooks|competitions)$/;
   const communityList = /^lab\/community\/(discussions|models)$/;

@@ -71,3 +71,15 @@ test('live hybrid switches from real unavailable gateway to local GGUF without f
  await expect(page.locator('#notice')).toContainText('Completed · wllama',{timeout:150000});
  await expect(page.locator('.assistant')).not.toBeEmpty();
 });
+
+test('new cloud document and speech paths use real authenticated Next gateway',async({request,page})=>{
+ const auth={Authorization:'Bearer '+'a'.repeat(40)};
+ const bad=await request.get('/api/cowork/sarvam/document');expect(bad.status()).toBe(401);
+ const jobs=await request.get('/api/cowork/sarvam/document',{headers:auth});expect(jobs.status()).toBe(200);expect(await jobs.json()).toEqual([]);
+ const unknown=await request.get('/api/cowork/sarvam/document/6b8b8f0a-61fa-4e60-883f-8f85d7cdc730',{headers:auth});expect(unknown.status()).toBe(404);
+ await page.goto('/studio/index.html#document');await expect(page.locator('#settings')).toBeEnabled();
+ await page.locator('#settings').click();await page.locator('#cloudConsent').check();await page.locator('#token').fill('a'.repeat(40));await page.locator('#close').click();
+ await page.locator('#cw-cloud-list').click();await expect(page.locator('#cw-cloud-status')).toContainText('Loaded your gateway-owned jobs');
+ await page.evaluate(()=>{location.hash='sarvam';});await page.locator('#sarvamText').fill('മലയാളം');await page.locator('#sarvamSpeak').click();
+ await expect(page.locator('#cw-sarvam-status')).toContainText('Sarvam API key is not configured');
+});

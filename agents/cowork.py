@@ -6,9 +6,10 @@ import json
 import os
 import re
 from urllib.parse import urlsplit
+from typing import Literal
 
 import httpx
-from fastapi import Depends, File, HTTPException, UploadFile
+from fastapi import Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 
 SARVAM = "https://api.sarvam.ai"
@@ -22,6 +23,14 @@ class TextRequest(BaseModel):
 
 class VoiceRequest(BaseModel):
     text: str = Field(min_length=1, max_length=1800)
+    language: Literal["ml-IN", "en-IN", "hi-IN", "ta-IN", "kn-IN", "te-IN", "bn-IN", "mr-IN", "gu-IN", "pa-IN", "od-IN"] = "ml-IN"
+    speaker: Literal["shubh", "neha", "priya", "ratan", "ishita", "ritu", "rohan"] = "shubh"
+    pace: float = Field(default=1.0, ge=0.5, le=2.0)
+    pitch: float = Field(default=0.0, ge=-0.5, le=0.5)
+
+
+SpeechMode = Literal["transcribe", "translate", "verbatim", "translit", "codemix"]
+SpeechLanguage = Literal["ml-IN", "en-IN", "hi-IN", "ta-IN", "kn-IN", "te-IN", "bn-IN", "mr-IN", "gu-IN", "pa-IN", "od-IN"]
 
 
 class ConnectorRequest(BaseModel):
@@ -106,21 +115,22 @@ async def sarvam_chat(text):
         raise HTTPException(502, "Sarvam returned no usable completion") from None
 
 
-async def sarvam_speech(text):
+async def sarvam_speech(text, language="ml-IN", speaker="shubh", pace=1.0, pitch=0.0):
     result = await request_json(SARVAM + "/text-to-speech", headers=sarvam_headers(), json={
-        "text": text, "language_code": "ml-IN", "model": "bulbul:v3", "speaker": "shubh",
+        "text": text, "language_code": language, "model": "bulbul:v3", "speaker": speaker,
+        "pace": pace, "pitch": pitch, "output_audio_codec": "wav",
     })
     try:
         audio = result["audios"][0]
         decoded = base64.b64decode(audio, validate=True)
         if len(decoded) < 44 or decoded[:4] != b"RIFF" or decoded[8:12] != b"WAVE":
             raise ValueError()
-        return {"audio": audio, "mime": "audio/wav", "model": "bulbul:v3"}
+        return {"audio": audio, "mime": "audio/wav", "model": "bulbul:v3", "speaker": speaker, "language": language}
     except (KeyError, TypeError, IndexError, ValueError, binascii.Error):
         raise HTTPException(502, "Sarvam returned no valid WAV audio") from None
 
 
-async def sarvam_transcribe(file):
+async def sarvam_transcribe(file, mode="transcribe", language="ml-IN"):
     headers = sarvam_headers()
     audio = await file.read(LIMIT + 1)
     if not audio or len(audio) > LIMIT:
@@ -131,11 +141,13 @@ async def sarvam_transcribe(file):
         raise HTTPException(415, "Expected an audio recording")
     result = await request_json(SARVAM + "/speech-to-text", headers=headers, files={
         "file": ("recording" + os.path.splitext(file.filename or "")[1][:10], audio, file.content_type)
-    }, data={"model": "saaras:v4", "language_code": "ml-IN", "mode": "transcribe"})
+    }, data={"model": "saaras:v4", "language_code": language, "mode": mode})
     text = result.get("transcript") if isinstance(result, dict) else None
     if not isinstance(text, str) or not text.strip():
         raise HTTPException(502, "Sarvam returned no transcript")
-    return text
+    return {"text": text, "model": "saaras:v4", "mode": mode,
+            "language_code": result.get("language_code", language),
+            "request_id": result.get("request_id")}
 
 
 def register_cowork(app, owner):
@@ -165,15 +177,16 @@ def register_cowork(app, owner):
 
     @app.post("/cowork/sarvam/speech")
     async def speech(body: VoiceRequest, user=Depends(owner)):
-        return await sarvam_speech(body.text)
+        return await sarvam_speech(body.text, body.language, body.speaker, body.pace, body.pitch)
 
     @app.post("/cowork/sarvam/transcribe")
-    async def transcribe(file: UploadFile = File(...), user=Depends(owner)):
-        return {"text": await sarvam_transcribe(file), "model": "saaras:v4"}
+    async def transcribe(file: UploadFile = File(...), mode: SpeechMode = Form("transcribe"),
+                         language: SpeechLanguage = Form("ml-IN"), user=Depends(owner)):
+        return await sarvam_transcribe(file, mode, language)
 
     @app.post("/cowork/sarvam/voice")
     async def voice(file: UploadFile = File(...), user=Depends(owner)):
-        transcript = await sarvam_transcribe(file)
+        transcript = (await sarvam_transcribe(file))["text"]
         answer = await sarvam_chat("Reply briefly in Malayalam to this voice message:\n" + transcript)
         # Bound the speech request, never silently truncate or synthesize fabricated text.
         if len(answer["text"]) > 1800:

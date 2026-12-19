@@ -37,3 +37,12 @@ test("Cowork proxy approves only fixed operation paths",()=>{
  assert(!allowed("cowork/connectors","POST"));assert(!allowed("cowork/sarvam/../chat","POST"));
  assert(!allowed("cowork/sarvam/https://example.com","POST"));
 });
+
+test("Sarvam document operations are method and job UUID scoped",()=>{
+ const root="cowork/sarvam/document",job=root+"/6b8b8f0a-61fa-4e60-883f-8f85d7cdc730";
+ assert(allowed(root,"POST"));assert(allowed(root,"GET"));assert(!allowed(root,"DELETE"));
+ assert(allowed(job,"GET"));assert(allowed(job,"DELETE"));assert(!allowed(job,"POST"));
+ assert(allowed(job+"/xlsx","GET"));assert(!allowed(job+"/xlsx","POST"));
+ assert(allowed(job+"/pdf","POST"));assert(!allowed(job+"/pdf","GET"));
+ assert(!allowed(root+"/unknown","GET"));assert(!allowed(job+"/../results","GET"));
+});
