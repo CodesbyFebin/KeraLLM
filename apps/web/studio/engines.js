@@ -8,7 +8,7 @@ export async function generate(provider,messages,opts){const {signal,onText,onPr
  if(provider==='transformers'){
   const t=await transformers();const pipe=await cached('transformers',()=>t.pipeline('text-generation','onnx-community/SmolLM2-135M-Instruct-ONNX',{device:'wasm',dtype:'q4',progress_callback:p=>onProgress(p.status==='progress'?`Model: ${Math.round(p.progress)}%`:p.status)}));check(signal);
   const stop=new t.InterruptableStoppingCriteria();const abort=()=>stop.interrupt();signal.addEventListener('abort',abort,{once:true});let count=0;const start=performance.now();
-  try{await pipe(messages,{max_new_tokens:128,do_sample:false,stopping_criteria:[stop],streamer:new t.TextStreamer(pipe.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:onText,token_callback_function:ids=>{count+=ids.length;}})});check(signal);return {tokens:count,tokensPerSecond:count/Math.max(.001,(performance.now()-start)/1000)};}finally{signal.removeEventListener('abort',abort);}
+  try{await pipe(messages,{max_new_tokens:128,do_sample:false,stopping_criteria:[stop],streamer:new t.TextStreamer(pipe.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:onText,token_callback_function:ids=>{count+=ids.length;}})});check(signal);return {tokens:count,tokensPerSecond:count/Math.max(.001,(performance.now()-start)/1000)};}finally{signal.removeEventListener('abort',abort);models.delete('transformers');await pipe.dispose();}
  }
  if(provider==='webllm'){
   if(!navigator.gpu)throw Error('WebGPU unavailable on this browser');
