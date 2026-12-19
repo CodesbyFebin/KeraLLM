@@ -1,0 +1,12 @@
+{
+  "name": "kerallm",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "dev": "pnpm --filter @kerallm/web dev",
+    "build": "pnpm --filter @kerallm/web build",
+    "typecheck": "pnpm --filter @kerallm/web typecheck",
+    "test": "pnpm --filter @kerallm/web test"
+  }
+}

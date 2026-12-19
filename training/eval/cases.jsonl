@@ -1,0 +1,3 @@
+{"id":"ml-1","benchmark":"malayalam_facts","prompt":"കേരളത്തിന്റെ തലസ്ഥാനം ഏതാണ്? മലയാളത്തിൽ നഗരത്തിന്റെ പേര് മാത്രം എഴുതുക.","expected":"തിരുവനന്തപുരം"}
+{"id":"ml-2","benchmark":"code_switching","prompt":"Translate the word water into Malayalam. Give only the Malayalam word.","expected":"വെള്ളം"}
+{"id":"ml-3","benchmark":"arithmetic","prompt":"12 + 9 എത്രയാണ്? അക്കങ്ങൾ മാത്രം.","expected":"21"}

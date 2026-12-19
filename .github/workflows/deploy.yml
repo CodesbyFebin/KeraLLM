@@ -1,0 +1,36 @@
+name: Deploy gateway and web
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        required: true
+        description: 'Previously published immutable image tag (commit SHA)'
+permissions:
+  contents: read
+jobs:
+  deploy:
+    environment: production
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_TAG: ${{ inputs.image_tag }}
+      KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-kubectl@v4
+      - name: Validate and apply manifests
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$IMAGE_TAG" =~ ^[0-9a-f]{40}$ ]]
+          test -n "$KUBE_CONFIG"
+          file="$(mktemp)"
+          trap 'rm -f "$file"' EXIT
+          chmod 600 "$file"
+          printf '%s' "$KUBE_CONFIG" > "$file"
+          export KUBECONFIG="$file"
+          export REGISTRY="ghcr.io/${GITHUB_REPOSITORY,,}"
+          sed -i "s|kerallm-api:replace|$REGISTRY/api:$IMAGE_TAG|g" infra/k8s/gateway.yaml
+          sed -i "s|kerallm-web:replace|$REGISTRY/web:$IMAGE_TAG|g" infra/k8s/web.yaml
+          kubectl apply -k infra/k8s
+          kubectl -n kerallm rollout status deployment/gateway --timeout=300s
+          kubectl -n kerallm rollout status deployment/web --timeout=300s
