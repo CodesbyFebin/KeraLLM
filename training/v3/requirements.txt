@@ -1,4 +1,4 @@
-pyarrow>=19,<25
+pyarrow>=26.0.1,<27
 tokenizers>=0.21,<1
 PyYAML>=6,<7
 polars==1.38.1
