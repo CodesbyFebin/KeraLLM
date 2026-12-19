@@ -1,0 +1,28 @@
+{
+  "archive": "kerallm-master-30mb.zip",
+  "archive_sha256": "c2a1acc8f513f85ef7cee4d02ac472895b32f143d07d5bd1e3aded57fda9036c",
+  "archive_bytes": 29870633,
+  "files": 486,
+  "uncompressed_bytes": 30447439,
+  "synthetic": {
+    "data/sft/malayalam-sft-seed.jsonl.gz": {
+      "rows": 30000,
+      "unique_ids": 30000,
+      "unique_prompts": 30000,
+      "sha256_uncompressed": "f2cdc0a7052e14e9c2e1eae426339d8d857c5abde110f860b6f88dada31c599a",
+      "status": "synthetic_unreviewed_excluded_from_training_and_quality_metrics"
+    },
+    "data/eval/malayalam-eval-expanded.jsonl.gz": {
+      "rows": 8000,
+      "unique_ids": 8000,
+      "unique_prompts": 4012,
+      "sha256_uncompressed": "fdc10fd13546e79ee4d470c46226b5690ed91d961f68afe42532db3e875dd58c",
+      "status": "synthetic_unreviewed_excluded_from_training_and_quality_metrics"
+    }
+  },
+  "seo_pages": 336,
+  "images": 84,
+  "gazetteer_districts": 14,
+  "gazetteer_topics": 24,
+  "handwritten_cases": 35
+}

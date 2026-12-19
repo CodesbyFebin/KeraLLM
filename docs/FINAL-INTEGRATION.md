@@ -70,3 +70,10 @@ dates, tax/fee claims, contract drafts and grant eligibility are not deployed
 as legal guidance; current qualified review is required. The distinct React
 wrapper variants contain synthetic reply, generated evaluation and
 pseudo-Python routines and are not substituted for the real providers.
+
+## 30 MB master pack
+See [30 MB integration audit](MASTER-30MB-INTEGRATION.md) and [all 486 file
+hashes](roadmap/master-30mb-inputs.json). The district explorer and SDKs are
+functional, and browser artifact/lexical evaluation gates fail closed.
+The synthetic corpus and duplicate SEO pages are excluded from training,
+benchmark quality claims and public deployment.

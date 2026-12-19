@@ -1,2 +1,12 @@
-import Workspace from "./workspace";
-export default function Page(){return <><a href="/studio/index.html" style={{display:"block",padding:"12px",background:"#0d5c63",color:"white"}}>KeraLLM 3.0 · Local AI Ecosystem →</a><a href="/lab" style={{display:"block",padding:"12px",background:"#e3efe7",color:"#0d5c63"}}>KeraLab · Data science workspace →</a><Workspace initialMode="chat"/></>;}
+import type { Metadata } from "next";
+import EcosystemHome from "./ecosystem-home";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/noto-sans-malayalam/400.css";
+import "@fontsource/anek-malayalam/600.css";
+import "./ecosystem-home.css";
+export const metadata: Metadata = {
+ title:"KeraLLM — Malayalam-first AI ecosystem",
+ description:"One KeraLLM workspace for local AI, Malayalam learning and creation, datasets, notebooks and model evaluation.",
+};
+export default function Page(){return <EcosystemHome/>;}

@@ -167,7 +167,7 @@ export default function Workspace({initialMode}:{initialMode:Mode}){
     <aside className="sidebar">
       <div className="brand"><span className="mark">ക</span><div>KeraLLM<small>മലയാളത്തിന്റെ AI</small></div></div>
       <button className="new" onClick={newChat} disabled={active}>＋ New conversation</button>
-      <nav><Link className={initialMode==="chat"?"chosen":""} href="/">◈ Chat studio</Link><Link className={initialMode==="voice"?"chosen":""} href="/voice">♬ Voice studio</Link><Link className={initialMode==="settings"?"chosen":""} href="/settings">⚙ Settings</Link></nav>
+      <nav><Link className={initialMode==="chat"?"chosen":""} href="/cloud">◈ Chat studio</Link><Link className={initialMode==="voice"?"chosen":""} href="/voice">♬ Voice studio</Link><Link className={initialMode==="settings"?"chosen":""} href="/settings">⚙ Settings</Link></nav>
       <div className="section-label">CONVERSATIONS</div>
       <div className="history">{sessions.map(s=><div className={"history-item "+(s.id===selected?"selected":"")} key={s.id}><button disabled={active} onClick={()=>void openSession(s.id)}>{s.title}</button><button className="delete" title="Delete conversation" disabled={active} onClick={()=>void removeSession(s.id)}>×</button></div>)}</div>
       <div className="sidebar-foot"><span className={"dot "+(connected?"ready":"")}/>{connected?"Gateway connected":"Not connected"}</div>

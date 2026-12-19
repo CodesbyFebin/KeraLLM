@@ -47,7 +47,7 @@ def main():
                     time.sleep(0.15)
                 else:
                     raise RuntimeError("Servers not ready")
-                for page in ["/", "/voice", "/settings"]:
+                for page in ["/", "/cloud", "/voice", "/settings"]:
                     r = c.get(page)
                     assert r.status_code == 200 and "KeraLLM" in r.text
                 assert c.get("/api/sessions").status_code == 401

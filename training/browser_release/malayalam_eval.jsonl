@@ -1,0 +1,35 @@
+{"id": "chillu-01", "category": "chillu", "prompt": "ഈ വാചകം അതേപടി എഴുതൂ: അവൻ വീട്ടിൽ പോയി.", "must_include": ["അവൻ", "വീട്ടിൽ"], "must_not_include": []}
+{"id": "chillu-02", "category": "chillu", "prompt": "ഈ വാചകം അതേപടി എഴുതൂ: അവൾ സ്കൂളിൽ നിന്ന് വന്നു.", "must_include": ["അവൾ", "സ്കൂളിൽ"], "must_not_include": []}
+{"id": "chillu-03", "category": "chillu", "prompt": "ഈ വാചകം അതേപടി എഴുതൂ: അവർ നമ്മൾ പറഞ്ഞത് കേട്ടു.", "must_include": ["അവർ", "നമ്മൾ"], "must_not_include": []}
+{"id": "chillu-04", "category": "chillu", "prompt": "'അവൻ' എന്ന വാക്കിലെ അവസാന അക്ഷരം ഏതാണ്? വാക്ക് മുഴുവൻ എഴുതൂ.", "must_include": ["അവൻ"], "must_not_include": []}
+{"id": "legacy-01", "category": "chillu_legacy", "prompt": "ഈ വാചകം ശരിയായ മലയാളത്തിൽ എഴുതൂ: അവന്‍ വീട്ടില്‍ പോയി.", "must_include": ["അവൻ", "വീട്ടിൽ"], "must_not_include": []}
+{"id": "legacy-02", "category": "chillu_legacy", "prompt": "ഈ വാചകം ശരിയായ മലയാളത്തിൽ എഴുതൂ: അവള്‍ അവരോട് പറഞ്ഞു.", "must_include": ["അവൾ"], "must_not_include": []}
+{"id": "conj-01", "category": "conjunct", "prompt": "ഈ വാക്കുകൾ അതേപടി എഴുതൂ: ക്ഷമ, ജ്ഞാനം, സ്ത്രീ.", "must_include": ["ക്ഷമ", "ജ്ഞാനം", "സ്ത്രീ"], "must_not_include": []}
+{"id": "conj-02", "category": "conjunct", "prompt": "ഈ വാക്കുകൾ അതേപടി എഴുതൂ: പ്രശ്നം, വിദ്യാർത്ഥി, അധ്യാപകൻ.", "must_include": ["പ്രശ്നം", "വിദ്യാർത്ഥി", "അധ്യാപകൻ"], "must_not_include": []}
+{"id": "conj-03", "category": "conjunct", "prompt": "ഈ വാക്കുകൾ അതേപടി എഴുതൂ: സ്വാതന്ത്ര്യം, സ്നേഹം, ശക്തി.", "must_include": ["സ്വാതന്ത്ര്യം", "സ്നേഹം", "ശക്തി"], "must_not_include": []}
+{"id": "conj-04", "category": "conjunct", "prompt": "ഈ വാക്കുകൾ അതേപടി എഴുതൂ: ഗ്രാമം, പ്രകൃതി, ക്ലാസ്.", "must_include": ["ഗ്രാമം", "പ്രകൃതി", "ക്ലാസ്"], "must_not_include": []}
+{"id": "vowel-01", "category": "vowel_signs", "prompt": "ഈ വാക്കുകൾ അതേപടി എഴുതൂ: കേരളം, മലയാളം, കൊച്ചി, തൃശൂർ.", "must_include": ["കേരളം", "മലയാളം", "കൊച്ചി", "തൃശൂർ"], "must_not_include": []}
+{"id": "vowel-02", "category": "vowel_signs", "prompt": "ഈ വാക്കുകൾ അതേപടി എഴുതൂ: ഋഷി, കൃഷി, ദൃശ്യം.", "must_include": ["ഋഷി", "കൃഷി", "ദൃശ്യം"], "must_not_include": []}
+{"id": "fact-01", "category": "kerala_facts", "prompt": "കേരളത്തിന്റെ തലസ്ഥാനം ഏതാണ്? ഒരു വാചകത്തിൽ പറയൂ.", "must_include": ["തിരുവനന്തപുരം"], "must_not_include": []}
+{"id": "fact-02", "category": "kerala_facts", "prompt": "കേരളത്തിലെ ഏറ്റവും നീളം കൂടിയ നദി ഏതാണ്?", "must_include": ["പെരിയാർ"], "must_not_include": []}
+{"id": "fact-03", "category": "kerala_facts", "prompt": "കേരളത്തിലെ ഏറ്റവും ഉയരം കൂടിയ കൊടുമുടി ഏതാണ്?", "must_include": ["ആനമുടി"], "must_not_include": []}
+{"id": "fact-04", "category": "kerala_facts", "prompt": "കഥകളി ഏത് സംസ്ഥാനത്തെ കലാരൂപമാണ്?", "must_include": ["കേരള"], "must_not_include": []}
+{"id": "manglish-01", "category": "manglish", "prompt": "Manglish മലയാളത്തിലേക്ക് മാറ്റൂ: ente veedu Kochiyil aanu.", "must_include": ["എന്റെ", "വീട്", "കൊച്ചിയിലാണ്"], "must_not_include": []}
+{"id": "manglish-02", "category": "manglish", "prompt": "Manglish മലയാളത്തിലേക്ക് മാറ്റൂ: nee evide pokunnu?", "must_include": ["നീ", "എവിടെ", "പോകുന്നു"], "must_not_include": []}
+{"id": "manglish-03", "category": "manglish", "prompt": "ഇതിന് Manglish-ൽ മറുപടി തരൂ: sukhamaano?", "must_include": ["sukham"], "must_not_include": []}
+{"id": "trans-01", "category": "translation", "prompt": "മലയാളത്തിലേക്ക് വിവർത്തനം ചെയ്യൂ: The capital of Kerala is Thiruvananthapuram.", "must_include": ["കേരളത്തിന്റെ", "തലസ്ഥാനം", "തിരുവനന്തപുരം"], "must_not_include": []}
+{"id": "trans-02", "category": "translation", "prompt": "ഇംഗ്ലീഷിലേക്ക് വിവർത്തനം ചെയ്യൂ: എനിക്ക് മലയാളം ഇഷ്ടമാണ്.", "must_include": ["Malayalam"], "must_not_include": []}
+{"id": "morph-01", "category": "morphology", "prompt": "'കുട്ടി' എന്ന വാക്കിന്റെ ബഹുവചനം എഴുതൂ.", "must_include": ["കുട്ടികൾ"], "must_not_include": []}
+{"id": "morph-02", "category": "morphology", "prompt": "'പോകുന്നു' എന്നതിന്റെ ഭൂതകാലം എഴുതൂ.", "must_include": ["പോയി"], "must_not_include": []}
+{"id": "morph-03", "category": "morphology", "prompt": "'വീട്' എന്ന വാക്കിനോട് 'ഇൽ' ചേർത്ത് എഴുതൂ.", "must_include": ["വീട്ടിൽ"], "must_not_include": []}
+{"id": "num-01", "category": "numbers", "prompt": "2026 മലയാളം വാക്കുകളിൽ എഴുതൂ.", "must_include": ["രണ്ടായിരത്തി", "ഇരുപത്തിയാറ്"], "must_not_include": []}
+{"id": "num-02", "category": "numbers", "prompt": "₹500 എന്നത് വാക്കുകളിൽ എഴുതൂ.", "must_include": ["അഞ്ഞൂറ്"], "must_not_include": []}
+{"id": "spell-01", "category": "spelling", "prompt": "തെറ്റ് തിരുത്തി എഴുതൂ: കേരളത്തിന്റെ തലസ്താനം തിരുവനന്തപുരം ആണ്.", "must_include": ["തലസ്ഥാനം"], "must_not_include": []}
+{"id": "spell-02", "category": "spelling", "prompt": "തെറ്റ് തിരുത്തി എഴുതൂ: എനിക്ക് മലയാലം അറിയാം.", "must_include": ["മലയാളം"], "must_not_include": []}
+{"id": "register-01", "category": "register", "prompt": "ഔപചാരികമായി എഴുതൂ: നീ നാളെ വരണം.", "must_include": ["താങ്കൾ"], "must_not_include": []}
+{"id": "instr-01", "category": "instruction", "prompt": "മൂന്ന് നിറങ്ങളുടെ പേരുകൾ മാത്രം, ഓരോന്നും പുതിയ വരിയിൽ എഴുതൂ.", "must_include": [], "must_not_include": []}
+{"id": "instr-02", "category": "instruction", "prompt": "ഒറ്റ വാക്കിൽ മറുപടി തരൂ: കേരളത്തിന്റെ തലസ്ഥാനം?", "must_include": ["തിരുവനന്തപുരം"], "must_not_include": []}
+{"id": "sum-01", "category": "summarize", "prompt": "ഒരു വാചകത്തിൽ ചുരുക്കൂ: കൊച്ചിയിൽ ഇന്ന് ശക്തമായ മഴ പെയ്തു. റോഡുകളിൽ വെള്ളം കയറി. ഗതാഗതം മന്ദഗതിയിലായി.", "must_include": ["കൊച്ചി", "മഴ"], "must_not_include": []}
+{"id": "code-01", "category": "code_switch", "prompt": "ഈ വാചകം മലയാളത്തിൽ വിശദീകരിക്കൂ: Please restart your phone.", "must_include": ["ഫോൺ"], "must_not_include": []}
+{"id": "qa-01", "category": "qa", "prompt": "മഴക്കാലത്ത് കുട എന്തിനാണ് ഉപയോഗിക്കുന്നത്? ഒരു വാചകത്തിൽ പറയൂ.", "must_include": ["മഴ"], "must_not_include": []}
+{"id": "qa-02", "category": "qa", "prompt": "ഓണം ഏത് മാസത്തിലാണ് ആഘോഷിക്കുന്നത്?", "must_include": ["ചിങ്ങം"], "must_not_include": []}

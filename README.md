@@ -173,3 +173,10 @@ model cards. See [final integration](docs/FINAL-INTEGRATION.md), the
 [contribution guide](CONTRIBUTING.md) and [privacy checklist](docs/DPDP_COMPLIANCE.md).
 All source status labels and source-archive hashes are retained. No unauthenticated
 prototype records API or demo inference is deployed.
+
+### 30 MB master pack
+
+[Integration audit](docs/MASTER-30MB-INTEGRATION.md): bilingual offline Kerala
+district/topic explorer, authenticated JavaScript and Python gateway clients,
+and fail-closed browser model artifact / lexical evaluation gates. New custom
+weights are not published or registered until verified.

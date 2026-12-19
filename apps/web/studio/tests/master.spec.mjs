@@ -28,3 +28,18 @@ test('master prompts, provenance and actual seed comparisons work offline with n
  await expect(page.locator('#masterSeedResult')).toContainText('0/36 normalization exact matches · 0/6 Manglish exact matches');
  await expect(page.locator('#masterSeedDetails tr')).toHaveCount(42);
 });
+test('district explorer searches Malayalam offline and stages an honest prompt',async({page,context})=>{
+ await page.goto('/studio/index.html#tools');
+ await expect(page.locator('#districtCount')).toContainText('14 of 14 districts');
+ await page.evaluate(()=>navigator.serviceWorker.ready);
+ await context.setOffline(true);await page.reload();
+ await page.locator('#districtSearch').fill('എറണാകുളം');
+ await expect(page.locator('#districtSelect option')).toHaveCount(1);
+ await page.locator('#districtTopic').selectOption('education');
+ await expect(page.locator('#districtPreview')).toContainText('എറണാകുളം · വിദ്യാഭ്യാസം');
+ await page.getByRole('button',{name:'Prepare district prompt'}).click();
+ await expect(page.locator('#prompt')).toHaveValue(/Ernakulam/);
+ await expect(page.locator('#messages .message')).toHaveCount(0);
+ await page.getByRole('button',{name:'KeraData',exact:true}).click();
+ await expect(page.locator('#packAudit')).toContainText('8,000 records / 4,012 distinct prompts');
+});
