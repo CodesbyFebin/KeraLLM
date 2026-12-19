@@ -15,6 +15,8 @@ test('KeraLearn records answers offline; KeraCreate stages a genuine engine requ
 });
 test('KeraLab runs real CPython WASM on uploaded rows, persists and reruns offline',async({page,context})=>{
  await page.goto('/studio/index.html#lab');await page.evaluate(()=>navigator.serviceWorker.ready);
+ // setInputFiles dispatches events even before normal user interaction is enabled.
+ await expect(page.locator('#settings')).toBeEnabled();
  await page.locator('#datasetInput').setInputFiles({name:'numbers.jsonl',mimeType:'application/json',buffer:Buffer.from('{"n":7}\n{"n":35}\n')});
  await expect(page.locator('#labDataset')).toContainText('2 rows');
  await page.getByRole('textbox',{name:'Python cell 1'}).fill('total = sum(row["n"] for row in dataset)\nprint("sum", total)');
@@ -38,6 +40,8 @@ test('uploaded training evidence and benchmark coverage remain explicitly labele
 });
 test('CSV and Jupyter import do not execute code until requested',async({page})=>{
  await page.goto('/studio/index.html#lab');
+ // setInputFiles dispatches events even before normal user interaction is enabled.
+ await expect(page.locator('#settings')).toBeEnabled();
  await page.locator('#datasetInput').setInputFiles({name:'local.csv',mimeType:'text/csv',buffer:Buffer.from('name,n\nകേരളം,5\nകൊച്ചി,8\n')});
  await expect(page.locator('#labDataset')).toContainText('2 rows');
  await page.locator('#importJupyter').setInputFiles({name:'external.ipynb',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({nbformat:4,cells:[{cell_type:'code',source:['print(sum(int(r["n"]) for r in dataset))'],outputs:[{'text/html':'<img src=x onerror=alert(1)>'}]}]}))});
