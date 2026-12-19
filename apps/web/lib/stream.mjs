@@ -21,6 +21,11 @@ export async function* events(stream) {
 
 export function allowed(path, method) {
   const uuid = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
+  const labItem = new RegExp("^lab/(datasets|notebooks|competitions)/"+uuid+"$","i");
+  const labList = /^lab\/(datasets|notebooks|competitions)$/;
+  if (method === "GET" && (labList.test(path)||labItem.test(path))) return true;
+  if (method === "POST" && (labList.test(path)||new RegExp("^lab/notebooks/"+uuid+"$","i").test(path)||new RegExp("^lab/competitions/"+uuid+"/(submit|close)$","i").test(path))) return true;
+  if (method === "DELETE" && labItem.test(path)) return true;
   if (method === "GET") return /^(sessions|capabilities)$/.test(path) ||
     new RegExp("^sessions/"+uuid+"$","i").test(path) ||
     new RegExp("^media/"+uuid+"(/content)?$","i").test(path);

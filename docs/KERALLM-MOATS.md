@@ -79,7 +79,7 @@ Release gates are mandatory. Health, child speech, identity and voice require se
 | ID | Feature | Status | Scope | Release gate |
 |---:|---|---|---|---|
 | 41 | Malayalam MCP registry | local-foundation | Existing STDIO/HTTP bridge; catalog of authorized domain tools is future work. | Real service credentials, per-tool scopes, consent, provenance and contract tests. |
-| 42 | Closed dataset competitions | infrastructure-gated | Private competition execution with restricted data and submitted scores. | Tenant-separated remote kernels, network/file egress controls, judging and abuse testing; browser worker is not secure isolation. |
+| 42 | Closed dataset competitions | local-foundation | Authenticated exact-match competitions publish non-label inputs explicitly, hold labels server-side, and score one final submission per account. | Closed-data notebook compute, tenant-separated remote kernels, network/file egress controls and abuse testing; browser worker is not secure isolation. |
 | 43 | Certification badge | planned | Versioned model assessment and independently auditable reports. | Native review, repeatable safety/dialect/intelligibility criteria, appeal and expiry policy. |
 | 44 | Low end offline SDK | local-foundation | Existing offline app and local runtimes; low-end performance not established. | Device matrix, signed versioned delta updates and rollback, real memory/latency/quality measurements. |
 | 45 | IVR and missed call agents | partner-gated | Phone based access with consent and user-visible call routing. | Authorized telephony service, per-call consent/retention, actual call testing. |

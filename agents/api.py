@@ -12,6 +12,7 @@ from fastapi import FastAPI, Depends, HTTPException, Header, UploadFile, File
 from fastapi.responses import StreamingResponse, FileResponse
 from pydantic import BaseModel, Field
 from agents.config import provider
+from agents.lab import init_lab, register_lab
 from agents.providers import ProviderUnavailable, stream_chat, complete, transcribe
 from agents.store import Store, configured_users
 from agents.tools.schema import Prompt, definitions, dispatch
@@ -25,6 +26,7 @@ def create_app(store=None):
     @asynccontextmanager
     async def lifespan(app):
         db.init()
+        init_lab(db)
         configured_users()
         yield
 
@@ -203,6 +205,7 @@ def create_app(store=None):
             headers={"Cache-Control": "private, no-store"},
         )
 
+    register_lab(app, db, owner)
     return app
 
 

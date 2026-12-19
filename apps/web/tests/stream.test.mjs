@@ -12,3 +12,11 @@ test("proxy only forwards approved method/path pairs",()=>{
  assert(allowed("media/6b8b8f0a-61fa-4e60-883f-8f85d7cdc730/content","GET"));
  assert(!allowed("media/foo/content","GET"));assert(!allowed("sessions","DELETE"));
 });
+test("KeraLab proxy routes are method-specific and UUID-bounded",()=>{
+ const id="6b8b8f0a-61fa-4e60-883f-8f85d7cdc730";
+ assert(allowed("lab/datasets","POST"));assert(allowed("lab/datasets/"+id,"GET"));
+ assert(allowed("lab/notebooks/"+id,"POST"));assert(allowed("lab/competitions/"+id+"/submit","POST"));
+ assert(allowed("lab/competitions/"+id+"/close","POST"));
+ assert(!allowed("lab/competitions/"+id+"/submit","GET"));assert(!allowed("lab/datasets/"+id,"POST"));
+ assert(!allowed("lab/notebooks/../sessions","GET"));assert(!allowed("lab/datasets","DELETE"));
+});

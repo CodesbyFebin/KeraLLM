@@ -147,3 +147,19 @@ No trained model weights, raw corpus or derived vocabulary binaries are deployed
 - [Uploaded product expansion: 50 requirements and acceptance gates](docs/KERALLM-PRODUCT-UPGRADE.md)
 
 - [Wave 2 roadmap: requirements 51–100](docs/KERALLM-WAVE2.md)
+
+## KeraLab server workspace and master registry
+
+Open `/lab` for the authenticated data science workspace. Upload private
+CSV/JSON/JSONL datasets with source and license metadata, save versioned Python
+notebooks, execute trusted code with the real local Pyodide worker, and publish
+explicitly shared exact-match challenges with hidden labels and server-scored
+leaderboards. The existing offline Studio is still available at
+`/studio/index.html#lab`. A configured gateway and bearer token are required
+for server persistence. No server-side arbitrary code execution, rewards,
+hosted GPU notebooks or closed-data competition compute is claimed.
+
+The new public roadmap view preserves and audits the uploaded 100-feature JSON
+without conflating it with the differently numbered Wave 2 PDF. See
+[master integration](docs/MASTER-INTEGRATION.md),
+[feature registry](docs/roadmap/feature-registry.json) and [API](docs/API.md).

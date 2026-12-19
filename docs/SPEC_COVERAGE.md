@@ -21,3 +21,7 @@ No GPU or cloud provider is provisioned, no model weights are included, and
 model-dependent paths require live tests. CI checks code and actual local
 services; the optional live smoke/eval paths are separate. Do not represent
 this branch as a fully production-validated release.
+
+See [Master integration](MASTER-INTEGRATION.md) for the updated v3 workspace and
+requirements reconciliation, including the real KeraLab hosted records and local
+Python execution. The historical table above describes the first PR baseline.

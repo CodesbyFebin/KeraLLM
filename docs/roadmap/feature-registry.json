@@ -1,0 +1,2558 @@
+{
+  "project": "KeraLLM — 100 Features · Moat + Execution",
+  "version": "3.0",
+  "generated": "2026-12-19T05:00:21.981Z",
+  "summary": {
+    "total_features": 100,
+    "moat_groups": 5,
+    "execution_groups": 6,
+    "by_group": {
+      "Data Moats": 10,
+      "Language Moats": 10,
+      "Distribution Moats": 10,
+      "Creator Moats": 10,
+      "Platform Moats": 10,
+      "Must-Have": 8,
+      "Problem Solvers": 9,
+      "Competitor Killers": 8,
+      "Low-Hanging Fruit": 9,
+      "Hidden Gems": 8,
+      "Underdog Features": 8
+    },
+    "by_status": {
+      "in_progress": 18,
+      "planned": 82
+    },
+    "by_size": {
+      "S": 23,
+      "M": 24,
+      "L": 3
+    }
+  },
+  "features": [
+    {
+      "id": 1,
+      "group": "data",
+      "title": "Correction Flywheel",
+      "desc": "Every Learn, Voice and Create correction becomes a consented, native-reviewed training pair — compounding quality with every user interaction.",
+      "status": "wip",
+      "impact": 5,
+      "icon": "🔄",
+      "delivers": "10K+ corrected pairs/month at scale",
+      "depends": [
+        "KeraLearn",
+        "KeraVoice",
+        "KeraCreate"
+      ],
+      "group_name": "Data Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partial",
+        "evidence": "Local opt-in text pairs with export and revocation; no auto-capture or training admission.",
+        "remaining": "Authenticated native review, consent validation, license review and deletion lineage before training."
+      },
+      "proposal": {
+        "id": 1,
+        "name": "Correction flywheel",
+        "group": "Data moats",
+        "description": "Every Learn, Voice and Create correction becomes a consented, native reviewed training pair",
+        "moat_mechanism": "Exclusive reviewed pairs compound with usage",
+        "first_build_slice": "Consent toggle plus correction review queue",
+        "gate": "Native reviewer capacity and explicit training consent",
+        "priority": "P0",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 2,
+      "group": "data",
+      "title": "Dialect Atlas",
+      "desc": "Geotagged speech and slang from Malabar, Kochi, Travancore, Palakkad and Kasaragod — the only structured dialect dataset for Malayalam.",
+      "status": "planned",
+      "impact": 5,
+      "icon": "🗺️",
+      "delivers": "14 district-level dialect models",
+      "depends": [
+        "Field collection",
+        "Consent framework"
+      ],
+      "group_name": "Data Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: District and dialect coverage catalog with opt-in coarse geography.",
+        "remaining": "Consented recordings, native annotation and minimum group sizes; never require precise location."
+      },
+      "proposal": {
+        "id": 2,
+        "name": "Dialect atlas",
+        "group": "Data moats",
+        "description": "Geotagged speech and slang from Malabar, Kochi, Travancore, Palakkad and Kasaragod",
+        "moat_mechanism": "Regional speech data competitors cannot scrape cleanly",
+        "first_build_slice": "District tagged contribution form with consent",
+        "gate": "Speaker consent, location minimisation, dialect reviewers",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 3,
+      "group": "data",
+      "title": "Manglish Corpus",
+      "desc": "Real Roman Malayalam paired with correct Malayalam script — the dataset nobody else has clean. Trained on WhatsApp, SMS and social posts.",
+      "status": "wip",
+      "impact": 5,
+      "icon": "🔤",
+      "delivers": "500K+ aligned Manglish→Malayalam pairs",
+      "depends": [
+        "User consent",
+        "Native review"
+      ],
+      "group_name": "Data Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Roman Malayalam to Malayalam script pairs with speaker-reviewed normalization.",
+        "remaining": "Rights-cleared adult submissions, review agreement, held-out dialect-balanced evaluation."
+      },
+      "proposal": {
+        "id": 3,
+        "name": "Manglish corpus",
+        "group": "Data moats",
+        "description": "Real Roman Malayalam paired with correct Malayalam script",
+        "moat_mechanism": "Clean paired code switching data",
+        "first_build_slice": "Manglish converter corrections captured with consent",
+        "gate": "Consent and native review",
+        "priority": "P0",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 4,
+      "group": "data",
+      "title": "Archive OCR Exclusives",
+      "desc": "Palm leaf manuscripts, old newspapers and library collections digitized under exclusive AI rights — content no competitor can access.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "📜",
+      "delivers": "Exclusive pre-1950 Malayalam text",
+      "depends": [
+        "Library partnerships",
+        "OCR pipeline"
+      ],
+      "group_name": "Data Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: OCR ingestion with page-level provenance for manuscripts, newspapers and libraries.",
+        "remaining": "Written digitization and AI-use rights, preservation workflow, OCR evaluation."
+      },
+      "proposal": {
+        "id": 4,
+        "name": "Archive OCR exclusives",
+        "group": "Data moats",
+        "description": "Palm leaf manuscripts, old newspapers and library collections digitized under exclusive AI rights",
+        "moat_mechanism": "Exclusive archival corpus",
+        "first_build_slice": "Partner inventory and rights term sheet template",
+        "gate": "Exclusive rights contracts and OCR quality review",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 5,
+      "group": "data",
+      "title": "Form and Exam Corpus",
+      "desc": "Panchayat forms, school syllabus and PSC material turned into instruction data — government-grade Malayalam understanding.",
+      "status": "wip",
+      "impact": 4,
+      "icon": "📋",
+      "delivers": "Official form comprehension",
+      "depends": [
+        "Government MOUs"
+      ],
+      "group_name": "Data Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Versioned public forms, syllabus and PSC instruction data with citations.",
+        "remaining": "Verify reuse rights, official source revisions and answer validity; exclude filled forms and personal records."
+      },
+      "proposal": {
+        "id": 5,
+        "name": "Form and exam corpus",
+        "group": "Data moats",
+        "description": "Panchayat forms, school syllabus and PSC material turned into instruction data",
+        "moat_mechanism": "Workflow specific instruction data",
+        "first_build_slice": "Public form schema registry",
+        "gate": "Source license check per document",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 6,
+      "group": "data",
+      "title": "Kerala Voice Bank",
+      "desc": "Consented voices by district, age, dialect and emotion for TTS and dubbing — the largest consented Malayalam voice dataset.",
+      "status": "planned",
+      "impact": 5,
+      "icon": "🎙️",
+      "delivers": "1000+ hours across 14 districts",
+      "depends": [
+        "Voice contributor program"
+      ],
+      "group_name": "Data Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Opt-in voice collection with purpose and retention restrictions.",
+        "remaining": "Verified adult speaker identity, recording and synthesis-specific rights, withdrawal and access controls."
+      },
+      "proposal": {
+        "id": 6,
+        "name": "Kerala voice bank",
+        "group": "Data moats",
+        "description": "Consented voices by district, age, dialect and emotion for TTS and dubbing",
+        "moat_mechanism": "Licensed voice inventory",
+        "first_build_slice": "Voice consent and revocation registry",
+        "gate": "Biometric consent, revocation, royalty terms",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 7,
+      "group": "data",
+      "title": "Gulf Code-Switching Corpus",
+      "desc": "Malayalam mixed with English, Arabic and Hindi from Gulf Malayali speech — capturing the diaspora voice nobody else models.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "✈️",
+      "delivers": "Unique tri-lingual training data",
+      "depends": [
+        "Gulf community outreach"
+      ],
+      "group_name": "Data Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Malayalam mixed with English, Arabic and Hindi, collected voluntarily.",
+        "remaining": "Cross-border collection governance, multilingual native review and speaker-held-out split."
+      },
+      "proposal": {
+        "id": 7,
+        "name": "Gulf code switching corpus",
+        "group": "Data moats",
+        "description": "Malayalam mixed with English, Arabic and Hindi from Gulf Malayali speech",
+        "moat_mechanism": "Diaspora speech data",
+        "first_build_slice": "Consented conversation contribution flow",
+        "gate": "Cross border consent and PII scrubbing",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 8,
+      "group": "data",
+      "title": "Children Reading Corpus",
+      "desc": "Parental-consent speech with reading errors, for education models — the only Malayalam dataset built for child literacy.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🧒",
+      "delivers": "Child-specific error models",
+      "depends": [
+        "School partnerships",
+        "Parental consent"
+      ],
+      "group_name": "Data Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "safeguard",
+        "evidence": "No completed integration claimed. Intended scope: Separate safeguarded reading research protocol, not ordinary correction capture.",
+        "remaining": "Independent ethics and child-safety review, guardian authorization and child assent, minimization and no default collection."
+      },
+      "proposal": {
+        "id": 8,
+        "name": "Children reading corpus",
+        "group": "Data moats",
+        "description": "Parental consent speech with reading errors for education models",
+        "moat_mechanism": "Education specific speech data",
+        "first_build_slice": "Design and safeguarding protocol only",
+        "gate": "Parental consent, child safeguarding, strict retention limits",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 9,
+      "group": "data",
+      "title": "Elderly Speech Corpus",
+      "desc": "Slow, soft and atypical speech for accessibility voice agents — serving Kerala’s aging population with dignity.",
+      "status": "planned",
+      "impact": 3,
+      "icon": "👴",
+      "delivers": "Accessibility-first ASR",
+      "depends": [
+        "Elder care partnerships"
+      ],
+      "group_name": "Data Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "safeguard",
+        "evidence": "No completed integration claimed. Intended scope: Accessibility speech dataset with optional, consented variation.",
+        "remaining": "Accessible informed consent, no health profiling, native review and restricted access."
+      },
+      "proposal": {
+        "id": 9,
+        "name": "Elderly speech corpus",
+        "group": "Data moats",
+        "description": "Slow, soft and atypical speech for accessibility voice agents",
+        "moat_mechanism": "Accessibility speech data",
+        "first_build_slice": "Partner led collection protocol",
+        "gate": "Informed consent capacity checks and caregiver involvement where appropriate",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 10,
+      "group": "data",
+      "title": "Provenance and Royalty Ledger",
+      "desc": "Every dataset shows license, contributor and revenue share — making contributors stay because they earn from model revenue.",
+      "status": "wip",
+      "impact": 5,
+      "icon": "💰",
+      "delivers": "Contributor trust + retention",
+      "depends": [
+        "Legal framework",
+        "Payment rails"
+      ],
+      "group_name": "Data Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partial",
+        "evidence": "Local correction consent receipts and source metadata; no payment claims. KeraLab stores private dataset source, license, row count and content digest; self-attested rights only.",
+        "remaining": "Verified contributor identities, rights agreements, immutable payment accounting and revocation handling."
+      },
+      "proposal": {
+        "id": 10,
+        "name": "Provenance and royalty ledger",
+        "group": "Data moats",
+        "description": "Every dataset shows license, contributor and revenue share",
+        "moat_mechanism": "Contributors stay because credit and payment are visible",
+        "first_build_slice": "Dataset provenance schema in KeraHub",
+        "gate": "Payment, tax and license enforcement process",
+        "priority": "P0",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 11,
+      "group": "language",
+      "title": "Chillu and Conjunct Engine",
+      "desc": "കൂട്ടക്ഷരങ്ങൾ mastery — rendering and error correction as a core service. No other model handles Malayalam conjuncts this well.",
+      "status": "wip",
+      "impact": 5,
+      "icon": "ക്ഷ",
+      "delivers": "Perfect conjunct rendering",
+      "depends": [
+        "Tokenizer work"
+      ],
+      "group_name": "Language Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Unicode-aware chillu, grapheme and conjunct normalization with display-preserving rules.",
+        "remaining": "Native-reviewed fixtures, old encoding and canonical equivalence tests."
+      },
+      "proposal": {
+        "id": 11,
+        "name": "Chillu and conjunct engine",
+        "group": "Language moats",
+        "description": "കൂട്ടക്ഷരങ്ങൾ mastery, rendering and error correction as a core service",
+        "moat_mechanism": "Malayalam script correctness layer",
+        "first_build_slice": "Conjunct drill and error checker in KeraLearn",
+        "gate": "Native reviewed rule set",
+        "priority": "P0",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 12,
+      "group": "language",
+      "title": "Morphology API",
+      "desc": "Sandhi splitting, stemming and compound word analysis for Malayalam — linguistic primitives no competitor exposes.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🔬",
+      "delivers": "Programmatic Malayalam analysis",
+      "depends": [
+        "Linguist collaboration"
+      ],
+      "group_name": "Language Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Sandhi and compound analysis with explicit ambiguity.",
+        "remaining": "Linguistic gold set, versioned analyzer and evaluation by word class."
+      },
+      "proposal": {
+        "id": 12,
+        "name": "Morphology API",
+        "group": "Language moats",
+        "description": "Sandhi splitting, stemming and compound word analysis",
+        "moat_mechanism": "Developer dependency on Malayalam language primitives",
+        "first_build_slice": "Rule based stemmer API prototype",
+        "gate": "Linguist reviewed gold examples",
+        "priority": "P0",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 13,
+      "group": "language",
+      "title": "Dialect Translator",
+      "desc": "Kochi to Malabar to Travancore — preserving slang instead of flattening it. The only model that respects regional identity.",
+      "status": "planned",
+      "impact": 5,
+      "icon": "🎭",
+      "delivers": "District-aware translation",
+      "depends": [
+        "Dialect Atlas"
+      ],
+      "group_name": "Language Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Dialect-to-dialect translation with glosses, no forced standardization.",
+        "remaining": "Parallel dialect data and native reviewers across regions; semantic fidelity benchmark."
+      },
+      "proposal": {
+        "id": 13,
+        "name": "Dialect translator",
+        "group": "Language moats",
+        "description": "Kochi to Malabar to Travancore preserving slang",
+        "moat_mechanism": "Dialect preservation instead of flattening",
+        "first_build_slice": "Slang glossary with district tags",
+        "gate": "Dialect atlas data and native review",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 14,
+      "group": "language",
+      "title": "Manglish Keyboard",
+      "desc": "Offline next-word prediction that learns personal Manglish style — a daily-use tool that creates switching costs.",
+      "status": "wip",
+      "impact": 4,
+      "icon": "⌨️",
+      "delivers": "Personalized Manglish input",
+      "depends": [
+        "Manglish Corpus"
+      ],
+      "group_name": "Language Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Local transliteration and opt-in personal prediction.",
+        "remaining": "IME integration, keyboard-specific latency and no keystroke telemetry by default."
+      },
+      "proposal": {
+        "id": 14,
+        "name": "Manglish keyboard",
+        "group": "Language moats",
+        "description": "Offline next word prediction learning personal Manglish style",
+        "moat_mechanism": "Daily typing habit and personal corpus",
+        "first_build_slice": "Offline dictionary prediction prototype",
+        "gate": "On device learning only by default",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 15,
+      "group": "language",
+      "title": "Grammar Checker",
+      "desc": "Native-reviewed rules plus model, for schools, newsrooms and government — the Malayalam Grammarly.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "✍️",
+      "delivers": "Institutional Malayalam quality",
+      "depends": [
+        "Grammar rules database"
+      ],
+      "group_name": "Language Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Rule and model suggestions with explanation and opt-out.",
+        "remaining": "Native-reviewed rules, precision and false-positive evaluation, no automatic rewrite."
+      },
+      "proposal": {
+        "id": 15,
+        "name": "Grammar checker",
+        "group": "Language moats",
+        "description": "Native reviewed rules plus model for schools, newsrooms and government",
+        "moat_mechanism": "Institutional trust",
+        "first_build_slice": "Rule checker for common errors",
+        "gate": "Native reviewed rules, model never sole authority",
+        "priority": "P0",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 16,
+      "group": "language",
+      "title": "Pronunciation Scorer",
+      "desc": "Phoneme-level feedback for learners, anchors and dubbing artists — the only Malayalam pronunciation tool.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🎯",
+      "delivers": "Professional-grade feedback",
+      "depends": [
+        "Voice Bank",
+        "Phoneme model"
+      ],
+      "group_name": "Language Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Phoneme-level feedback calibrated to Malayalam varieties.",
+        "remaining": "Authorized acoustic model, native ground truth, fair evaluation across dialects."
+      },
+      "proposal": {
+        "id": 16,
+        "name": "Pronunciation scorer",
+        "group": "Language moats",
+        "description": "Phoneme level feedback for learners, anchors and dubbing artists",
+        "moat_mechanism": "Speech assessment data",
+        "first_build_slice": "Record and compare workflow",
+        "gate": "Validated phoneme references and ASR backend",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 17,
+      "group": "language",
+      "title": "Old Malayalam Translator",
+      "desc": "Classical and archival Malayalam to modern Malayalam — unlocking centuries of literature for modern readers.",
+      "status": "planned",
+      "impact": 3,
+      "icon": "📖",
+      "delivers": "Literary access",
+      "depends": [
+        "Archive OCR"
+      ],
+      "group_name": "Language Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Classical text to contemporary Malayalam with uncertain readings marked.",
+        "remaining": "Scholarly aligned corpus and review, archival usage rights."
+      },
+      "proposal": {
+        "id": 17,
+        "name": "Old Malayalam translator",
+        "group": "Language moats",
+        "description": "Classical and archival Malayalam to modern Malayalam",
+        "moat_mechanism": "Archive partnership dependency",
+        "first_build_slice": "Glossary based reading aid",
+        "gate": "Archive OCR corpus and scholar review",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 18,
+      "group": "language",
+      "title": "Sign Language Layer",
+      "desc": "Malayalam captions and avatar support for deaf users — accessibility as a core product pillar.",
+      "status": "planned",
+      "impact": 3,
+      "icon": "🤟",
+      "delivers": "Inclusive communication",
+      "depends": [
+        "ISL partnership"
+      ],
+      "group_name": "Language Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Accessible captions and co-designed sign-language output.",
+        "remaining": "Deaf community participation and sign-language experts; no claim that literal signing is translation."
+      },
+      "proposal": {
+        "id": 18,
+        "name": "Sign language layer",
+        "group": "Language moats",
+        "description": "Malayalam captions and avatar support for deaf users",
+        "moat_mechanism": "Accessibility distribution",
+        "first_build_slice": "Caption quality workflow first",
+        "gate": "Deaf community co design, no avatar claims without validation",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 19,
+      "group": "language",
+      "title": "Prosody Dubbing",
+      "desc": "Emotion, timing and pause transfer when dubbing Malayalam content — preserving the feel, not just the words.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🎬",
+      "delivers": "Natural-sounding dubs",
+      "depends": [
+        "Voice Bank",
+        "Prosody model"
+      ],
+      "group_name": "Language Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Pause, timing and emotion control for authorized dubbing.",
+        "remaining": "Consent for voice transformations and media rights; objective and listener evaluation."
+      },
+      "proposal": {
+        "id": 19,
+        "name": "Prosody dubbing",
+        "group": "Language moats",
+        "description": "Emotion, timing and pause transfer when dubbing Malayalam content",
+        "moat_mechanism": "Creator workflow lock in",
+        "first_build_slice": "Timing and pause markup editor",
+        "gate": "Voice consent and TTS backend",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 20,
+      "group": "language",
+      "title": "Tokenizer Standard",
+      "desc": "Public Malayalam tokenizer benchmark that every other model gets measured against — defining the category standard.",
+      "status": "wip",
+      "impact": 5,
+      "icon": "📏",
+      "delivers": "Industry reference point",
+      "depends": [
+        "Tokenizer eval"
+      ],
+      "group_name": "Language Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partial",
+        "evidence": "Existing real fragmentation report is a seed benchmark, not an industry standard.",
+        "remaining": "Independent held-out corpus, published protocol and reproducible hardware/model/version records."
+      },
+      "proposal": {
+        "id": 20,
+        "name": "Tokenizer standard",
+        "group": "Language moats",
+        "description": "Public Malayalam tokenizer benchmark every model is measured against",
+        "moat_mechanism": "Standard setting authority",
+        "first_build_slice": "Held out tokenizer benchmark with public method",
+        "gate": "Full corpus and reproducible held out split",
+        "priority": "P0",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 21,
+      "group": "distribution",
+      "title": "Panchayat OS",
+      "desc": "Certificates, grievances and notices handled by Malayalam voice and chat — default AI for 1,400+ local bodies.",
+      "status": "planned",
+      "impact": 5,
+      "icon": "🏛️",
+      "delivers": "1M+ citizen touchpoints",
+      "depends": [
+        "Government partnerships"
+      ],
+      "group_name": "Distribution Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Official-source certificate guidance, grievance drafting and notice translation.",
+        "remaining": "Signed authority integration, permissions, audit, accessibility and human approval of submissions."
+      },
+      "proposal": {
+        "id": 21,
+        "name": "Panchayat OS",
+        "group": "Distribution moats",
+        "description": "Certificates, grievances and notices by Malayalam voice and chat",
+        "moat_mechanism": "Default civic workflow",
+        "first_build_slice": "Notice drafting and grievance intake pilot",
+        "gate": "Panchayat partnership and official system integration",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 22,
+      "group": "distribution",
+      "title": "Kudumbashree Commerce",
+      "desc": "WhatsApp catalog, ordering and accounts in Malayalam for women-led units — empowering 4M+ members.",
+      "status": "planned",
+      "impact": 5,
+      "icon": "👩‍💼",
+      "delivers": "Women-led unit digitization",
+      "depends": [
+        "Kudumbashree MOU"
+      ],
+      "group_name": "Distribution Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Malayalam catalog, orders and bookkeeping for participating units.",
+        "remaining": "Approved WhatsApp Business API or alternative, merchant consent, payment and account reconciliation."
+      },
+      "proposal": {
+        "id": 22,
+        "name": "Kudumbashree commerce",
+        "group": "Distribution moats",
+        "description": "WhatsApp catalog, ordering and accounts in Malayalam for women led units",
+        "moat_mechanism": "Commerce network distribution",
+        "first_build_slice": "Catalog and order message templates",
+        "gate": "WhatsApp platform policy and unit onboarding",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 23,
+      "group": "distribution",
+      "title": "Transport Voice Enquiry",
+      "desc": "Bus routes, disruptions and tickets by voice for non-app users — serving rural Kerala without smartphones.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🚌",
+      "delivers": "Voice-first transit access",
+      "depends": [
+        "KSRTC partnership"
+      ],
+      "group_name": "Distribution Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Voice enquiry with current route data, disruptions and supported ticketing.",
+        "remaining": "Official transit feeds, freshness checks, accessibility and authorized ticket integrations."
+      },
+      "proposal": {
+        "id": 23,
+        "name": "Transport voice enquiry",
+        "group": "Distribution moats",
+        "description": "Bus routes, disruptions and tickets by voice for non app users",
+        "moat_mechanism": "Phone first public utility",
+        "first_build_slice": "Route FAQ voice prototype",
+        "gate": "Authoritative transport data feed",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 24,
+      "group": "distribution",
+      "title": "Malayalam Medium Tutor",
+      "desc": "Syllabus-mapped tutor for school and PSC aspirants — the default study companion for Malayalam-medium students.",
+      "status": "wip",
+      "impact": 5,
+      "icon": "🎓",
+      "delivers": "1M+ student users",
+      "depends": [
+        "Syllabus data"
+      ],
+      "group_name": "Distribution Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partial",
+        "evidence": "Existing offline language lessons and quizzes; syllabus-mapped full tutor remains planned.",
+        "remaining": "Textbook reuse rights, educator review, age-appropriate assessment, curriculum versioning."
+      },
+      "proposal": {
+        "id": 24,
+        "name": "Malayalam medium tutor",
+        "group": "Distribution moats",
+        "description": "Syllabus mapped tutor for school and PSC aspirants",
+        "moat_mechanism": "Education workflow retention",
+        "first_build_slice": "Syllabus topic map with reviewed lessons",
+        "gate": "Curriculum licensing and teacher review",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 25,
+      "group": "distribution",
+      "title": "Health Centre Intake",
+      "desc": "Malayalam voice intake and referral summary for primary care staff — saving 15 minutes per patient.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🏥",
+      "delivers": "PHC efficiency gains",
+      "depends": [
+        "Health department MOU"
+      ],
+      "group_name": "Distribution Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "safeguard",
+        "evidence": "No completed integration claimed. Intended scope: Staff-reviewed intake and referral summary, never autonomous diagnosis.",
+        "remaining": "Clinical governance, patient consent, secure deployment, clinical accuracy and safety testing."
+      },
+      "proposal": {
+        "id": 25,
+        "name": "Health centre intake",
+        "group": "Distribution moats",
+        "description": "Malayalam voice intake and referral summary for primary care staff",
+        "moat_mechanism": "Clinical workflow distribution",
+        "first_build_slice": "Intake form assistant, no diagnosis",
+        "gate": "Clinical governance, privacy, staff review",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 26,
+      "group": "distribution",
+      "title": "Gulf Family OS",
+      "desc": "Elder care coordination, school fees, documents and family updates in Malayalam — serving the 2.5M Gulf Malayali diaspora.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "👨‍👩‍👧",
+      "delivers": "Diaspora family coordination",
+      "depends": [
+        "Gulf community launch"
+      ],
+      "group_name": "Distribution Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Family updates and authorized document coordination.",
+        "remaining": "Family role permissions, secure sharing and verified payments only via authorized provider."
+      },
+      "proposal": {
+        "id": 26,
+        "name": "Gulf family OS",
+        "group": "Distribution moats",
+        "description": "Elder care coordination, school fees, documents and family updates in Malayalam",
+        "moat_mechanism": "Diaspora family retention",
+        "first_build_slice": "Family task and document checklist",
+        "gate": "Sensitive document security and consent",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 27,
+      "group": "distribution",
+      "title": "Festival and Pilgrim Guide",
+      "desc": "Multilingual announcements, crowd safety and route help for large gatherings — Sabarimala, Thrissur Pooram, Onam.",
+      "status": "planned",
+      "impact": 3,
+      "icon": "🛕",
+      "delivers": "Millions of pilgrims served",
+      "depends": [
+        "Temple boards"
+      ],
+      "group_name": "Distribution Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Official multilingual notices, wayfinding and crowd information.",
+        "remaining": "Verified live authority feeds, emergency escalation and freshness; no invented safety advice."
+      },
+      "proposal": {
+        "id": 27,
+        "name": "Festival and pilgrim guide",
+        "group": "Distribution moats",
+        "description": "Multilingual announcements, crowd safety and route help",
+        "moat_mechanism": "Event distribution",
+        "first_build_slice": "Announcement translation templates",
+        "gate": "Organizer partnership and verified route data",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 28,
+      "group": "distribution",
+      "title": "Startup Support Widget",
+      "desc": "Default Malayalam customer support layer for Kerala startups — embeddable, white-label, revenue share.",
+      "status": "wip",
+      "impact": 4,
+      "icon": "🚀",
+      "delivers": "1000+ startup deployments",
+      "depends": [
+        "KSUM partnership"
+      ],
+      "group_name": "Distribution Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Embeddable Malayalam support with knowledge-base grounding.",
+        "remaining": "Tenant isolation, configurable consent and escalation, live customer deployment."
+      },
+      "proposal": {
+        "id": 28,
+        "name": "Startup support widget",
+        "group": "Distribution moats",
+        "description": "Default Malayalam customer support layer for Kerala startups",
+        "moat_mechanism": "B2B default distribution",
+        "first_build_slice": "Embeddable support widget with human handoff",
+        "gate": "Tenant isolation and support quality eval",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 29,
+      "group": "distribution",
+      "title": "Library Audio Network",
+      "desc": "Reading rooms digitize once, members listen everywhere — connecting 6,000+ Kerala libraries.",
+      "status": "planned",
+      "impact": 3,
+      "icon": "📚",
+      "delivers": "Literacy infrastructure",
+      "depends": [
+        "State library MOU"
+      ],
+      "group_name": "Distribution Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Licensed library digitization and accessible audio catalog.",
+        "remaining": "Library/publisher agreements, rights enforcement and accessible listening."
+      },
+      "proposal": {
+        "id": 29,
+        "name": "Library audio network",
+        "group": "Distribution moats",
+        "description": "Reading rooms digitize once, members listen everywhere",
+        "moat_mechanism": "Library network distribution",
+        "first_build_slice": "Catalog and listening rights registry",
+        "gate": "Copyright and lending rights",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 30,
+      "group": "distribution",
+      "title": "Local Shop Voice Billing",
+      "desc": "Malayalam voice POS, inventory and customer credit ledger for small shops — the kirana store AI.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🏪",
+      "delivers": "500K+ small shops",
+      "depends": [
+        "Shop partner program"
+      ],
+      "group_name": "Distribution Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Voice-assisted POS with confirm-before-commit ledger actions.",
+        "remaining": "Real merchant workflow testing, transactional ledger, tax rules and reconciliation."
+      },
+      "proposal": {
+        "id": 30,
+        "name": "Local shop voice billing",
+        "group": "Distribution moats",
+        "description": "Malayalam voice POS, inventory and customer credit ledger",
+        "moat_mechanism": "Daily shop workflow switching cost",
+        "first_build_slice": "Voice item entry into existing POS flow",
+        "gate": "Offline reliability and accounting correctness",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 31,
+      "group": "creator",
+      "title": "Reel Factory",
+      "desc": "Script, voice, captions and rights-cleared BGM in one Malayalam workflow — the creator’s end-to-end studio.",
+      "status": "wip",
+      "impact": 5,
+      "icon": "🎥",
+      "delivers": "10x creator productivity",
+      "depends": [
+        "Voice Bank",
+        "Music library"
+      ],
+      "group_name": "Creator Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Script, voice and caption workflow with rights-cleared audio.",
+        "remaining": "Licensed media and real render/export pipeline, consented voices."
+      },
+      "proposal": {
+        "id": 31,
+        "name": "Reel factory",
+        "group": "Creator moats",
+        "description": "Script, voice, captions and rights cleared BGM in one workflow",
+        "moat_mechanism": "End to end creator lock in",
+        "first_build_slice": "Script plus captions workflow",
+        "gate": "Music licensing and voice consent",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 32,
+      "group": "creator",
+      "title": "Cinema Dubbing Pipeline",
+      "desc": "Malayalam film and series dubbing into Indic languages and Gulf Arabic — opening new markets for Malayalam content.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🎞️",
+      "delivers": "Cross-language distribution",
+      "depends": [
+        "Film studio partnerships"
+      ],
+      "group_name": "Creator Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Rights-cleared dubbing into Indic languages and Arabic.",
+        "remaining": "Studio contracts, performer consent, alignment and expert quality review."
+      },
+      "proposal": {
+        "id": 32,
+        "name": "Cinema dubbing pipeline",
+        "group": "Creator moats",
+        "description": "Malayalam film and series dubbing into Indic languages and Gulf Arabic",
+        "moat_mechanism": "Studio workflow dependency",
+        "first_build_slice": "Dubbing script and timing workspace",
+        "gate": "Studio rights and artist consent",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 33,
+      "group": "creator",
+      "title": "Slang Trend Radar",
+      "desc": "District-wise meme and phrase tracking with licensed templates — the only Malayalam cultural pulse tool.",
+      "status": "planned",
+      "impact": 3,
+      "icon": "📈",
+      "delivers": "Cultural trend intelligence",
+      "depends": [
+        "Social data access"
+      ],
+      "group_name": "Creator Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Aggregated district-level phrase trends and approved templates.",
+        "remaining": "Permitted sources, no covert profiling or scraping, minimum cohort sizes."
+      },
+      "proposal": {
+        "id": 33,
+        "name": "Slang trend radar",
+        "group": "Creator moats",
+        "description": "District wise meme and phrase tracking with licensed templates",
+        "moat_mechanism": "Cultural timing advantage",
+        "first_build_slice": "Manual curated trend board",
+        "gate": "Platform terms and template licensing",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 34,
+      "group": "creator",
+      "title": "Podcast Network",
+      "desc": "Malayalam podcast hosting, dynamic ads and audience analytics — building the Malayalam podcast ecosystem.",
+      "status": "planned",
+      "impact": 3,
+      "icon": "🎧",
+      "delivers": "Audio content platform",
+      "depends": [
+        "Creator onboarding"
+      ],
+      "group_name": "Creator Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Podcast publishing, real analytics and opt-in ads.",
+        "remaining": "Storage/CDN, moderation, ad agreements and accurate metrics."
+      },
+      "proposal": {
+        "id": 34,
+        "name": "Podcast network",
+        "group": "Creator moats",
+        "description": "Malayalam podcast hosting, dynamic ads and audience analytics",
+        "moat_mechanism": "Creator revenue dependency",
+        "first_build_slice": "Hosting and analytics specification",
+        "gate": "Storage, ad policy and payments",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 35,
+      "group": "creator",
+      "title": "Audiobook Studio",
+      "desc": "Authors publish Malayalam audiobooks with voice consent and royalty split — democratizing audiobook creation.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "📕",
+      "delivers": "Malayalam audiobook library",
+      "depends": [
+        "Publisher partnerships"
+      ],
+      "group_name": "Creator Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Author-approved narration and royalty tracking.",
+        "remaining": "Publication and voice-specific rights, accessible output and real payouts."
+      },
+      "proposal": {
+        "id": 35,
+        "name": "Audiobook studio",
+        "group": "Creator moats",
+        "description": "Authors publish Malayalam audiobooks with voice consent and royalty split",
+        "moat_mechanism": "Catalog and royalty lock in",
+        "first_build_slice": "Author rights and royalty workflow",
+        "gate": "Publishing rights and voice consent",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 36,
+      "group": "creator",
+      "title": "Event Video Templates",
+      "desc": "Wedding and family event narration in regional Malayalam styles — preserving family memories with AI.",
+      "status": "planned",
+      "impact": 3,
+      "icon": "💒",
+      "delivers": "Cultural preservation",
+      "depends": [
+        "Event industry partners"
+      ],
+      "group_name": "Creator Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Regional narration and editable video templates.",
+        "remaining": "Authorized user media and voice, export pipeline and private-by-default storage."
+      },
+      "proposal": {
+        "id": 36,
+        "name": "Event video templates",
+        "group": "Creator moats",
+        "description": "Wedding and family event narration in regional styles",
+        "moat_mechanism": "Template library switching cost",
+        "first_build_slice": "Narration script templates",
+        "gate": "Music and likeness rights",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 37,
+      "group": "creator",
+      "title": "District News Wire",
+      "desc": "Stringer voice notes converted to verified Malayalam articles — hyperlocal news at scale.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "📰",
+      "delivers": "Rural news coverage",
+      "depends": [
+        "Newsroom partnerships"
+      ],
+      "group_name": "Creator Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Translate and transcribe stringer notes with sourced claims.",
+        "remaining": "Editorial verification, attribution, corrections and press rights."
+      },
+      "proposal": {
+        "id": 37,
+        "name": "District news wire",
+        "group": "Creator moats",
+        "description": "Stringer voice notes converted to verified Malayalam articles",
+        "moat_mechanism": "Newsroom workflow dependency",
+        "first_build_slice": "Voice note transcription plus editor review",
+        "gate": "Editorial verification, no auto publish",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 38,
+      "group": "creator",
+      "title": "District Ad Testing",
+      "desc": "Same ad tested in Kochi, Malabar and Travancore dialect versions — the only Malayalam ad localization tool.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "📢",
+      "delivers": "Culturally-fit advertising",
+      "depends": [
+        "Dialect models",
+        "Ad agency partners"
+      ],
+      "group_name": "Creator Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Consent-based A/B testing of dialect variations.",
+        "remaining": "Real experiment instrumentation, aggregate reporting and bias review."
+      },
+      "proposal": {
+        "id": 38,
+        "name": "District ad testing",
+        "group": "Creator moats",
+        "description": "Same ad tested in Kochi, Malabar and Travancore dialect versions",
+        "moat_mechanism": "Regional performance data",
+        "first_build_slice": "Dialect variant generator",
+        "gate": "Ad platform policy and measurement consent",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 39,
+      "group": "creator",
+      "title": "Folk and Music Archive",
+      "desc": "Licensed traditional recordings and samples creators can legally reuse — preserving and monetizing heritage.",
+      "status": "planned",
+      "impact": 3,
+      "icon": "🎵",
+      "delivers": "Legal cultural reuse",
+      "depends": [
+        "Artist partnerships",
+        "Licensing"
+      ],
+      "group_name": "Creator Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Discover reusable authorized traditional recordings with clear terms.",
+        "remaining": "Community and performer consent; verify recording and composition licenses separately."
+      },
+      "proposal": {
+        "id": 39,
+        "name": "Folk and music archive",
+        "group": "Creator moats",
+        "description": "Licensed traditional recordings and samples creators can legally reuse",
+        "moat_mechanism": "Rights cleared cultural catalog",
+        "first_build_slice": "Rights cleared sample registry",
+        "gate": "Performer and community rights",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 40,
+      "group": "creator",
+      "title": "Creator Identity Passport",
+      "desc": "Verified voice and face consent registry against deepfake misuse — protecting Malayalam creators from AI abuse.",
+      "status": "planned",
+      "impact": 5,
+      "icon": "🛡️",
+      "delivers": "Creator protection standard",
+      "depends": [
+        "Legal framework",
+        "Biometric consent"
+      ],
+      "group_name": "Creator Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "safeguard",
+        "evidence": "No completed integration claimed. Intended scope: Purpose-scoped permission attestations for use of voice and likeness.",
+        "remaining": "Identity verification, restricted data access, revocation and deepfake abuse response; no biometric repository by default."
+      },
+      "proposal": {
+        "id": 40,
+        "name": "Creator identity passport",
+        "group": "Creator moats",
+        "description": "Verified voice and face consent registry against deepfake misuse",
+        "moat_mechanism": "Trust registry network effect",
+        "first_build_slice": "Consent record and verification workflow",
+        "gate": "Biometric privacy, revocation, legal enforceability",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 41,
+      "group": "platform",
+      "title": "Malayalam MCP Registry",
+      "desc": "Ready tools for panchayat, transport, education and commerce APIs — the default agent toolkit for Malayalam.",
+      "status": "wip",
+      "impact": 5,
+      "icon": "🔌",
+      "delivers": "Agent ecosystem",
+      "depends": [
+        "API partnerships"
+      ],
+      "group_name": "Platform Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partial",
+        "evidence": "Existing STDIO/HTTP bridge; catalog of authorized domain tools is future work.",
+        "remaining": "Real service credentials, per-tool scopes, consent, provenance and contract tests."
+      },
+      "proposal": {
+        "id": 41,
+        "name": "Malayalam MCP registry",
+        "group": "Platform moats",
+        "description": "Ready tools for panchayat, transport, education and commerce APIs",
+        "moat_mechanism": "Developer ecosystem default",
+        "first_build_slice": "Registry schema and tool listing",
+        "gate": "Authenticated APIs and permission model",
+        "priority": "P0",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 42,
+      "group": "platform",
+      "title": "Closed Dataset Competitions",
+      "desc": "Competitors run notebooks inside KeraLab, exclusive data never downloads — data moat + distribution in one.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🏆",
+      "delivers": "Competitor lock-in",
+      "depends": [
+        "KeraLab",
+        "Dataset licenses"
+      ],
+      "group_name": "Platform Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partial",
+        "evidence": "Authenticated hosted exact-match challenges with private string labels, one final entry per account and real scores. Public inputs are explicitly shared.",
+        "remaining": "Closed-data notebook compute isolation, private datasets that never download, independent competition integrity review."
+      },
+      "proposal": {
+        "id": 42,
+        "name": "Closed dataset competitions",
+        "group": "Platform moats",
+        "description": "Notebooks run inside KeraLab, exclusive data never downloads",
+        "moat_mechanism": "Exclusive data stays exclusive",
+        "first_build_slice": "Competition rules and sandbox design",
+        "gate": "Sandbox isolation and leakage controls",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 43,
+      "group": "platform",
+      "title": "Certification Badge",
+      "desc": "Models pass Malayalam safety, dialect and intelligibility eval to get listed — defining the quality bar.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🎖️",
+      "delivers": "Industry standard",
+      "depends": [
+        "KeraBench"
+      ],
+      "group_name": "Platform Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "planned",
+        "evidence": "No completed integration claimed. Intended scope: Versioned model assessment and independently auditable reports.",
+        "remaining": "Native review, repeatable safety/dialect/intelligibility criteria, appeal and expiry policy."
+      },
+      "proposal": {
+        "id": 43,
+        "name": "Certification badge",
+        "group": "Platform moats",
+        "description": "Models pass Malayalam safety, dialect and intelligibility eval",
+        "moat_mechanism": "Trust standard",
+        "first_build_slice": "KeraBench certification criteria draft",
+        "gate": "Independent eval and appeals process",
+        "priority": "P0",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 44,
+      "group": "platform",
+      "title": "Low-End Offline SDK",
+      "desc": "Delta model updates for cheap Android phones with no data — serving the next billion users.",
+      "status": "wip",
+      "impact": 4,
+      "icon": "📱",
+      "delivers": "₹10K phone compatibility",
+      "depends": [
+        "Model quantization"
+      ],
+      "group_name": "Platform Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partial",
+        "evidence": "Existing offline app and local runtimes; low-end performance not established.",
+        "remaining": "Device matrix, signed versioned delta updates and rollback, real memory/latency/quality measurements."
+      },
+      "proposal": {
+        "id": 44,
+        "name": "Low end offline SDK",
+        "group": "Platform moats",
+        "description": "Delta model updates for cheap Android phones with no data",
+        "moat_mechanism": "Low end device distribution",
+        "first_build_slice": "Delta update format specification",
+        "gate": "Device testing and signed updates",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 45,
+      "group": "platform",
+      "title": "IVR and Missed Call Agents",
+      "desc": "Voice agents deployable to phone numbers, not only apps — reaching people without smartphones.",
+      "status": "planned",
+      "impact": 5,
+      "icon": "📞",
+      "delivers": "Phone-first AI access",
+      "depends": [
+        "Telecom partnerships"
+      ],
+      "group_name": "Platform Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Phone based access with consent and user-visible call routing.",
+        "remaining": "Authorized telephony service, per-call consent/retention, actual call testing."
+      },
+      "proposal": {
+        "id": 45,
+        "name": "IVR and missed call agents",
+        "group": "Platform moats",
+        "description": "Voice agents deployable to phone numbers, not only apps",
+        "moat_mechanism": "Phone number distribution",
+        "first_build_slice": "IVR flow builder specification",
+        "gate": "Telecom provider, consent and call recording law",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 46,
+      "group": "platform",
+      "title": "Agent Marketplace",
+      "desc": "Malayalam agents with revenue share, ratings and dialect tags — the App Store for Malayalam AI.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🛒",
+      "delivers": "Agent ecosystem",
+      "depends": [
+        "Developer program"
+      ],
+      "group_name": "Platform Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "infra",
+        "evidence": "No completed integration claimed. Intended scope: Discoverable reviewed agents with portable configs and ratings.",
+        "remaining": "Tenant auth, payments, moderation, security vetting, real deployment verification."
+      },
+      "proposal": {
+        "id": 46,
+        "name": "Agent marketplace",
+        "group": "Platform moats",
+        "description": "Malayalam agents with revenue share, ratings and dialect tags",
+        "moat_mechanism": "Marketplace network effect",
+        "first_build_slice": "Agent listing with dialect tags",
+        "gate": "Payments, moderation and quality eval",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 47,
+      "group": "platform",
+      "title": "Private Fine-Tuning with Deletion Proof",
+      "desc": "Business data training with auditable removal — enterprise trust for regulated industries.",
+      "status": "planned",
+      "impact": 4,
+      "icon": "🔐",
+      "delivers": "Enterprise compliance",
+      "depends": [
+        "Cryptographic proof"
+      ],
+      "group_name": "Platform Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "infra",
+        "evidence": "No completed integration claimed. Intended scope: Trace data usage, snapshots and removal/retraining requests.",
+        "remaining": "Secure compute, lineage, backup policy and evidence of retraining or unlearning; deleting a row does not prove model erasure."
+      },
+      "proposal": {
+        "id": 47,
+        "name": "Private fine tuning with deletion proof",
+        "group": "Platform moats",
+        "description": "Business data training with auditable removal",
+        "moat_mechanism": "Enterprise trust",
+        "first_build_slice": "Data lineage and deletion audit design",
+        "gate": "Deletion claims must be technically auditable, no absolute proof claims",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 48,
+      "group": "platform",
+      "title": "KeraBench Procurement Standard",
+      "desc": "Government and enterprise tenders ask for KeraBench scores — making your benchmark the buying criterion.",
+      "status": "wip",
+      "impact": 5,
+      "icon": "📊",
+      "delivers": "Procurement lock-in",
+      "depends": [
+        "KeraBench",
+        "Government adoption"
+      ],
+      "group_name": "Platform Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Public evaluation protocol and independently reproducible reports.",
+        "remaining": "Independent validation and procurement authority acceptance; never claim government adoption without agreements."
+      },
+      "proposal": {
+        "id": 48,
+        "name": "KeraBench procurement standard",
+        "group": "Platform moats",
+        "description": "Government and enterprise tenders ask for KeraBench scores",
+        "moat_mechanism": "Procurement standard setting",
+        "first_build_slice": "Public benchmark method and report format",
+        "gate": "Independent governance and native review",
+        "priority": "P0",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 49,
+      "group": "platform",
+      "title": "Contributor Dividend Pool",
+      "desc": "Data, voice and lesson contributors earn from model revenue — aligning incentives across the ecosystem.",
+      "status": "planned",
+      "impact": 5,
+      "icon": "💸",
+      "delivers": "Economic alignment",
+      "depends": [
+        "Royalty ledger",
+        "Payment rails"
+      ],
+      "group_name": "Platform Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Transparent opt-in revenue sharing policies with portable receipts.",
+        "remaining": "Contracts, governance, verified financial ledger, tax and payment handling; no promised earnings."
+      },
+      "proposal": {
+        "id": 49,
+        "name": "Contributor dividend pool",
+        "group": "Platform moats",
+        "description": "Data, voice and lesson contributors earn from model revenue",
+        "moat_mechanism": "Contributor retention",
+        "first_build_slice": "Dividend policy draft tied to provenance ledger",
+        "gate": "Revenue definition, tax and audit",
+        "priority": "P1",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 50,
+      "group": "platform",
+      "title": "Exclusive Digitization Partnerships",
+      "desc": "Newspapers, universities and film studios sign AI rights windows with KeraLLM first — first-mover data access.",
+      "status": "planned",
+      "impact": 5,
+      "icon": "🤝",
+      "delivers": "Exclusive content pipeline",
+      "depends": [
+        "BD team",
+        "Legal"
+      ],
+      "group_name": "Platform Moats",
+      "namespace": "moat",
+      "audit": {
+        "status": "partner",
+        "evidence": "No completed integration claimed. Intended scope: Negotiate rights windows for specific archives and permitted uses.",
+        "remaining": "Signed agreements and competition/rights review; respect revocation and public access obligations."
+      },
+      "proposal": {
+        "id": 50,
+        "name": "Exclusive digitization partnerships",
+        "group": "Platform moats",
+        "description": "Newspapers, universities and film studios sign AI rights windows first",
+        "moat_mechanism": "Rights window exclusivity",
+        "first_build_slice": "Partner pipeline and term sheet",
+        "gate": "Legal contracts and digitization capacity",
+        "priority": "P2",
+        "status": "proposed_not_built"
+      }
+    },
+    {
+      "id": 51,
+      "group": "must",
+      "title": "Offline-first sync queue with conflict preview",
+      "desc": "Actions queue offline, sync shows Malayalam diff before overwriting.",
+      "why": "Kerala connectivity drops mid-task; silent overwrite destroys trust.",
+      "proof": "Airplane-mode test: 20 actions sync with zero silent loss.",
+      "size": "S",
+      "impact": 5,
+      "icon": "📴",
+      "status": "wip",
+      "group_name": "Must-Have",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "IndexedDB local state and server notebook optimistic revision conflict detection; no automatic queue.",
+        "remaining": "Offline queue, merge preview and replay testing."
+      }
+    },
+    {
+      "id": 52,
+      "group": "must",
+      "title": "Model download resume, checksum and storage guard",
+      "desc": "Resume interrupted download, verify hash, refuse if storage unsafe.",
+      "why": "A failed 400MB download on metered data ends the relationship.",
+      "proof": "Kill download at 70%, resume finishes, corrupt file rejected.",
+      "size": "S",
+      "impact": 5,
+      "icon": "⬇️",
+      "status": "planned",
+      "group_name": "Must-Have",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Local SHA-256 trusted-digest check; bounded model settings.",
+        "remaining": "Signed download manifest, resume, cache storage checks."
+      }
+    },
+    {
+      "id": 53,
+      "group": "must",
+      "title": "First-run Malayalam voice calibration",
+      "desc": "30-second read-aloud sets dialect, speed and mic level.",
+      "why": "ASR fails first on dialect and volume, not vocabulary.",
+      "proof": "Calibration improves WER on held-out dialect set, published.",
+      "size": "S",
+      "impact": 5,
+      "icon": "🎤",
+      "status": "wip",
+      "group_name": "Must-Have",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "Local speech and explicit ASR consent; no calibration.",
+        "remaining": "Native-speech review and real device calibration."
+      }
+    },
+    {
+      "id": 54,
+      "group": "must",
+      "title": "Permission explainer in Malayalam",
+      "desc": "Before mic/camera/location, plain Malayalam why, what stays on device.",
+      "why": "English permission dialogs get denied or blindly accepted.",
+      "proof": "Denial rate and comprehension measured vs system dialog alone.",
+      "size": "S",
+      "impact": 4,
+      "icon": "🔔",
+      "status": "planned",
+      "group_name": "Must-Have",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Browser download, cloud sharing and speech consent gates.",
+        "remaining": "Full native-reviewed Malayalam permission copy and parity."
+      }
+    },
+    {
+      "id": 55,
+      "group": "must",
+      "title": "Encrypted local backup and restore",
+      "desc": "Export chats, ledger, lessons as encrypted file, restore on new phone.",
+      "why": "Phone loss is data loss for shops and students.",
+      "proof": "Restore on second device byte-identical, wrong password fails clean.",
+      "size": "M",
+      "impact": 5,
+      "icon": "🗄️",
+      "status": "planned",
+      "group_name": "Must-Have",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "Plain JSON workspace export/restore only.",
+        "remaining": "Authenticated encryption, key lifecycle and verified restore."
+      }
+    },
+    {
+      "id": 56,
+      "group": "must",
+      "title": "Accessibility baseline",
+      "desc": "Font scaling, contrast, TalkBack Malayalam labels on every control.",
+      "why": "Accessibility retrofitted later never ships.",
+      "proof": "Full task completed with TalkBack only, timed.",
+      "size": "M",
+      "impact": 4,
+      "icon": "♿",
+      "status": "planned",
+      "group_name": "Must-Have",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Keyboard controls, elder mode, semantic UI and responsive KeraLab layout.",
+        "remaining": "WCAG evaluation, native-language screen-reader and device review."
+      }
+    },
+    {
+      "id": 57,
+      "group": "must",
+      "title": "Crash-safe draft autosave",
+      "desc": "Every keystroke/voice draft saved locally, restored after crash.",
+      "why": "Losing a long complaint or letter is unforgivable.",
+      "proof": "Force-kill mid-draft, reopen, draft intact.",
+      "size": "S",
+      "impact": 5,
+      "icon": "💾",
+      "status": "wip",
+      "group_name": "Must-Have",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Persistent explicit notebook saves with optimistic version check; local chats persisted.",
+        "remaining": "Crash-safe autosave per editor and recovery tests."
+      }
+    },
+    {
+      "id": 58,
+      "group": "must",
+      "title": "Update channel and Malayalam changelog",
+      "desc": "Stable/Beta picker, changelog in Malayalam, one-tap revert link.",
+      "why": "Users fear updates they cannot read or undo.",
+      "proof": "Beta user reverts in under 2 minutes, measured.",
+      "size": "S",
+      "impact": 3,
+      "icon": "🔁",
+      "status": "planned",
+      "group_name": "Must-Have",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Versioned PWA cache.",
+        "remaining": "Signed update channel, rollback and Malayalam changelog."
+      }
+    },
+    {
+      "id": 59,
+      "group": "problem",
+      "title": "Ration card and Aadhaar correction builder",
+      "desc": "Guided Malayalam draft plus document checklist for corrections.",
+      "why": "Correction counters reject people for missing paper, not eligibility.",
+      "proof": "10 real corrections filed, rejection reasons tracked.",
+      "size": "M",
+      "impact": 5,
+      "icon": "🪪",
+      "status": "planned",
+      "group_name": "Problem Solvers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "User-supplied document request drafts only.",
+        "remaining": "Official current processes, rights and authorized review."
+      }
+    },
+    {
+      "id": 60,
+      "group": "problem",
+      "title": "School TC and admission request pack",
+      "desc": "Transfer certificate, admission, fee concession letters from 4 inputs.",
+      "why": "Parents queue for letters schools expect in fixed format.",
+      "proof": "3 schools accept drafts without rewrite.",
+      "size": "S",
+      "impact": 4,
+      "icon": "🏫",
+      "status": "planned",
+      "group_name": "Problem Solvers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "School certificate request templates only.",
+        "remaining": "School pilot and verified forms."
+      }
+    },
+    {
+      "id": 61,
+      "group": "problem",
+      "title": "MGNREGS work and wage tracker",
+      "desc": "Voice entry of work days, wage due, payment delay alert.",
+      "why": "Workers cannot prove days worked when payment is short.",
+      "proof": "One panchayat month reconciled against muster roll.",
+      "size": "M",
+      "impact": 5,
+      "icon": "🧑‍🌾",
+      "status": "planned",
+      "group_name": "Problem Solvers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "No public wage or work tracking service.",
+        "remaining": "Authorized data access, data protection and partners."
+      }
+    },
+    {
+      "id": 62,
+      "group": "problem",
+      "title": "Bill spike explainer from photo",
+      "desc": "Photograph electricity/water bill, explain why it rose, in Malayalam.",
+      "why": "Bill shock drives complaints nobody can answer.",
+      "proof": "Every claim points to a line on the bill photo.",
+      "size": "M",
+      "impact": 4,
+      "icon": "🧾",
+      "status": "planned",
+      "group_name": "Problem Solvers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "No bill OCR or tariff inference.",
+        "remaining": "Authorized utilities, real rates and user-tested accuracy."
+      }
+    },
+    {
+      "id": 63,
+      "group": "problem",
+      "title": "Rental agreement clause explainer",
+      "desc": "Clause by clause Malayalam, flags deposit/notice/lock-in risks.",
+      "why": "Tenants sign English agreements they cannot parse.",
+      "proof": "Lawyer-reviewed flag set, false-flag rate published.",
+      "size": "L",
+      "impact": 4,
+      "icon": "🏠",
+      "status": "planned",
+      "group_name": "Problem Solvers",
+      "namespace": "execution",
+      "audit": {
+        "status": "safeguard",
+        "evidence": "No legal clause determination.",
+        "remaining": "Licensed legal corpus and lawyer review."
+      }
+    },
+    {
+      "id": 64,
+      "group": "problem",
+      "title": "Exam day pack generator",
+      "desc": "Hall ticket photo to route, reporting time, checklist, offline card.",
+      "why": "Students miss exams for logistics, not preparation.",
+      "proof": "Pack works offline, checklist verified against official notice.",
+      "size": "M",
+      "impact": 4,
+      "icon": "🎫",
+      "status": "planned",
+      "group_name": "Problem Solvers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Learning and print-friendly exercise tools; no official dates.",
+        "remaining": "Verified exam calendar and validated generated packs."
+      }
+    },
+    {
+      "id": 65,
+      "group": "problem",
+      "title": "Discharge summary to home care plan",
+      "desc": "Hospital summary to Malayalam medicine, diet, follow-up schedule, with confirm caveat.",
+      "why": "Families leave hospital with paper they cannot follow.",
+      "proof": "Nurse reviewer marks each instruction correct or abstained.",
+      "size": "L",
+      "impact": 5,
+      "icon": "🩺",
+      "status": "planned",
+      "group_name": "Problem Solvers",
+      "namespace": "execution",
+      "audit": {
+        "status": "safeguard",
+        "evidence": "No clinical home-care recommendations.",
+        "remaining": "Clinical governance and validated summaries."
+      }
+    },
+    {
+      "id": 66,
+      "group": "problem",
+      "title": "Crop disease photo triage",
+      "desc": "Leaf photo to likely issue, abstain when unsure, KVK referral.",
+      "why": "Wrong spray advice costs a season.",
+      "proof": "Held-out field photos, abstention rate and accuracy published.",
+      "size": "L",
+      "impact": 4,
+      "icon": "🌿",
+      "status": "planned",
+      "group_name": "Problem Solvers",
+      "namespace": "execution",
+      "audit": {
+        "status": "safeguard",
+        "evidence": "No disease diagnosis from imagery.",
+        "remaining": "Agronomist validation, field images and safe escalation."
+      }
+    },
+    {
+      "id": 67,
+      "group": "problem",
+      "title": "Concession pass helper",
+      "desc": "Student/elder/disability bus concession eligibility, forms, renewal dates.",
+      "why": "Concessions exist, renewal paperwork defeats people.",
+      "proof": "Every verdict cites KSRTC rule text.",
+      "size": "M",
+      "impact": 3,
+      "icon": "🎟️",
+      "status": "planned",
+      "group_name": "Problem Solvers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "No official concession eligibility.",
+        "remaining": "Current transport rules and authorized review."
+      }
+    },
+    {
+      "id": 68,
+      "group": "killer",
+      "title": "Manglish intent benchmark",
+      "desc": "Published eval: Manglish requests understood, not translated literally.",
+      "why": "Global models read Manglish as broken English.",
+      "proof": "Public set, every listed model scored, downloadable.",
+      "size": "M",
+      "impact": 5,
+      "icon": "🏁",
+      "status": "planned",
+      "group_name": "Competitor Killers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "KeraBench and offline example evaluation, not a measured intent benchmark.",
+        "remaining": "Native-labeled intent corpus and actual inference."
+      }
+    },
+    {
+      "id": 69,
+      "group": "killer",
+      "title": "Politeness and refusal eval",
+      "desc": "Malayalam register, evasion and refusal appropriateness scored by natives.",
+      "why": "Translated safety sounds rude or cold.",
+      "proof": "Native agreement 90% on gold labels.",
+      "size": "M",
+      "impact": 4,
+      "icon": "🙏",
+      "status": "planned",
+      "group_name": "Competitor Killers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Existing evaluation harness; safety example scores not model scores.",
+        "remaining": "Independent native evaluation of actual models."
+      }
+    },
+    {
+      "id": 70,
+      "group": "killer",
+      "title": "Code-switch ASR leaderboard",
+      "desc": "Malayalam-English-Arabic speech WER by district and age.",
+      "why": "Clean studio Malayalam ASR is not Kerala speech.",
+      "proof": "Reproducible script, same audio, monthly table.",
+      "size": "M",
+      "impact": 5,
+      "icon": "🏆",
+      "status": "planned",
+      "group_name": "Competitor Killers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "No ASR leaderboard.",
+        "remaining": "Consented recordings and real vendor/model WER measurements."
+      }
+    },
+    {
+      "id": 71,
+      "group": "killer",
+      "title": "Chillu-safe URLs, filenames and search",
+      "desc": "Fix chillu/ZWNJ in slugs, filenames, indexing so search finds it.",
+      "why": "Malayalam content becomes unfindable after publishing.",
+      "proof": "Known-bad URL set repaired and indexed, test published.",
+      "size": "S",
+      "impact": 4,
+      "icon": "🔗",
+      "status": "planned",
+      "group_name": "Competitor Killers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Chillu normalization and grapheme utilities.",
+        "remaining": "URL/filename round trip across operating systems."
+      }
+    },
+    {
+      "id": 72,
+      "group": "killer",
+      "title": "Sandhi-aware RAG chunking",
+      "desc": "Chunk Malayalam documents on morphology, not English whitespace.",
+      "why": "English chunkers split compounds and kill retrieval.",
+      "proof": "Retrieval recall beats whitespace baseline on Malayalam QA set.",
+      "size": "M",
+      "impact": 5,
+      "icon": "🧩",
+      "status": "planned",
+      "group_name": "Competitor Killers",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "Local RAG exists; no reviewed sandhi algorithm.",
+        "remaining": "Native gold segmentation data and retrieval benchmark."
+      }
+    },
+    {
+      "id": 73,
+      "group": "killer",
+      "title": "Kerala entity linker",
+      "desc": "Disambiguate place/temple/panchayat/person names by district context.",
+      "why": "Same name, five districts, global models guess.",
+      "proof": "Gold set of ambiguous names, accuracy by district.",
+      "size": "M",
+      "impact": 4,
+      "icon": "📍",
+      "status": "planned",
+      "group_name": "Competitor Killers",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "No entity linker.",
+        "remaining": "Licensed entity gazetteer and held-out evaluation."
+      }
+    },
+    {
+      "id": 74,
+      "group": "killer",
+      "title": "Numeral verbalisation test for TTS",
+      "desc": "Dates, money, phone, bus numbers spoken as Malayalis say them.",
+      "why": "TTS reading digits literally is instantly foreign.",
+      "proof": "200 cases, native pass/fail per category.",
+      "size": "S",
+      "impact": 3,
+      "icon": "🔢",
+      "status": "planned",
+      "group_name": "Competitor Killers",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Exact reversible place-value expressions and tests, not natural TTS.",
+        "remaining": "Native numeral pronunciation gold recordings."
+      }
+    },
+    {
+      "id": 75,
+      "group": "killer",
+      "title": "Manglish jailbreak and injection set",
+      "desc": "Safety attacks written in Manglish and dialect, tested publicly.",
+      "why": "English safety filters miss Roman Malayalam attacks.",
+      "proof": "Attack success rate published per model.",
+      "size": "M",
+      "impact": 5,
+      "icon": "🧪",
+      "status": "planned",
+      "group_name": "Competitor Killers",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "Existing security tests are not a Malayalam injection corpus.",
+        "remaining": "Native adversarial evaluation with actual models."
+      }
+    },
+    {
+      "id": 76,
+      "group": "low",
+      "title": "Copy as Manglish / Malayalam toggle",
+      "desc": "One tap converts answer script for WhatsApp audience.",
+      "why": "Half the audience reads Manglish faster.",
+      "proof": "Round-trip preserves meaning on test set.",
+      "size": "S",
+      "impact": 4,
+      "icon": "⇄",
+      "status": "wip",
+      "group_name": "Low-Hanging Fruit",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Known-word Manglish transliteration and explicit composer toggle.",
+        "remaining": "Complete reversible copy conversion and native review."
+      }
+    },
+    {
+      "id": 77,
+      "group": "low",
+      "title": "QR share for a prompt template",
+      "desc": "Teacher/shop prints QR, opens exact template offline.",
+      "why": "Sharing templates by screenshot loses the inputs.",
+      "proof": "QR opens template with no network after first install.",
+      "size": "S",
+      "impact": 3,
+      "icon": "▦",
+      "status": "planned",
+      "group_name": "Low-Hanging Fruit",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "Prompt library exists; no QR generator.",
+        "remaining": "Local QR generation and cross-device verification."
+      }
+    },
+    {
+      "id": 78,
+      "group": "low",
+      "title": "Recent templates home widget",
+      "desc": "Last used letters/forms one tap from home screen.",
+      "why": "Repeat tasks are the real retention.",
+      "proof": "Widget tap to draft in under 10 seconds.",
+      "size": "S",
+      "impact": 3,
+      "icon": "📌",
+      "status": "planned",
+      "group_name": "Low-Hanging Fruit",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "Prompt library exists; no recent-template widget.",
+        "remaining": "Persisted usage history and UI."
+      }
+    },
+    {
+      "id": 79,
+      "group": "low",
+      "title": "Voice note preview transcription",
+      "desc": "Transcribe first 60 seconds instantly, full on demand.",
+      "why": "Long voice notes block quick triage.",
+      "proof": "Preview latency measured on 4GB phone.",
+      "size": "S",
+      "impact": 4,
+      "icon": "⏩",
+      "status": "planned",
+      "group_name": "Low-Hanging Fruit",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Explicit browser ASR consent and recorded-turn backend; no preview transcription workflow.",
+        "remaining": "Real configured speech model and preview UX."
+      }
+    },
+    {
+      "id": 80,
+      "group": "low",
+      "title": "Malayalam spellcheck underline",
+      "desc": "Composer underlines likely errors, tap for native suggestions.",
+      "why": "No Malayalam spellcheck in most keyboards.",
+      "proof": "Precision measured, intentional dialect not flagged.",
+      "size": "S",
+      "impact": 4,
+      "icon": "〰️",
+      "status": "planned",
+      "group_name": "Low-Hanging Fruit",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "No native-reviewed spellcheck engine.",
+        "remaining": "Lexicon, rules and accuracy evaluation."
+      }
+    },
+    {
+      "id": 81,
+      "group": "low",
+      "title": "Save answer to notebook with tags",
+      "desc": "Tag, search, export saved answers offline.",
+      "why": "Good answers vanish in chat scroll.",
+      "proof": "100 saved answers searchable offline under 100ms.",
+      "size": "S",
+      "impact": 4,
+      "icon": "📓",
+      "status": "wip",
+      "group_name": "Low-Hanging Fruit",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Local notebook quick-save and search, plus separate Python notebooks.",
+        "remaining": "User tags and cross-script search."
+      }
+    },
+    {
+      "id": 82,
+      "group": "low",
+      "title": "Sepia reading mode",
+      "desc": "Low-glare reading theme with Malayalam line-height tuned.",
+      "why": "Long Malayalam text strains eyes at default leading.",
+      "proof": "Reading speed/comfort test vs default.",
+      "size": "S",
+      "impact": 3,
+      "icon": "🌅",
+      "status": "planned",
+      "group_name": "Low-Hanging Fruit",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Dark mode and local reading tools; no sepia setting.",
+        "remaining": "Sepia contrast verification and preference."
+      }
+    },
+    {
+      "id": 83,
+      "group": "low",
+      "title": "Malayalam shortcut sheet",
+      "desc": "Every gesture/shortcut explained in Malayalam, in-app.",
+      "why": "Power features stay undiscovered.",
+      "proof": "95% of actions listed, verified against build.",
+      "size": "S",
+      "impact": 3,
+      "icon": "⌘",
+      "status": "planned",
+      "group_name": "Low-Hanging Fruit",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "No Malayalam shortcut sheet.",
+        "remaining": "Native documentation and keyboard testing."
+      }
+    },
+    {
+      "id": 84,
+      "group": "low",
+      "title": "One-tap wrong-dialect feedback",
+      "desc": "Feedback chips: wrong dialect, wrong register, wrong word.",
+      "why": "Free-text feedback never comes, chips do.",
+      "proof": "Chip becomes labelled correction pair with consent.",
+      "size": "S",
+      "impact": 4,
+      "icon": "👆",
+      "status": "planned",
+      "group_name": "Low-Hanging Fruit",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Correction draft form and feedback category; no one-tap dialect feedback.",
+        "remaining": "Explicit dialect taxonomy, native review."
+      }
+    },
+    {
+      "id": 85,
+      "group": "gem",
+      "title": "Malayalam suffix and stopword frequency list",
+      "desc": "Published corpus frequencies for search, chunking, keyboards.",
+      "why": "Every team guesses Malayalam stopwords from Hindi lists.",
+      "proof": "Corpus, method and list downloadable.",
+      "size": "S",
+      "impact": 3,
+      "icon": "📊",
+      "status": "planned",
+      "group_name": "Hidden Gems",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Local word frequency analysis.",
+        "remaining": "Reviewed suffix and stopword dataset."
+      }
+    },
+    {
+      "id": 86,
+      "group": "gem",
+      "title": "Panchayat name variant gazetteer",
+      "desc": "Every panchayat, spelling variants, district, old names.",
+      "why": "Entity matching fails on spelling variants alone.",
+      "proof": "941 panchayats, variants reviewed.",
+      "size": "M",
+      "impact": 4,
+      "icon": "🗂️",
+      "status": "planned",
+      "group_name": "Hidden Gems",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "No gazetteer published.",
+        "remaining": "Authorized names and aliases with district validation."
+      }
+    },
+    {
+      "id": 87,
+      "group": "gem",
+      "title": "Form field synonym map",
+      "desc": "Malayalam/English field name synonyms across departments.",
+      "why": "Same field, six names, form filling breaks.",
+      "proof": "Map covers 10 forms, each synonym sourced.",
+      "size": "M",
+      "impact": 3,
+      "icon": "🔀",
+      "status": "planned",
+      "group_name": "Hidden Gems",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "No verified form field synonym map.",
+        "remaining": "Authorized forms and bilingual annotators."
+      }
+    },
+    {
+      "id": 88,
+      "group": "gem",
+      "title": "TTS pause dataset from news reading",
+      "desc": "Where Malayalam newsreaders pause, annotated.",
+      "why": "Pause placement is why TTS sounds robotic.",
+      "proof": "200 sentences, two annotators, agreement reported.",
+      "size": "M",
+      "impact": 3,
+      "icon": "⏸️",
+      "status": "planned",
+      "group_name": "Hidden Gems",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "Speech metadata validator only.",
+        "remaining": "Rights-cleared news audio and real annotated pauses."
+      }
+    },
+    {
+      "id": 89,
+      "group": "gem",
+      "title": "Letter stroke-order dataset",
+      "desc": "Handwriting stroke order for Malayalam letters and conjuncts.",
+      "why": "Teaching apps animate Latin order on Malayalam shapes.",
+      "proof": "Every letter plus top 50 conjuncts, teacher reviewed.",
+      "size": "M",
+      "impact": 4,
+      "icon": "✒️",
+      "status": "planned",
+      "group_name": "Hidden Gems",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "Alphabet lesson UI; no stroke-order dataset.",
+        "remaining": "Licensed native teaching corpus."
+      }
+    },
+    {
+      "id": 90,
+      "group": "gem",
+      "title": "Manglish abbreviation expander",
+      "desc": "pls, tmrw, district slang abbreviations expanded in context.",
+      "why": "Abbreviations break translation and search.",
+      "proof": "Held-out messages, expansion accuracy published.",
+      "size": "S",
+      "impact": 3,
+      "icon": "🆎",
+      "status": "planned",
+      "group_name": "Hidden Gems",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "Known-word transliteration only.",
+        "remaining": "Reviewed abbreviations and disambiguation."
+      }
+    },
+    {
+      "id": 91,
+      "group": "gem",
+      "title": "Malayalam date expression parser",
+      "desc": "Chingam 1, next Friday, festival-relative dates to calendar dates.",
+      "why": "Date expressions are where assistants silently err.",
+      "proof": "300 expressions round-trip correctly.",
+      "size": "S",
+      "impact": 4,
+      "icon": "📅",
+      "status": "planned",
+      "group_name": "Hidden Gems",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Existing numeric date/amount normalization, not relative expressions.",
+        "remaining": "Native reviewed date parser including relative terms and ambiguity."
+      }
+    },
+    {
+      "id": 92,
+      "group": "gem",
+      "title": "Consent receipt generator",
+      "desc": "Contributor gets Malayalam receipt: what, licence, royalty, withdrawal.",
+      "why": "Consent without a receipt is not trust.",
+      "proof": "Receipt matches ledger entry, withdrawal honoured in test.",
+      "size": "S",
+      "impact": 4,
+      "icon": "🧾",
+      "status": "planned",
+      "group_name": "Hidden Gems",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Local donation consent receipts and deletion controls.",
+        "remaining": "Verified authenticated consent intake and training lineage."
+      }
+    },
+    {
+      "id": 93,
+      "group": "underdog",
+      "title": "Community radio script generator",
+      "desc": "5-minute Malayalam bulletin script from local notices.",
+      "why": "Community radio runs on volunteers and paper.",
+      "proof": "One station airs script with minor edits, logged.",
+      "size": "M",
+      "impact": 3,
+      "icon": "📻",
+      "status": "planned",
+      "group_name": "Underdog Features",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "KeraCreate prompt staging with real selected engine, no generated claim.",
+        "remaining": "Actual inference, native review and licensed scripts."
+      }
+    },
+    {
+      "id": 94,
+      "group": "underdog",
+      "title": "Fisherfolk sea and weather voice bulletin",
+      "desc": "Wind, wave, warning in coastal dialect, by voice/IVR.",
+      "why": "Text weather apps miss the people at sea.",
+      "proof": "Bulletin matches official warning, dialect rated by fisherfolk.",
+      "size": "M",
+      "impact": 5,
+      "icon": "🌊",
+      "status": "planned",
+      "group_name": "Underdog Features",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "Dated emergency reference; no live maritime bulletin.",
+        "remaining": "Authorized weather/maritime feeds and real voice delivery."
+      }
+    },
+    {
+      "id": 95,
+      "group": "underdog",
+      "title": "Plantation and tapper wage diary",
+      "desc": "Voice daily work, advance, wage due, offline.",
+      "why": "Wage disputes have no record on the worker side.",
+      "proof": "Month reconciled with estate record, differences explained.",
+      "size": "M",
+      "impact": 4,
+      "icon": "🌴",
+      "status": "planned",
+      "group_name": "Underdog Features",
+      "namespace": "execution",
+      "audit": {
+        "status": "partner",
+        "evidence": "No wage diary product.",
+        "remaining": "Opt-in worker records and validated workflows."
+      }
+    },
+    {
+      "id": 96,
+      "group": "underdog",
+      "title": "Blind student exam scribe mode",
+      "desc": "Dictate answer, hear structure, confirm before finalising.",
+      "why": "Scribe dependence limits exam independence.",
+      "proof": "Full mock answer completed screen-off.",
+      "size": "M",
+      "impact": 5,
+      "icon": "🎧",
+      "status": "planned",
+      "group_name": "Underdog Features",
+      "namespace": "execution",
+      "audit": {
+        "status": "safeguard",
+        "evidence": "Elder and typing aids; no exam scribe.",
+        "remaining": "Accessible supervised pilot, exam authority and privacy approval."
+      }
+    },
+    {
+      "id": 97,
+      "group": "underdog",
+      "title": "Deaf relay mode",
+      "desc": "Type Malayalam to voice out, voice in to Malayalam text, face to face.",
+      "why": "Counter conversations exclude deaf users.",
+      "proof": "Shop counter task completed both directions.",
+      "size": "M",
+      "impact": 5,
+      "icon": "💬",
+      "status": "planned",
+      "group_name": "Underdog Features",
+      "namespace": "execution",
+      "audit": {
+        "status": "safeguard",
+        "evidence": "No deaf relay service.",
+        "remaining": "Accessible real ASR/TTS relay and user validation."
+      }
+    },
+    {
+      "id": 98,
+      "group": "underdog",
+      "title": "Elder daily check-in agent",
+      "desc": "Scheduled Malayalam call, simple questions, family alert on no-answer.",
+      "why": "Elders living alone are invisible until crisis.",
+      "proof": "Pilot households, false alert rate published.",
+      "size": "M",
+      "impact": 4,
+      "icon": "☎️",
+      "status": "planned",
+      "group_name": "Underdog Features",
+      "namespace": "execution",
+      "audit": {
+        "status": "safeguard",
+        "evidence": "Elder display and local audio only.",
+        "remaining": "Consented caregiver workflow, real safety escalation and user tests."
+      }
+    },
+    {
+      "id": 99,
+      "group": "underdog",
+      "title": "Migrant worker phrase pack offline",
+      "desc": "Malayalam-Hindi-Bengali workplace, hospital, police phrases with audio.",
+      "why": "Kerala runs on migrant labour with no language bridge.",
+      "proof": "Phrases reviewed by speakers of each language.",
+      "size": "S",
+      "impact": 4,
+      "icon": "🧳",
+      "status": "planned",
+      "group_name": "Underdog Features",
+      "namespace": "execution",
+      "audit": {
+        "status": "partial",
+        "evidence": "Offline beginner vocabulary and local speech; no migrant phrase pack.",
+        "remaining": "Native multilingual review and complete phrase pack."
+      }
+    },
+    {
+      "id": 100,
+      "group": "underdog",
+      "title": "Paper notebook index by voice",
+      "desc": "Photograph notebook pages, ask by voice where a name/amount is.",
+      "why": "Shops and teachers trust paper, need search on top.",
+      "proof": "Find entry in 100-page notebook under 30 seconds.",
+      "size": "M",
+      "impact": 4,
+      "icon": "📔",
+      "status": "planned",
+      "group_name": "Underdog Features",
+      "namespace": "execution",
+      "audit": {
+        "status": "planned",
+        "evidence": "Local typed notebook search, not voice indexing.",
+        "remaining": "Consented ASR and actual paper OCR/voice data."
+      }
+    }
+  ],
+  "source_sha256": "0406f1c0cd84063b019429182fe68acbb28183f9794958a26a86e848dad27537",
+  "registry_notes": {
+    "status": "Original author status and summary retained as supplied, not verified. audit.status is implementation evidence.",
+    "namespace": "Moat IDs 1–50 and JSON execution IDs 51–100. Different titles from product-upgrade.json and wave2.json; retain those documents independently.",
+    "size": "Uploaded size summary counts 50 only; preserved as source metadata, not inferred for all 100."
+  },
+  "moat_proposals_source_sha256": "4d43e1fc8af4926da3aa7026c9e65d006df55e95ad66ad0d617ab26f23d6da92"
+}

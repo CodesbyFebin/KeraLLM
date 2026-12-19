@@ -58,6 +58,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -e .
+      - run: pnpm --filter @kerallm/web test:lab
       - run: python scripts/web_smoke.py
   python:
     runs-on: ubuntu-latest

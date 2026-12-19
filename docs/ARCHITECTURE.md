@@ -34,3 +34,18 @@ running: a production reconciliation/retention service is still required.
 The gateway and the worker share an absolute media mount. Object storage,
 OIDC/NextAuth, advanced distributed rate limiting, VAD/full duplex realtime
 voice, multi-GPU orchestration and high availability are subsequent work.
+
+## KeraLab workspace
+
+The uploaded teal/sand workspace design is adapted as the Next.js `/lab` route.
+The upload's external records action API and simulated Python evaluator are not
+deployed. The existing gateway owns authenticated datasets/notebooks/competitions
+in SQLite or PostgreSQL. Notebook writes use a version precondition; dataset
+deletion detaches notebooks and advances their versions. Browser notebooks load
+private data on explicit action and execute actual Python through a dedicated
+local Pyodide worker with a time limit and stop control. The worker is **not** a
+sandbox for untrusted code; no code is executed on the gateway. Server scoring
+uses a hidden string-label snapshot and a unique account/competition constraint,
+not browser-supplied scores or generated leaderboard rows. Public inputs are
+intentionally shared among authenticated accounts. Isolated multi-tenant compute,
+object storage, invitations and hosted compute quotas require further work.

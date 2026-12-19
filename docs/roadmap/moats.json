@@ -381,10 +381,10 @@
       "id": 42,
       "group": "platform",
       "name": "Closed dataset competitions",
-      "status": "infrastructure-gated",
+      "status": "local-foundation",
       "owner": "KeraLab",
-      "scope": "Private competition execution with restricted data and submitted scores.",
-      "release_gate": "Tenant-separated remote kernels, network/file egress controls, judging and abuse testing; browser worker is not secure isolation."
+      "scope": "Authenticated exact-match contests with explicit publication of non-label inputs, hidden labels, one final submission per account and server-computed scores. No closed-data notebook compute.",
+      "release_gate": "Isolated remote notebook compute on closed datasets, no download policy, reproducibility and independent competition integrity evaluation."
     },
     {
       "id": 43,

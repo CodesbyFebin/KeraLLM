@@ -33,3 +33,33 @@ Requires the installed package or repository on PYTHONPATH. Use a separate
 least-privilege token per client. MCP tools: generate_image, generate_video,
 generate_speech, media_status, list_sessions. The client returns actual gateway
 results and errors, never substituted media.
+
+## KeraLab (authenticated)
+
+The Next.js `/lab` workspace uses the existing same-origin allowlisted gateway proxy
+(`/api/lab/...`); the FastAPI routes below require the configured bearer token.
+Private records are visible only to their owner. Dataset upload requires an
+explicit rights assertion; it is not an independent license or consent check.
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET/POST | /lab/datasets | List own metadata / upload JSON object rows, title, source, license, rights_confirmed |
+| GET/DELETE | /lab/datasets/{uuid} | Read own rows and digest / delete private record and detach notebooks |
+| GET/POST | /lab/notebooks | List own notebooks / create title, cells, optional dataset_id |
+| GET/POST/DELETE | /lab/notebooks/{uuid} | Read, save with version (409 on stale version), delete own notebook |
+| GET/POST | /lab/competitions | List published challenges / explicitly publish non-label input fields, specify dataset_id and label |
+| GET | /lab/competitions/{uuid} | Public-to-authenticated inputs and actual aggregate leaderboard, never secret labels |
+| POST | /lab/competitions/{uuid}/submit | JSON predictions array, display_name, publish_confirmed; one final entry per non-host account |
+| POST | /lab/competitions/{uuid}/close | Host closes submissions |
+| DELETE | /lab/competitions/{uuid} | Host deletes challenge and leaderboard |
+
+Limits: 5 MiB canonical JSON per record, 50,000 dataset rows, 50 code cells with
+50,000 characters each, at most 20 datasets / 100 notebooks / 10 competitions
+per account. Challenges contain 2–1,000 rows with string labels; exact matching
+is case- and whitespace-sensitive; result = correct / total. No hidden provider
+calls. The challenge copies data independently of the source; deleting a private
+dataset does not recall published challenge inputs. Delete the challenge separately.
+An authenticated participant chooses a display name and explicitly consents to
+publishing the score; no individual predictions are stored. The host must check
+all non-label fields for label leakage and publication rights. This is not a
+closed-data competition sandbox or identity certification.
