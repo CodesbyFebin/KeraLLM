@@ -30,6 +30,7 @@ function projectPaths(text){
    .replaceAll('/kerallm-512.png',base+'kerallm-512.png')
    .replace(/href=(["'])\/\1/g,(_,q)=>'href='+q+base+q)
    .replace(/href=(["'])\/lab\1/g,(_,q)=>'href='+q+base+'studio/index.html#lab'+q)
+   .replace(/href=(["'])\/lab#competitions\1/g,(_,q)=>'href='+q+base+'server.html#competitions'+q)
    .replace(/href=(["'])\/cloud\1/g,(_,q)=>'href='+q+base+'server.html#cloud'+q)
    .replace(/href:\s*'\/'/g,"href:'"+base+"'")
    .replace(/href:\s*'\/lab#(datasets|competitions)'/g,(_,section)=>"href:'"+base+"server.html#"+section+"'")

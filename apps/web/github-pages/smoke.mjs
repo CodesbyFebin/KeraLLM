@@ -2,6 +2,7 @@ import {chromium} from '@playwright/test';
 import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {rename} from 'node:fs/promises';
 import {resolve} from 'node:path';
 const root=fileURLToPath(new URL('../.next/pages-preview/',import.meta.url));
@@ -34,7 +35,13 @@ try{
   assert.equal(await page.locator('link[rel="icon"]').getAttribute('href').then(s=>new URL(s,page.url()).href),base+'favicon.svg');
   const icon=await page.evaluate(async url=>{const response=await fetch(url);return {ok:response.ok,body:await response.text()};},base+'favicon.svg');
   assert.ok(icon.ok);
-  assert.match(icon.body,/B8E62E/);
+  const embedded=icon.body.match(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/);
+  assert.ok(embedded,'Favicon must embed the supplied artwork, without a network dependency');
+  assert.equal(createHash('sha256').update(Buffer.from(embedded[1],'base64')).digest('hex'),'709eb8488244a615d7d488d19445a4da7d910c1ea2fb30df202ff662e330eb25');
+  // Decode in the actual browser and inspect the lime mark and teal field.
+  const pixels=await page.evaluate(async url=>{const img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getContext('2d');ctx.drawImage(img,0,0);return [Array.from(ctx.getImageData(150,200,1,1).data),Array.from(ctx.getImageData(60,250,1,1).data)];},base+'favicon.svg');
+  assert.ok(pixels[0][1]>200&&pixels[0][3]===255,'Lime K must render');
+  assert.ok(pixels[1][0]<30&&pixels[1][1]>60&&pixels[1][2]>70&&pixels[1][3]===255,'Teal field must render');
  }
  await assertBrand();
  for(const icon of manifest.icons){
@@ -59,7 +66,17 @@ try{
  await page.locator('#close').click();
  await page.goto(base+'studio/index.html#lab');
  assert.equal(await page.evaluate(()=>crossOriginIsolated),false);
- console.log('PASS: Studio initialized and preview credentials gated');
+ await page.goto(base+'studio/index.html#voice');
+ await page.locator('#voiceSarvamHost #sarvamPanel').waitFor({state:'visible'});
+ await page.locator('#sarvamText').fill('നമസ്കാരം');
+ await page.locator('#sarvamSpeak').click();
+ await page.waitForFunction(()=>document.querySelector('#cw-sarvam-status').textContent.includes('GitHub Pages hosts local tools only.'));
+ assert.equal(await page.locator('#sarvamAudio').isHidden(),true);
+ assert.equal(await page.locator('#sarvamPending').isHidden(),true);
+ await page.goto(base+'studio/index.html#competitions');
+ assert.equal(new URL(await page.locator('#competitionLink').getAttribute('href'),page.url()).href,base+'server.html#competitions');
+ await page.goto(base+'studio/index.html#lab');
+ console.log('PASS: Studio initialized, inline voice gates, competition routing and preview credentials gated');
  await page.locator('#datasetInput').setInputFiles({name:'local.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify([{district:'കൊച്ചി',n:7},{district:'കൊച്ചി',n:35}]))});
  await page.locator('#sqlQuery').fill('SELECT CAST(sum(n) AS INTEGER) AS total FROM dataset');
  await page.locator('#sqlRun').click();

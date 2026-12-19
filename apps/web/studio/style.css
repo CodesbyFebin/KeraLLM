@@ -110,3 +110,13 @@ dialog{border-radius:12px}
 .mic-icon img{width:41px;height:41px}.output-symbol img{width:44px;height:44px}
 
 #welcome .hero img{width:78%;height:78%;object-fit:contain;display:block;margin:auto}
+
+/* Unified Voice workspace: real microphone samples and indeterminate gateway status. */
+.speech-heading{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.speech-heading>div{flex:1 1 210px;min-width:0}.speech-heading h2{margin:0 0 6px}
+#sarvamPanel #sarvamPending{width:100%;height:7px;accent-color:#b8e62e}
+#sarvamWaveform{width:100%;height:84px;background:#04222b;border:1px solid #2a5558;border-radius:9px;margin:8px 0;display:block}
+#sarvamWaveform[hidden],#sarvamPending[hidden]{display:none!important}
+#sarvamAudio{max-width:100%}.unavailable-media{border:1px dashed currentColor;opacity:.85;padding:16px;border-radius:10px}
+.unavailable-model{border-style:dashed}.cpt-target progress{width:100%;accent-color:#b8e62e}
+#moduleNav button[data-view=competitions]::before{background-image:url('/studio/brand/icons/gauge.svg')}

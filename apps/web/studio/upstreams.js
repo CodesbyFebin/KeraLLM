@@ -1,4 +1,5 @@
 import audit from '../../../docs/roadmap/upstream-audit.json';
+import cptProfile from '../../../training/v3/verification/cpt-token-profile.json';
 import corpusProfile from '../../../training/v3/verification/corpus-polars-profile.json';
 import tokenizerComparison from '../../../training/v3/verification/indic-shift-comparison.json';
 const $=id=>document.getElementById(id);
@@ -44,12 +45,16 @@ export function initUpstreams(){
   const a=document.createElement('a');a.href=url;a.download='kerallm-upstream-audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  const stats=corpusProfile.stats;
+ $('cptEvidence').textContent=cptProfile.tokens.toLocaleString('en-US')+' actual BPE tokens · '+cptProfile.documents+' documents · full-document encoding, no special tokens. Tokenizer SHA-256: '+cptProfile.tokenizer_sha256.slice(0,12)+'…';
+ $('cptCoverage').replaceChildren(...cptProfile.targets.map(target=>{
+  const row=document.createElement('div');row.className='cpt-target';const label=text('p',target.tokens.toLocaleString('en-US')+' token target · '+target.coverage_percent.toFixed(3)+'% of target · '+target.corpus_multiple.toFixed(1)+'× the current corpus');const bar=document.createElement('progress');bar.max=target.tokens;bar.value=cptProfile.tokens;bar.setAttribute('aria-label',target.tokens.toLocaleString('en-US')+' token corpus target');row.append(label,bar);return row;
+ }));
  $('profileEvidence').textContent=stats.rows+' documents · '+stats.exact_duplicate_nonempty_rows+' exact duplicate nonempty rows · '+stats.malayalam_block_characters.toLocaleString()+' Malayalam-block characters (actual local Polars scan; not a license review).';
  $('indicShiftRows').replaceChildren(...tokenizerComparison.results.map(r=>{
   const row=document.createElement('tr');row.append(text('th',r.name),text('td',String(r.tokens_per_word)),text('td',r.exact_roundtrips+'/'+tokenizerComparison.sentences));return row;
  }));
  $('artifactReportExport').onclick=()=>{
-  const url=URL.createObjectURL(new Blob([JSON.stringify({corpusProfile,tokenizerComparison},null,2)],{type:'application/json'}));
+  const url=URL.createObjectURL(new Blob([JSON.stringify({corpusProfile,cptProfile,tokenizerComparison},null,2)],{type:'application/json'}));
   const a=document.createElement('a');a.href=url;a.download='kerallm-artifact-preflight.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  };
  render();
