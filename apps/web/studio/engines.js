@@ -1,12 +1,13 @@
 import {events} from '../lib/stream.mjs';
+import {EMBEDDING,verifyModelCache} from './native-models.mjs';
 const models=new Map();
 export const capabilities=()=>({wasm:typeof WebAssembly!=='undefined',webgpu:!!navigator.gpu,chrome:typeof globalThis.LanguageModel?.create==='function',online:navigator.onLine,storage:!!globalThis.indexedDB});
-export async function transformers(){const t=await import('@huggingface/transformers');t.env.allowLocalModels=false;t.env.useBrowserCache=true;t.env.backends.onnx.wasm.numThreads=1;t.env.backends.onnx.wasm.wasmPaths=new URL('./ort/',document.baseURI).href;return t;}
+export async function transformers(){const t=await import('@huggingface/transformers');t.env.allowLocalModels=!navigator.onLine;t.env.useBrowserCache=true;t.env.backends.onnx.wasm.numThreads=1;t.env.backends.onnx.wasm.wasmPaths=new URL('./ort/',document.baseURI).href;return t;}
 async function cached(key,load){if(!models.has(key)){const p=load();models.set(key,p);p.catch(()=>models.delete(key));}return models.get(key);}
 const check=(signal)=>signal.throwIfAborted();
 export async function generate(provider,messages,opts){const {signal,onText,onProgress,token,gguf,gpuModel,cloudSession,maxTokens=128}=opts;check(signal);if(!Number.isInteger(maxTokens)||maxTokens<1||maxTokens>256)throw Error('Invalid output token cap');
  if(provider==='transformers'){
-  const t=await transformers();const pipe=await cached('transformers',()=>t.pipeline('text-generation','onnx-community/SmolLM2-135M-Instruct-ONNX',{device:'wasm',dtype:'q4',progress_callback:p=>onProgress(p.status==='progress'?`Model: ${Math.round(p.progress)}%`:p.status)}));check(signal);
+  const t=await transformers();const pipe=await cached('transformers',()=>t.pipeline('text-generation','onnx-community/SmolLM2-135M-Instruct-ONNX',{device:'wasm',dtype:'q4',local_files_only:!navigator.onLine,progress_callback:p=>onProgress(p.status==='progress'?`Model: ${Math.round(p.progress)}%`:p.status)}));check(signal);
   const stop=new t.InterruptableStoppingCriteria();const abort=()=>stop.interrupt();signal.addEventListener('abort',abort,{once:true});let count=0;const start=performance.now();
   try{await pipe(messages,{max_new_tokens:maxTokens,do_sample:false,stopping_criteria:[stop],streamer:new t.TextStreamer(pipe.tokenizer,{skip_prompt:true,skip_special_tokens:true,callback_function:onText,token_callback_function:ids=>{count+=ids.length;}})});check(signal);return {tokens:count,tokensPerSecond:count/Math.max(.001,(performance.now()-start)/1000)};}finally{signal.removeEventListener('abort',abort);models.delete('transformers');await pipe.dispose();}
  }
@@ -35,10 +36,15 @@ export async function generate(provider,messages,opts){const {signal,onText,onPr
 
 export async function prepareBrowserModel(kind,{gpuModel,onProgress=()=>{},signal}){
  check(signal);
+ if(kind==='translation'){
+  const {translate,releaseTranslation}=await import('./translate.js');
+  try{await translate('Hello.',{signal,progress:p=>onProgress(p.status==='progress'?Math.round(p.progress)+'%':p.status),maxTokens:16});return 'Translation loaded and executed; verify offline after reload.';}finally{await releaseTranslation();}
+ }
  if(kind==='transformers'||kind==='embedding'){
   const t=await transformers();
   const embedding=kind==='embedding';
-  const pipe=await t.pipeline(embedding?'feature-extraction':'text-generation',embedding?'Xenova/multilingual-e5-small':'onnx-community/SmolLM2-135M-Instruct-ONNX',{device:'wasm',dtype:embedding?'q8':'q4',progress_callback:p=>onProgress(p.status==='progress'?Math.round(p.progress)+'%':p.status)});
+  if(embedding)await verifyModelCache(EMBEDDING,p=>onProgress(p.status),signal);
+  const pipe=await t.pipeline(embedding?'feature-extraction':'text-generation',embedding?EMBEDDING.repo:'onnx-community/SmolLM2-135M-Instruct-ONNX',{...(embedding?{revision:EMBEDDING.revision}:{}),device:'wasm',dtype:embedding?'q8':'q4',local_files_only:!navigator.onLine,progress_callback:p=>onProgress(p.status==='progress'?Math.round(p.progress)+'%':p.status)});
   try{check(signal);return 'Loaded successfully; browser cache is best-effort.';}finally{await pipe.dispose();}
  }
  if(kind==='webllm'){

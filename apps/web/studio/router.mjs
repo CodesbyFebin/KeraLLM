@@ -29,3 +29,10 @@ export function conversionInput(prompt) {
   const i = text.lastIndexOf(': ');
   return i >= 0 ? text.slice(i + 2) : text;
 }
+
+// Parse an explicitly supplied source/question pair without using benchmark labels.
+export function suppliedContext(prompt){
+ const match=String(prompt).match(/^\s*(?:context|സന്ദർഭം)\s*:\s*([\s\S]+?)\n\s*(?:question|ചോദ്യം)\s*:\s*([^\n]+)/i);
+ return match?{context:match[1].trim(),question:match[2].trim()}:null;
+}
+export function translationInput(prompt){return String(prompt).replace(/^\s*translate\s+(?:(?:the following|this|from english)\s+)?(?:to|into)\s+malayalam\s*[:—-]?\s*/i,'').trim();}

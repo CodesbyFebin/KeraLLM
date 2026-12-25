@@ -42,6 +42,12 @@ const port = Number(arg('port', '4193'));
 const profile = arg('profile', '/tmp/kerallm-bench-profile');
 if (!ggufPath) throw Error('--gguf <path> is required');
 
+const hasher=crypto.createHash('sha256');
+for await(const chunk of fs.createReadStream(ggufPath))hasher.update(chunk);
+const fileSha=hasher.digest('hex');
+if(sha256&&sha256!==fileSha)throw Error('Benchmark model digest mismatch');
+const fileSize = (await fsp.stat(ggufPath)).size;
+
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.zip': 'application/zip', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml'};
 // Map URL paths to files once at startup; request input is only a lookup key and
 // never becomes part of a filesystem path.
@@ -80,6 +86,8 @@ const context = await chromium.launchPersistentContext(profile, {
   executablePath: process.env.CHROMIUM_PATH || undefined,
   headless: true,
   args: ['--no-sandbox'],
+  ...(process.env.KERALLM_BROWSER_PROXY?{proxy:{server:process.env.KERALLM_BROWSER_PROXY,bypass:'localhost,127.0.0.1'}}:{}),
+  ...(process.env.KERALLM_BROWSER_HOME?{env:{...process.env,HOME:process.env.KERALLM_BROWSER_HOME}}:{})
 });
 const page = await context.newPage();
 page.setDefaultTimeout(30000);
@@ -88,13 +96,22 @@ await page.locator('#settings').click();
 await page.locator('#downloads').check();
 await page.locator('#gguf').setInputFiles(ggufPath);
 await page.locator('#close').click();
-await page.locator('#provider').selectOption('wllama');
+const nativeRouted=args.includes('--native-route');
+await page.locator('#provider').selectOption(nativeRouted?'auto':'wllama');
+if(nativeRouted){
+  // Warm the real translation path on an unrelated sentence before the scored
+  // cases; do not use or inspect reference answers for routing or preparation.
+  await page.locator('#prompt').fill('Translate to Malayalam: A bird flies.');
+  await page.locator('#send').click();
+  await page.waitForFunction(()=>document.querySelector('#notice').textContent.startsWith('Completed · keratranslate')||(!document.querySelector('#send').disabled&&!document.querySelector('#notice').textContent.startsWith('Preparing')),null,{timeout:300000});
+  await page.waitForFunction(()=>!document.querySelector('#send').disabled,null,{timeout:300000});
+  if(!(await page.locator('#notice').textContent()).startsWith('Completed · keratranslate'))
+    console.warn('Translation preparation failed:',await page.locator('#notice').textContent());
+}
 
 const results = [];
 let offline = false;
 const started = new Date().toISOString();
-const fileSha = sha256 || crypto.createHash('sha256').update(await fsp.readFile(ggufPath)).digest('hex');
-const fileSize = (await fsp.stat(ggufPath)).size;
 function buildSummary() {
   const byCategory = {};
   for (const r of results) {
@@ -106,7 +123,7 @@ function buildSummary() {
   return {
     model: modelName, revision, sha256: fileSha, sizeBytes: fileSize,
     startedAt: started, updatedAt: new Date().toISOString(),
-    offlineAfterFirstCase: offline, routed: routed, chromium: 'playwright persistent profile',
+    offlineAfterFirstCase: offline, routed: routed||nativeRouted, nativeRouted, scorer:'v1', chromium: 'playwright persistent profile',
     total: results.length, passed, accuracy: results.length ? Number((passed / results.length).toFixed(3)) : 0,
     byCategory, results,
   };
@@ -114,7 +131,7 @@ function buildSummary() {
 const routed = args.includes('--route');
 for (const [index, item] of selected.entries()) {
   if (index === 1 && !offline) { await context.setOffline(true); offline = true; }
-  const decision = routed ? route(item.prompt) : {engine: 'model'};
+  const decision = routed&&!nativeRouted ? route(item.prompt) : {engine: 'model'};
   if (decision.engine === 'keramanglish') {
     const output = transliterate(conversionInput(item.prompt));
     const passed = score(output, item.check);
@@ -131,17 +148,23 @@ for (const [index, item] of selected.entries()) {
     await page.locator('#send').click();
     await page.waitForFunction(() => {
       const t = document.querySelector('#notice')?.textContent || '';
-      return /^Completed · wllama/.test(t) || /Failed|Stopped|Error|error|HTTP|unavailable/i.test(t);
+      return !document.querySelector('#send').disabled && !/^Preparing /.test(t);
     }, null, {timeout: 180000});
     notice = (await page.locator('#notice').textContent()) || '';
+    if(!notice.startsWith('Completed ·'))throw Error(notice||'Generation ended without completion');
     response = ((await page.locator('.assistant').last().textContent()) || '').trim();
     await page.waitForFunction(() => document.querySelector('#send') && !document.querySelector('#send').disabled, null, {timeout: 30000}).catch(() => {});
-  } catch (e) { error = String(e.message || e).slice(0, 200); }
+  } catch (e) { error = String(e.message || e).slice(0, 200);
+    if(await page.locator('#stop').isEnabled().catch(()=>false)){
+      await page.locator('#stop').click().catch(()=>{});
+      await page.waitForFunction(()=>!document.querySelector('#send').disabled,null,{timeout:30000}).catch(()=>{});
+    }
+  }
   const ms = Date.now() - t0;
   const tokens = Number((notice.match(/(\d+) tokens/) || [])[1] || 0);
   const tps = Number((notice.match(/([\d.]+) tok\/s/) || [])[1] || 0);
   const passed = !error && score(response, item.check);
-  results.push({id: item.id, category: item.category, prompt: item.prompt, response, source: 'model', passed, ms, tokens, tps, offline, error: error || undefined});
+  results.push({id: item.id, category: item.category, prompt: item.prompt, response, source: notice.match(/^Completed · ([^·]+)/)?.[1]?.trim()||'model', passed, ms, tokens, tps, offline, error: error || undefined});
   // Persist after every case so a long run is never lost.
   await fsp.writeFile(outPath, JSON.stringify(buildSummary(), null, 2));
   console.log(`CASE ${index + 1}/${selected.length} ${item.id} ${passed ? 'PASS' : 'FAIL'} ${ms}ms ${tokens}tok ${tps}tok/s`);

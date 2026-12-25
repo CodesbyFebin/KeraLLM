@@ -65,29 +65,28 @@ def cleanup_orphans(db, now=None, max_age=None):
     if not root.exists():
         return 0
     cutoff = (now or time.time()) - (ORPHAN_SECONDS if max_age is None else max_age)
-    with db.connection() as c:
-        referenced = {
-            str(Path(row["path"]).resolve())
-            for row in db.run(c, "SELECT path FROM media WHERE path IS NOT NULL").fetchall()
-        }
-        active = {
-            row["lease"]
-            for row in db.run(
-                c, "SELECT lease FROM media WHERE state IN ('queued','running') AND lease IS NOT NULL"
-            ).fetchall()
-        }
     removed = 0
     for f in root.iterdir():
-        if not f.is_file() or not ATTEMPT_FILE.match(f.name):
+        if f.is_symlink() or not ATTEMPT_FILE.fullmatch(f.name):
             continue
-        if str(f.resolve()) in referenced:
-            continue
-        if any(f".{lease}." in f.name for lease in active):
-            continue
-        if f.stat().st_mtime >= cutoff:
-            continue
-        f.unlink(missing_ok=True)
-        removed += 1
+        try:
+            if not f.is_file() or f.stat().st_mtime >= cutoff:
+                continue
+            token = f.name.split(".")[1]
+            # A single statement sees either the active attempt or its completed
+            # path. Two SELECTs at READ COMMITTED can miss an intervening commit.
+            with db.connection() as c:
+                protected = db.run(
+                    c,
+                    "SELECT id FROM media WHERE path=? OR (lease=? AND state IN ('queued','running')) LIMIT 1",
+                    (str(f.resolve()), token),
+                ).fetchone()
+            if protected:
+                continue
+            f.unlink()
+            removed += 1
+        except FileNotFoundError:
+            continue  # another cleanup/deletion won
     return removed
 
 
@@ -105,31 +104,33 @@ def generate(mid: str, prompt: str):
     from uuid import UUID
 
     UUID(mid)
-    db = Store()
-    db.init()
-    expire_stale(db)
-    token = uuid4().hex
-    if not db.claim_media(mid, token):
-        raise RuntimeError("Video job is not claimable (already leased or finished)")
-    path = storage_path(mid, f".{token}.mp4")
-    partial = storage_path(mid, f".{token}.partial.mp4")
-    stop = threading.Event()
-    threading.Thread(target=_heartbeat_loop, args=(mid, token, db, stop), daemon=True).start()
-    try:
-        from diffusers.utils import export_to_video
+    with Store() as db:
+        db.init()
+        expire_stale(db)
+        token = uuid4().hex
+        if not db.claim_media(mid, token):
+            raise RuntimeError("Video job is not claimable (already leased or finished)")
+        path = storage_path(mid, f".{token}.mp4")
+        partial = storage_path(mid, f".{token}.partial.mp4")
+        stop = threading.Event()
+        heartbeat = threading.Thread(target=_heartbeat_loop, args=(mid, token, db, stop), daemon=True)
+        heartbeat.start()
+        try:
+            from diffusers.utils import export_to_video
 
-        pipe = _pipeline()
-        frames = pipe(prompt=prompt, height=480, width=832, num_frames=49, num_inference_steps=30).frames[0]
-        export_to_video(frames, str(partial), fps=16)
-        partial.replace(path)
-        if not db.complete_media(mid, str(path), token):
+            pipe = _pipeline()
+            frames = pipe(prompt=prompt, height=480, width=832, num_frames=49, num_inference_steps=30).frames[0]
+            export_to_video(frames, str(partial), fps=16)
+            partial.replace(path)
+            if not db.complete_media(mid, str(path), token):
+                path.unlink(missing_ok=True)
+                raise RuntimeError("Video lease lost: job was expired or reassigned")
+            return {"id": mid}
+        except BaseException:
+            partial.unlink(missing_ok=True)
             path.unlink(missing_ok=True)
-            raise RuntimeError("Video lease lost: job was expired or reassigned")
-        return {"id": mid}
-    except BaseException:
-        partial.unlink(missing_ok=True)
-        path.unlink(missing_ok=True)
-        db.fail_media(mid, token)
-        raise
-    finally:
-        stop.set()
+            db.fail_media(mid, token)
+            raise
+        finally:
+            stop.set()
+            heartbeat.join()

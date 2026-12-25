@@ -45,7 +45,10 @@ def create_app(store=None):
         init_community(db)
         validate_auth_config()
         setup_tracing(app)
-        yield
+        try:
+            yield
+        finally:
+            await run_in_threadpool(db.close)
 
     app = FastAPI(title="KeraLLM", version="4.0.0", lifespan=lifespan)
 
@@ -146,11 +149,10 @@ def create_app(store=None):
 
     @app.delete("/sessions/{sid}")
     def delete(sid: UUID, user=Depends(owner)):
-        media = db.media_for_session(user, str(sid))
-        if not db.delete(user, str(sid)):
+        media = db.delete_session_media(user, str(sid))
+        if media is None:
             raise HTTPException(404, "Session not found")
         for row in media:
-            db.delete_media(user, row["id"])
             if row["path"]:
                 Path(row["path"]).unlink(missing_ok=True)
         return {"deleted": True, "media_deleted": len(media)}

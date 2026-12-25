@@ -4,6 +4,7 @@ import json
 import os
 import sqlite3
 import time
+import threading
 from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
@@ -19,23 +20,38 @@ class Store:
         if not self.postgres and not self.url.startswith("sqlite:///"):
             raise ValueError("DATABASE_URL must be sqlite:/// or postgresql://")
         self.pool = None
+        self._pool_lock = threading.Lock()
         if not self.postgres:
             self.path = Path(self.url[len("sqlite:///") :])
             self.path.parent.mkdir(parents=True, exist_ok=True)
 
     def _postgres_pool(self):
-        if self.pool is None:
-            from psycopg.rows import dict_row
-            from psycopg_pool import ConnectionPool
+        with self._pool_lock:
+            if self.pool is None:
+                from psycopg.rows import dict_row
+                from psycopg_pool import ConnectionPool
 
-            self.pool = ConnectionPool(
-                self.url,
-                min_size=1,
-                max_size=int(os.getenv("DB_POOL_MAX", "10")),
-                kwargs={"row_factory": dict_row},
-                open=True,
-            )
+                self.pool = ConnectionPool(
+                    self.url,
+                    min_size=1,
+                    max_size=int(os.getenv("DB_POOL_MAX", "10")),
+                    kwargs={"row_factory": dict_row},
+                    open=True,
+                )
         return self.pool
+
+    def close(self):
+        """Release pooled server connections on application/worker shutdown."""
+        with self._pool_lock:
+            if self.pool is not None:
+                self.pool.close()
+                self.pool = None
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
 
     @contextmanager
     def connection(self):
@@ -105,6 +121,18 @@ class Store:
         with self.connection() as c:
             return self.run(c, "DELETE FROM sessions WHERE owner=? AND id=?", (owner, sid)).rowcount > 0
 
+    def delete_session_media(self, owner, sid):
+        """Serialize media creation and session deletion; return latest paths."""
+        with self.connection() as c:
+            if not self.postgres:
+                self.run(c, "BEGIN IMMEDIATE")
+            lock = " FOR UPDATE" if self.postgres else ""
+            if not self.run(c, "SELECT id FROM sessions WHERE owner=? AND id=?" + lock, (owner, sid)).fetchone():
+                return None
+            rows = self.run(c, "DELETE FROM media WHERE owner=? AND session_id=? RETURNING *", (owner, sid)).fetchall()
+            self.run(c, "DELETE FROM sessions WHERE owner=? AND id=?", (owner, sid))
+            return rows
+
     def add_exchange(self, owner, sid, prompt, answer, events=None):
         with self.connection() as c:
             if not self.run(c, "SELECT id FROM sessions WHERE owner=? AND id=?", (owner, sid)).fetchone():
@@ -143,6 +171,12 @@ class Store:
     def new_media(self, owner, kind, session_id=None):
         mid = str(uuid4())
         with self.connection() as c:
+            if session_id is not None:
+                if not self.postgres:
+                    self.run(c, "BEGIN IMMEDIATE")
+                lock = " FOR UPDATE" if self.postgres else ""
+                if not self.run(c, "SELECT id FROM sessions WHERE owner=? AND id=?" + lock, (owner, session_id)).fetchone():
+                    raise KeyError(session_id)
             self.run(
                 c,
                 "INSERT INTO media (id, owner, kind, state, path, created, session_id) VALUES (?,?,?,?,?,?,?)",
@@ -157,16 +191,11 @@ class Store:
     def delete_media(self, owner, mid):
         """Delete one media row; only the caller whose DELETE removed it wins."""
         with self.connection() as c:
-            row = self.run(c, "SELECT * FROM media WHERE owner=? AND id=?", (owner, mid)).fetchone()
-            if row is None:
-                return None
-            if self.run(c, "DELETE FROM media WHERE owner=? AND id=?", (owner, mid)).rowcount == 0:
-                return None
-            return row
+            return self.run(c, "DELETE FROM media WHERE owner=? AND id=? RETURNING *", (owner, mid)).fetchone()
 
     def set_media(self, mid, state, path=None):
         with self.connection() as c:
-            self.run(c, "UPDATE media SET state=?,path=? WHERE id=?", (state, path, mid))
+            return self.run(c, "UPDATE media SET state=?,path=? WHERE id=?", (state, path, mid)).rowcount > 0
 
     def claim_media(self, mid, token, when=None):
         """Take a unique lease token on a queued (or retried) job."""

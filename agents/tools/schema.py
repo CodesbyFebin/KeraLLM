@@ -1,4 +1,6 @@
 import os
+from pathlib import Path
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field, ConfigDict
 from agents.config import provider
 from agents.providers import media_bytes, save_bytes, search, require
@@ -49,7 +51,7 @@ async def dispatch(store, owner, name, args, session_id=None):
     if name == "generate_video":
         from agents.video import enqueue
 
-        return enqueue(store, owner, prompt, session_id)
+        return await run_in_threadpool(enqueue, store, owner, prompt, session_id)
     kind = {
         "generate_image": ("FLUX", "/images/generations", ".png", "image"),
         "generate_speech": ("TTS", "/audio/speech", ".wav", "audio"),
@@ -58,7 +60,7 @@ async def dispatch(store, owner, name, args, session_id=None):
         raise ValueError("Unknown tool")
     provider_name, endpoint, suffix, media_kind = kind
     require(provider_name)
-    mid = store.new_media(owner, media_kind, session_id)
+    mid = await run_in_threadpool(store.new_media, owner, media_kind, session_id)
     try:
         data = await media_bytes(
             provider_name,
@@ -67,8 +69,11 @@ async def dispatch(store, owner, name, args, session_id=None):
             if media_kind == "image"
             else {"input": prompt, "response_format": "wav", "voice": os.getenv("TTS_VOICE", "default")},
         )
-        store.set_media(mid, "completed", save_bytes(mid, suffix, data))
+        path = await run_in_threadpool(save_bytes, mid, suffix, data)
+        if not await run_in_threadpool(store.set_media, mid, "completed", path):
+            await run_in_threadpool(Path(path).unlink, missing_ok=True)
+            raise RuntimeError("Media was deleted before publication")
         return {"id": mid, "kind": media_kind, "state": "completed", "url": f"/api/media/{mid}/content"}
     except Exception:
-        store.set_media(mid, "failed")
+        await run_in_threadpool(store.set_media, mid, "failed")
         raise

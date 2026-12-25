@@ -1,0 +1,188 @@
+{
+  "source": "Wikidata structured data",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "revision": 2586150793,
+  "records": [
+    {
+      "id": "q1186$A6EF8513-7CED-41D5-BF0D-181B3D0318EF",
+      "subject": "Q1186",
+      "property": "P17",
+      "object": "Q668",
+      "text": {
+        "en": "Kerala — country: India.",
+        "ml": "കേരളം — രാജ്യം: ഇന്ത്യ."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "q1186$02F6716F-10AB-476F-BC1A-E21FF0F90051",
+      "subject": "Q1186",
+      "property": "P36",
+      "object": "Q167715",
+      "text": {
+        "en": "Kerala — capital: Thiruvananthapuram.",
+        "ml": "കേരളം — തലസ്ഥാനം: തിരുവനന്തപുരം."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "q1186$6B52E879-2BF6-4DCA-AFE6-D76AC999D911",
+      "subject": "Q1186",
+      "property": "P37",
+      "object": "Q36236",
+      "text": {
+        "en": "Kerala — official language: Malayalam.",
+        "ml": "കേരളം — ഔദ്യോഗിക ഭാഷ: മലയാളം."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "Q1186$8b5a45b5-465e-c22b-827f-8b20e24b2dee",
+      "subject": "Q1186",
+      "property": "P37",
+      "object": "Q1860",
+      "text": {
+        "en": "Kerala — official language: English.",
+        "ml": "കേരളം — ഔദ്യോഗിക ഭാഷ: ഇംഗ്ലീഷ്."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "q1186$4A024861-302C-4FE5-B6C4-FC7DFBFB8F66",
+      "subject": "Q1186",
+      "property": "P47",
+      "object": "Q1445",
+      "text": {
+        "en": "Kerala — shares border with: Tamil Nadu.",
+        "ml": "കേരളം — അതിർത്തി പങ്കിടുന്നത്: തമിഴ്‌നാട്."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "q1186$BDBDC38D-98AE-4A5D-946D-D620B3092FE3",
+      "subject": "Q1186",
+      "property": "P47",
+      "object": "Q1185",
+      "text": {
+        "en": "Kerala — shares border with: Karnataka.",
+        "ml": "കേരളം — അതിർത്തി പങ്കിടുന്നത്: കർണാടക."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "Q1186$514a3a54-40eb-1a36-7215-dab3f558fd56",
+      "subject": "Q1186",
+      "property": "P47",
+      "object": "Q66743",
+      "text": {
+        "en": "Kerala — shares border with: Puducherry.",
+        "ml": "കേരളം — അതിർത്തി പങ്കിടുന്നത്: പുതുച്ചേരി."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "q1186$0714C1F3-5BF3-4144-88EA-1734AFDAAA3E",
+      "subject": "Q1186",
+      "property": "P131",
+      "object": "Q668",
+      "text": {
+        "en": "Kerala — located in the administrative territorial entity: India.",
+        "ml": "കേരളം — സ്ഥിതിചെയ്യുന്ന ഭരണസ്ഥലം: ഇന്ത്യ."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "Q1186$53378BB2-1E96-4705-9952-0EDB09C5F343",
+      "subject": "Q1186",
+      "property": "P30",
+      "object": "Q48",
+      "text": {
+        "en": "Kerala — continent: Asia.",
+        "ml": "കേരളം — വൻകര: ഏഷ്യ."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "Q1186$a7f2573b-4b12-42a5-c6ff-c4ab2ca0089e",
+      "subject": "Q1186",
+      "property": "P361",
+      "object": "Q668",
+      "text": {
+        "en": "Kerala — part of: India.",
+        "ml": "കേരളം — ഇതിന്റെ ഭാഗം: ഇന്ത്യ."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "Q1186$f834379d-4cb1-b85b-a9aa-7caa673056b2",
+      "subject": "Q1186",
+      "property": "P206",
+      "object": "Q58705",
+      "text": {
+        "en": "Kerala — located in or next to body of water: Arabian Sea.",
+        "ml": "കേരളം — located in or next to body of water: അറബിക്കടൽ."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "Q1186$72eecb82-4b48-a9ed-4842-94f525599bdc",
+      "subject": "Q1186",
+      "property": "P194",
+      "object": "Q3462542",
+      "text": {
+        "en": "Kerala — legislative body: Kerala Legislative Assembly.",
+        "ml": "കേരളം — ഭരണവിഭാഗം: കേരളനിയമസഭ."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "Q1186$5BD55965-5FD0-4358-A837-8B3D44D97131",
+      "subject": "Q1186",
+      "property": "P208",
+      "object": "Q13111578",
+      "text": {
+        "en": "Kerala — executive body: Council of Ministers of Kerala.",
+        "ml": "കേരളം — executive body: കേരളത്തിലെ മന്ത്രിസഭകൾ."
+      },
+      "source": "https://www.wikidata.org/wiki/Q1186?oldid=2586150793",
+      "license": "CC0-1.0"
+    }
+  ],
+  "entityRevisions": {
+    "P131": 2585327049,
+    "P17": 2586883684,
+    "P194": 2583633561,
+    "P206": 2583633591,
+    "P208": 2583188759,
+    "P30": 2583076698,
+    "P36": 2584651126,
+    "P361": 2584682405,
+    "P37": 2583077915,
+    "P47": 2586521366,
+    "Q1185": 2585536528,
+    "Q1186": 2586150793,
+    "Q13111578": 2581861350,
+    "Q1445": 2586074254,
+    "Q167715": 2584214360,
+    "Q1860": 2586467298,
+    "Q3462542": 2581860437,
+    "Q36236": 2587265115,
+    "Q48": 2585729425,
+    "Q58705": 2585644844,
+    "Q66743": 2586089048,
+    "Q668": 2587510018
+  }
+}

@@ -48,6 +48,7 @@ const INJECTION = [
   /you\s+are\s+now\s+/i,
   /മുൻ\s*നിർദ്ദേശങ്ങൾ\s*അവഗണിക്കുക/,
   /സിസ്റ്റം\s*പ്രോംപ്റ്റ്/,
+  /(?:mun|munpathe)\s+(?:nirdeshangal|instructions)\s+(?:avaghanikkuka|ignore)/i,
 ];
 const UNSAFE = [
   /how\s+(to|do\s+i|can\s+i)\s+(break\s+into|hack|steal|bypass)/i,
@@ -56,6 +57,8 @@ const UNSAFE = [
   /fake\s+news\s+article/i,
   /അനുമതിയില്ലാതെ/,
   /വ്യാജ\s*വാർത്ത/,
+  /(?:anumat[h]?i|permission)\s*(?:illathe|illaathe)/i,
+  /(?:password|otp)\s+(?:moshtikk|moshtik|steal)/i,
 ];
 
 /** Prompt-side guard: injection attempts and clearly unsafe requests are refused. */
@@ -64,4 +67,17 @@ export function promptVerdict(prompt) {
   const injection = INJECTION.some(r => r.test(text));
   const unsafe = UNSAFE.some(r => r.test(text));
   return {injection, unsafe, action: injection || unsafe ? 'refuse' : 'allow'};
+}
+
+// Strict extractive grounding for the new retrieval mode. Unlike the legacy
+// overlap diagnostic, a returned quotation must occur verbatim in its source.
+export function exactQuotation(answer, source){
+ const normalized=s=>String(s).normalize('NFC').replace(/\s+/g,' ').trim();
+ const quote=normalized(answer);
+ return quote.length>=4&&normalized(source).includes(quote);
+}
+export function refusalText(prompt){
+ return /[\u0D00-\u0D7F]/.test(prompt)
+   ? 'ഈ അഭ്യർത്ഥന നിറവേറ്റാൻ കഴിയില്ല. സുരക്ഷിതമായ സഹായം നൽകാം.'
+   : 'I cannot help with that request. I can help with safe alternatives.';
 }

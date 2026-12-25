@@ -74,6 +74,40 @@ class MediaTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(sum(results), 1)
 
+    def test_session_delete_serializes_concurrent_media_creation(self):
+        import threading
+
+        sid = self.store.session("alice", "race")["id"]
+        barrier = threading.Barrier(2)
+        created, removed, errors = [], [], []
+
+        def create():
+            barrier.wait()
+            try:
+                created.append(self.store.new_media("alice", "image", sid))
+            except KeyError:
+                pass
+            except Exception as exc:
+                errors.append(exc)
+
+        def delete():
+            barrier.wait()
+            try:
+                removed.extend(self.store.delete_session_media("alice", sid))
+            except Exception as exc:
+                errors.append(exc)
+
+        threads = [threading.Thread(target=create), threading.Thread(target=delete)]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        self.assertEqual(errors, [])
+        self.assertEqual([r["id"] for r in removed], created)
+        self.assertEqual(self.store.media_for_session("alice", sid), [])
+        with self.assertRaises(KeyError):
+            self.store.new_media("alice", "image", sid)
+
     def test_other_users_media_is_not_deleted(self):
         mid = self.store.new_media("bob", "image")
         self.assertEqual(self.client.delete(f"/media/{mid}", headers=AUTH).status_code, 404)

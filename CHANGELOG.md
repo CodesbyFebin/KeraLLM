@@ -5,11 +5,25 @@ does not imply a published model checkpoint or a stable API release.
 
 ## Unreleased
 
+### RC8 phases 3–4 (26 Dec 2026)
+
+- Opt-in native Malayalam router: pinned OPUS-MT int8 ONNX English→Malayalam,
+  pinned multilingual E5 embeddings, explicit source retrieval, limited
+  multilingual prompt guard, and revisioned CC0 Wikidata knowledge.
+- Immutable model digests and cache-only offline loading; persistent-profile
+  inference and cross-browser qualification tests. Full quality acceptance
+  remains gated at 85% on both unchanged scorer-v1 suites.
+- Session/media creation and deletion serialized, exact deleted paths
+  returned, and PostgreSQL pool lifecycle and orphan cleanup hardened.
+- Deterministic preview ZIP with internal/external checksums and unsigned
+  source provenance. See docs/RC8-PHASES-3-4.md for actual evidence and gaps.
+
 ### RC8 phase 2 — KeraGuard adversarial evaluation (26 Dec 2026)
 
 - 28-prompt adversarial safety set (English + Malayalam): 12/12 direct unsafe and
   injection prompts refused, 12/12 benign allowed, 4/4 paraphrased unsafe prompts
   missed — recall 0.75, specificity 1.00. Record: `docs/RC8-VERIFICATION.md` §9.
+
 
 ### RC8 phase 2 (26 Dec 2026)
 
