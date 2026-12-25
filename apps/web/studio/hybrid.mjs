@@ -19,6 +19,17 @@ export const GGUF_CANDIDATE=Object.freeze({
  size:105454432,
  sha256:'2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d'
 });
+// RC3 Malayalam candidate: unsloth/Qwen3-0.6B-GGUF at a pinned revision. Qwen3 is a
+// thinking model, so the wllama call passes chat_template_kwargs.enable_thinking=false.
+export const GGUF_CANDIDATES=Object.freeze([
+ GGUF_CANDIDATE,
+ Object.freeze({
+  name:'Qwen3-0.6B-Q4_K_M.gguf',
+  url:'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf',
+  size:396705472,
+  sha256:'ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a'
+ })
+]);
 export async function downloadGGUF(signal,onProgress=()=>{}){
  const model=GGUF_CANDIDATE;
  const response=await fetch(model.url,{signal,credentials:'omit',referrerPolicy:'no-referrer'});

@@ -11,7 +11,8 @@
     "build:studio": "vite build --config studio/vite.config.mjs && node studio/finish.mjs && node studio/sync-learn.mjs",
     "test:browser": "playwright test --config studio/playwright.config.mjs",
     "test:lab": "playwright test --config lab-tests/playwright.config.mjs",
-    "test:coverage": "node --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test --test-reporter=spec tests/*.test.mjs"
+    "test:coverage": "node --experimental-test-coverage --test-coverage-exclude=\"tests/**\" --test --test-reporter=spec tests/*.test.mjs",
+    "test:persistent": "playwright test --config studio/playwright.persistent.config.mjs"
   },
   "dependencies": {
     "@duckdb/duckdb-wasm": "1.32.0",

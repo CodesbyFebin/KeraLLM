@@ -18,7 +18,7 @@ export async function generate(provider,messages,opts){const {signal,onText,onPr
  if(provider==='wllama'){
   if(!gguf)throw Error('Select a GGUF file in settings first');for(const key of models.keys()){if(typeof key!=='string'&&key!==gguf)await releaseGGUF(key);}const {Wllama}=await import('@wllama/wllama');const {default:wasm}=await import('@wllama/wllama/esm/wasm/wllama.wasm?url');
   const engine=await cached(gguf,async()=>{const e=new Wllama({default:wasm});try{await e.loadModel([gguf],{n_threads:1,n_ctx:2048});return e;}catch(err){await e.exit();throw err;}});check(signal);
-  const stream=await engine.createChatCompletion({messages,max_tokens:maxTokens,stream:true,abortSignal:signal});for await(const part of stream){check(signal);onText(part.choices[0]?.delta?.content||'');}return {};
+  const stream=await engine.createChatCompletion({messages,max_tokens:maxTokens,stream:true,abortSignal:signal,chat_template_kwargs:{enable_thinking:false}});for await(const part of stream){check(signal);onText(part.choices[0]?.delta?.content||'');}return {};
  }
  if(provider==='chrome'){
   const api=globalThis.LanguageModel;if(!api)throw Error('Chrome Prompt API unavailable');const availability=await api.availability();if(availability==='unavailable')throw Error('Native model unavailable');
