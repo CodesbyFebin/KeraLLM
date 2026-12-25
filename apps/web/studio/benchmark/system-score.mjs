@@ -8,14 +8,18 @@ import {route, conversionInput} from '../router.mjs';
 import {score} from './score.mjs';
 
 const [casesFile, resultsFile] = process.argv.slice(2);
+const trArg = process.argv.indexOf('--translate');
+const translateMap = new Map();
+if (trArg >= 0) { const tr = JSON.parse(await fs.readFile(process.argv[trArg + 1], 'utf8')); for (const r of tr.results) translateMap.set(r.source, r.output); }
 const outArg = process.argv.indexOf('--out');
 const cases = (await fs.readFile(casesFile, 'utf8')).split('\n').filter(Boolean).map(l => JSON.parse(l));
 const model = JSON.parse(await fs.readFile(resultsFile, 'utf8'));
 const byPrompt = new Map(model.results.map(r => [r.prompt, r]));
 const results = cases.map(c => {
-  const decision = route(c.prompt);
+  const decision = route(c.prompt, {translate: translateMap.size > 0});
   let output, source;
   if (decision.engine === 'keramanglish') { output = transliterate(conversionInput(c.prompt)); source = 'keramanglish'; }
+  else if (decision.engine === 'keratranslate') { output = translateMap.get(c.prompt.split(': ').slice(1).join(': ')) ?? ''; source = 'keratranslate'; }
   else { const r = byPrompt.get(c.prompt); output = r?.response ?? ''; source = 'model'; }
   return {id: c.id, category: c.category, source, output, passed: score(output, c.check)};
 });

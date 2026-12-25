@@ -17,6 +17,12 @@ test('routing is hardware-aware for model tasks', () => {
   assert.equal(route('ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan innu poyi.', {webgpu: true}).engine, 'keramanglish');
 });
 
+test('a dedicated translation engine takes translate prompts when available', () => {
+  assert.deepEqual(route('Translate to Malayalam: Hello', {translate: true}), {task: 'translate', engine: 'keratranslate', dedicated: true});
+  assert.equal(route('Translate to Malayalam: Hello', {translate: true, webgpu: true}).engine, 'keratranslate');
+  assert.equal(route('Hello', {translate: true}).engine, 'transformers');
+});
+
 test('conversionInput extracts the sentence after the instruction', () => {
   assert.equal(conversionInput('ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan innu poyi.'), 'Njan innu poyi.');
 });

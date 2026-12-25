@@ -69,6 +69,12 @@ does not imply a published model checkpoint or a stable API release.
   task/hardware routing (`studio/router.mjs`, system-level score 49.0% vs
   37.5% model-only), and an 80-case held-out benchmark
   (`malayalam-heldout-80.jsonl`) run with Qwen3-0.6B (docs/RC4-VERIFICATION.md).
+- **RC5 grounded intelligence:** KeraTranslate — opus-mt-en-ml int8 ONNX engine
+  (`benchmark/eval-keratranslate.py`), 15/20 (75%) on the benchmark translation
+  cases and 8/10 (80%) held-out vs 0% for Qwen3; router sends translation to it
+  (`route(prompt, {translate: true})`); composite rises to 113/200 (56.5%) and
+  48/80 (60.0%). KeraRAG live embeddings test timed out in the sandbox
+  (docs/RC5-VERIFICATION.md).
 
 ## Earlier work
 

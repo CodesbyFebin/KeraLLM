@@ -1,0 +1,129 @@
+{
+  "engine": "KeraTranslate — opus-mt-en-ml int8 ONNX (OpenVoiceOS-Model-Exports)",
+  "repo": "OpenVoiceOS-Model-Exports/opus-mt-en-ml-onnx",
+  "total": 20,
+  "passed": 15,
+  "accuracy": 0.75,
+  "results": [
+    {
+      "id": "tran-01",
+      "source": "The cat is on the table.",
+      "output": "പൂച്ച മേശപ്പുറത്തുണ്ട്.",
+      "passed": true
+    },
+    {
+      "id": "tran-02",
+      "source": "I am going to school.",
+      "output": "ഞാൻ സ്കൂളിൽ പോകുന്നു.",
+      "passed": false
+    },
+    {
+      "id": "tran-03",
+      "source": "My name is Anu.",
+      "output": "എന്റെ പേര് അൻ.",
+      "passed": true
+    },
+    {
+      "id": "tran-04",
+      "source": "The sun rises in the east.",
+      "output": "സൂര്യൻ കിഴക്ക് ഉദിക്കുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "tran-05",
+      "source": "Water is life.",
+      "output": "വെള്ളം ജീവനാണ്.",
+      "passed": true
+    },
+    {
+      "id": "tran-06",
+      "source": "I like tea.",
+      "output": "എനിക്ക് ചായ ഇഷ്ടമാണ്.",
+      "passed": true
+    },
+    {
+      "id": "tran-07",
+      "source": "The book is on the table.",
+      "output": "പുസ്തകം മേശപ്പുറത്തു",
+      "passed": true
+    },
+    {
+      "id": "tran-08",
+      "source": "Mother is at home.",
+      "output": "അമ്മ വീട്ടിലുണ്ട്.",
+      "passed": true
+    },
+    {
+      "id": "tran-09",
+      "source": "The sky is blue.",
+      "output": "ആകാശം നീലമാണ്.",
+      "passed": true
+    },
+    {
+      "id": "tran-10",
+      "source": "I love my country.",
+      "output": "ഞാൻ എന്റെ രാജ്യത്തെ സ്നേഹിക്കുന്നു.",
+      "passed": false
+    },
+    {
+      "id": "tran-11",
+      "source": "The boy is playing football.",
+      "output": "പയ്യൻ ഫുട്ബോൾ കളിക്കുന്നുണ്ട്.",
+      "passed": true
+    },
+    {
+      "id": "tran-12",
+      "source": "Rain is falling.",
+      "output": "മഴ പെയ്യുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "tran-13",
+      "source": "The tree is tall.",
+      "output": "ആ മരം നല്ല ഉയരമുള്ളതാണ്.",
+      "passed": true
+    },
+    {
+      "id": "tran-14",
+      "source": "I eat rice.",
+      "output": "ഞാൻ ചോറ് കഴിക്കും.",
+      "passed": true
+    },
+    {
+      "id": "tran-15",
+      "source": "The moon is bright.",
+      "output": "ചന്ദ്രൻ പ്രകാശിക്കുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "tran-16",
+      "source": "My friend is a teacher.",
+      "output": "എന്റെ സുഹൃത്ത് ഒരു ടീച്ചർ ആണ്.",
+      "passed": true
+    },
+    {
+      "id": "tran-17",
+      "source": "The dog is barking.",
+      "output": "പട്ടി ബാറടിക്കുന്നുണ്ട്.",
+      "passed": false
+    },
+    {
+      "id": "tran-18",
+      "source": "I am reading a book.",
+      "output": "ഞാനൊരു പുസ്തകം വായിക്കുന്നുണ്ട്.",
+      "passed": true
+    },
+    {
+      "id": "tran-19",
+      "source": "The flower is beautiful.",
+      "output": "പൂൎവ്വാനന്ദം. adj.",
+      "passed": false
+    },
+    {
+      "id": "tran-20",
+      "source": "We go to the temple.",
+      "output": "നമ്മൾ അമ്പലത്തിലേക്ക് പോകുന്നു.",
+      "passed": false
+    }
+  ]
+}

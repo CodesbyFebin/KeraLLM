@@ -1,0 +1,69 @@
+{
+  "engine": "KeraTranslate — opus-mt-en-ml int8 ONNX (OpenVoiceOS-Model-Exports)",
+  "repo": "OpenVoiceOS-Model-Exports/opus-mt-en-ml-onnx",
+  "total": 10,
+  "passed": 8,
+  "accuracy": 0.8,
+  "results": [
+    {
+      "id": "htran-01",
+      "source": "The boy is reading a book.",
+      "output": "പയ്യൻ ഒരു പുസ്തകം വായിക്കുന്നുണ്ട്.",
+      "passed": true
+    },
+    {
+      "id": "htran-02",
+      "source": "The girl is singing a song.",
+      "output": "പെൺകുട്ടി ഒരു പാട്ട് പാടുകയാണ്.",
+      "passed": true
+    },
+    {
+      "id": "htran-03",
+      "source": "I am drinking tea.",
+      "output": "ഞാൻ ചായ കുടിക്കുകയാണ്.",
+      "passed": true
+    },
+    {
+      "id": "htran-04",
+      "source": "The river is long.",
+      "output": "നദി നീണ്ടതാണ്.",
+      "passed": true
+    },
+    {
+      "id": "htran-05",
+      "source": "The sun is bright.",
+      "output": "സൂര്യൻ പ്രകാശിക്കുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "htran-06",
+      "source": "My father is a teacher.",
+      "output": "എന്റെ അച്ഛൻ ഒരു ടീച്ചറാണ്.",
+      "passed": true
+    },
+    {
+      "id": "htran-07",
+      "source": "The fish is in the water.",
+      "output": "മീനം വെള്ളത്തിൽ.",
+      "passed": false
+    },
+    {
+      "id": "htran-08",
+      "source": "The bird is flying.",
+      "output": "പക്ഷി പറന്നു.",
+      "passed": true
+    },
+    {
+      "id": "htran-09",
+      "source": "I go to school every day.",
+      "output": "ഞാൻ എന്നും സ്കൂളിൽ പോകും.",
+      "passed": false
+    },
+    {
+      "id": "htran-10",
+      "source": "The house is big.",
+      "output": "വീട് വലുതാണ്.",
+      "passed": true
+    }
+  ]
+}

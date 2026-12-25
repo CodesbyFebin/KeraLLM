@@ -17,6 +17,7 @@ export function detectTask(prompt) {
 export function route(prompt, hardware = {}) {
   const task = detectTask(prompt);
   if (task === 'transliterate') return {task, engine: 'keramanglish'};
+  if (task === 'translate' && hardware.translate) return {task, engine: 'keratranslate', dedicated: true};
   const engine = hardware.webgpu ? 'webllm' : hardware.gguf ? 'wllama' : 'transformers';
   return {task, engine, dedicated: false};
 }
