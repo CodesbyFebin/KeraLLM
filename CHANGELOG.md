@@ -24,6 +24,34 @@ does not imply a published model checkpoint or a stable API release.
 - Preserve browser-local data and consent boundaries; keep server-only actions
   disabled in the static Pages build.
 
+### Ultimate 4.0 upgrade (unreleased)
+
+- **Reproducible Python environment:** committed `uv.lock`; CI and Docker install
+  with `uv sync --frozen` / hashed `uv export`; `requires-python >=3.12`.
+- **Database migrations:** ordered `agents/migrations.py` runner recorded in
+  `schema_migrations`, applied at startup for SQLite and PostgreSQL; SQLite WAL.
+- **Dialect-safe SQL:** `agents/sql.py` rewrites `?` placeholders for PostgreSQL
+  without touching literals, identifiers, comments or dollar-quoted text.
+- **Authentication:** OIDC/JWT bearer tokens (JWKS, public key or HS256) and
+  up-to-four-token rotation in `KERALLM_USERS`.
+- **Observability:** JSON logs with request IDs, Prometheus `/metrics`, `/ready`,
+  optional OpenTelemetry tracing (`observability` extra).
+- **Supply chain:** GitHub Actions pinned to commit SHAs and bumped to current
+  majors; container base images pinned by digest; SBOM and provenance on image
+  builds; pip-audit 2.10.1; `pnpm audit --audit-level moderate`.
+- **Runtime matrix:** Node 24 + 26 in CI (`.nvmrc` 26.15.1), Python 3.12–3.14,
+  `engines.node >=24`, ruff target py312.
+- **Clean builds:** Next 16 tsconfig/next-env committed in generated form; CI
+  fails if `pnpm build` rewrites them.
+- **Kubernetes:** startup/readiness/liveness probes, non-root read-only
+  containers, RuntimeDefault seccomp, default-deny NetworkPolicy, web PDB.
+- **Web:** CSP for the application routes; KeraLearn audio deduplicated (one
+  source in `studio/public/learn/lesson-data`, synced at build time).
+- **Dependencies:** next 16.5.3, react/react-dom 19.3.1, vite 8.4.6,
+  typescript 7.1.2; pinned vllm/vllm-openai:v0.36.0 default.
+- **Versions/docs:** one 4.0.0 version across pyproject, root and web packages and
+  the FastAPI app; Next.js 16 references corrected.
+
 ## Earlier work
 
 For the actual commit-by-commit record, see

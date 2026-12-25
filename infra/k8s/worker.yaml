@@ -5,30 +5,39 @@ metadata:
   namespace: kerallm
 spec:
   replicas: 1
+  revisionHistoryLimit: 5
   selector:
     matchLabels: {app: kerallm-video}
   template:
     metadata:
       labels: {app: kerallm-video}
     spec:
-      securityContext: {fsGroup: 10001}
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
       containers:
         - name: video-worker
           image: kerallm-gpu:replace
+          imagePullPolicy: IfNotPresent
           command: ["bash","-c","exec rq worker --url \"$REDIS_URL\" kerallm-video"]
           envFrom:
             - secretRef: {name: kerallm-gateway-env}
           env:
             - {name: MEDIA_ROOT, value: /data/media}
           resources:
-            requests: {memory: 16Gi, cpu: "2"}
+            requests: {cpu: "2", memory: 16Gi}
             limits: {nvidia.com/gpu: "1", memory: 48Gi}
           volumeMounts:
             - {name: media, mountPath: /data}
+            - {name: tmp, mountPath: /tmp}
           securityContext:
             allowPrivilegeEscalation: false
             runAsNonRoot: true
+            readOnlyRootFilesystem: true
             capabilities: {drop: ["ALL"]}
       volumes:
         - name: media
           persistentVolumeClaim: {claimName: kerallm-media}
+        - name: tmp
+          emptyDir: {}

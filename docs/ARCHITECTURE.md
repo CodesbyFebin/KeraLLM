@@ -26,10 +26,21 @@ An interrupted/failed stream is not committed. Side effects already performed
 by tools are not rolled back. Media jobs are distinct owned records.
 
 SQLite is intended for local use; PostgreSQL handles concurrent deployment.
-The first startup creates the schema idempotently. Media state is persisted
+`Store.init()` applies ordered migrations (`agents/migrations.py`) inside a
+transaction and records them in `schema_migrations`; the baseline uses
+`IF NOT EXISTS`, so existing databases are adopted without data loss. Queries
+use canonical `?` placeholders and `agents/sql.py` rewrites them for PostgreSQL
+without touching string literals, identifiers, comments or dollar-quoted text.
+SQLite connections enable WAL mode. Media state is persisted
 separately from Redis. A worker generates MP4 frames, writes atomically, and
 sets completed only after an output exists. Killed workers can leave a job
 running: a production reconciliation/retention service is still required.
+
+The gateway emits one JSON log line per request with an `X-Request-ID`,
+records Prometheus counters/histograms at `/metrics`, and exposes `/ready`
+(DB plus configured providers). OpenTelemetry tracing is optional and enabled
+by `OTEL_EXPORTER_OTLP_ENDPOINT` with the `observability` extra. Bearer
+authentication accepts static tokens (with rotation) or OIDC/JWT access tokens.
 
 The gateway and the worker share an absolute media mount. Object storage,
 OIDC/NextAuth, advanced distributed rate limiting, VAD/full duplex realtime

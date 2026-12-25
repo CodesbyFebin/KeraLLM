@@ -19,7 +19,7 @@
 
 [Live browser preview](https://codesbyfebin.github.io/KeraLLM/) · [KeraDocs](https://codesbyfebin.github.io/KeraLLM/studio/docs/index.html) · [License (Apache-2.0)](LICENSE) · [Issues](https://github.com/CodesbyFebin/KeraLLM/issues) · [Stargazers](https://github.com/CodesbyFebin/KeraLLM/stargazers) · [Forks](https://github.com/CodesbyFebin/KeraLLM/forks)
 
-Malayalam-first AI workspace. A Next.js 15 web application, Python gateway,
+Malayalam-first AI workspace. A Next.js 16 web application, Python gateway,
 GPU inference services, a real MCP STDIO server, and model training/evaluation tools.
 
 ## What is KeraLLM?
@@ -61,12 +61,14 @@ gateway means only that the gateway and its database are reachable.
 
 ## Quick start — existing inference provider
 
-Requires Python 3.12, Node 22/24 and pnpm 11.25.0.
+Requires Python 3.12+ (CI: 3.12, 3.13 and 3.14), Node 24/26 and pnpm 11.25.0.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 pip install -e '.[dev]'
+# or the locked, reproducible environment:
+# uv sync --frozen --extra dev
 pnpm install --frozen-lockfile
 cp .env.example .env
 python -c 'import secrets; print(secrets.token_urlsafe(32))'
@@ -118,6 +120,8 @@ See [deployment](docs/DEPLOYMENT.md) and [model card](docs/MODEL_CARD.md).
 
 - Streaming OpenAI-compatible text and bounded tool calls; Malayalam/English prompt.
 - Owner-scoped sessions, messages, feedback, media, database quotas and deletion.
+- OIDC/JWT bearer tokens, rotatable static tokens, structured JSON logs, request
+  IDs, Prometheus `/metrics`, readiness `/ready` and optional OpenTelemetry traces.
 - Real PNG/WAV generation adapters, RQ/Redis queue for actual video generation.
 - Turn-based browser recording → ASR → LLM → TTS, with an audio-file alternative.
 - Next.js chat, voice and settings routes; authenticated media playback/download.
@@ -125,7 +129,8 @@ See [deployment](docs/DEPLOYMENT.md) and [model card](docs/MODEL_CARD.md).
 - Diffusers FLUX.2 Klein/HunyuanVideo 1.5 and Transformers ASR/TTS service code.
 - Corpus cleaning/mixing, byte-level tokenizer training, causal-LM training,
   supervised fine-tuning, DPO, safetensors export check and live evaluations.
-- CI matrix, Docker Compose, Kubernetes gateway/web manifests and opt-in releases.
+- CI matrix, Docker Compose, digest-pinned images, hardened Kubernetes manifests
+  and opt-in releases with SBOM and provenance.
 
 ## Tests
 
@@ -157,7 +162,7 @@ CI collects measured Node unit coverage and uploads the Python XML report.
 Coverage describes the exercised test suite, not end-to-end GPU/model quality.
 Python coverage omits the separately validated training/v3 pipeline. Suite skips
 and untested provider/device paths remain visible. Use `nvm use` with the pinned
-`.nvmrc`; CI tests both Node 22 and Node 24. Run `pnpm lint` for Ruff and
+`.nvmrc`; CI tests both Node 24 and Node 26. Run `pnpm lint` for Ruff and
 `pnpm typecheck` for strict TypeScript.
 
 ## Documentation

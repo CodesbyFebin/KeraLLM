@@ -1,6 +1,5 @@
 """KeraLLM HTTP API. Authentication, quotas, owner checks, and streaming."""
 
-import hmac
 import json
 import os
 import logging
@@ -8,16 +7,24 @@ from contextlib import asynccontextmanager
 from typing import Literal
 from uuid import UUID
 
-from fastapi import FastAPI, Depends, HTTPException, Header, UploadFile, File
+from fastapi import FastAPI, Depends, HTTPException, Header, Request, Response, UploadFile, File
 from fastapi.responses import StreamingResponse, FileResponse
 from pydantic import BaseModel, Field
+from agents.auth import resolve_user, validate_auth_config
 from agents.config import provider
 from agents.lab import init_lab, register_lab
 from agents.cowork import register_cowork
 from agents.document_ai import register_document_ai
 from agents.community import init_community, register_community
+from agents.observability import (
+    configure_logging,
+    metrics_authorized,
+    metrics_payload,
+    observe_request,
+    setup_tracing,
+)
 from agents.providers import ProviderUnavailable, stream_chat, complete, transcribe
-from agents.store import Store, configured_users
+from agents.store import Store
 from agents.tools.schema import Prompt, definitions, dispatch
 
 log = logging.getLogger("kerallm")
@@ -28,23 +35,29 @@ def create_app(store=None):
 
     @asynccontextmanager
     async def lifespan(app):
+        configure_logging()
         db.init()
         init_lab(db)
         init_community(db)
-        configured_users()
+        validate_auth_config()
+        setup_tracing(app)
         yield
 
-    app = FastAPI(title="KeraLLM", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="KeraLLM", version="4.0.0", lifespan=lifespan)
+
+    @app.middleware("http")
+    async def request_context(request: Request, call_next):
+        return await observe_request(request, call_next)
 
     def owner(authorization: str = Header(default="")):
         token = authorization.removeprefix("Bearer ")
         if not authorization.startswith("Bearer ") or len(token) > 1024:
             raise HTTPException(401, "Bearer token required")
-        for username, expected in configured_users().items():
-            if hmac.compare_digest(token.encode(), expected.encode()):
-                if not db.rate(username, int(os.getenv("RATE_LIMIT_FREE", "60"))):
-                    raise HTTPException(429, "Rate limit exceeded")
-                return username
+        username = resolve_user(token)
+        if username is not None:
+            if not db.rate(username, int(os.getenv("RATE_LIMIT_FREE", "60"))):
+                raise HTTPException(429, "Rate limit exceeded")
+            return username
         raise HTTPException(401, "Invalid bearer token")
 
     @app.get("/health")
@@ -52,6 +65,28 @@ def create_app(store=None):
         with db.connection() as c:
             db.run(c, "SELECT 1").fetchone()
         return {"status": "ok", "scope": "gateway and database only"}
+
+    @app.get("/ready")
+    def ready():
+        with db.connection() as c:
+            db.run(c, "SELECT 1").fetchone()
+        return {
+            "status": "ready",
+            "scope": "gateway and database only",
+            "providers": {
+                "text": bool(provider("VLLM").url and provider("VLLM").model),
+                "image": bool(provider("FLUX").url and provider("FLUX").model),
+                "voice": all(provider(x).url and provider(x).model for x in ("VLLM", "STT", "TTS")),
+                "search": bool(provider("SEARCH").url),
+            },
+        }
+
+    @app.get("/metrics")
+    def metrics(authorization: str = Header(default="")):
+        if not metrics_authorized(authorization):
+            raise HTTPException(401, "Metrics token required")
+        payload, content_type = metrics_payload()
+        return Response(payload, media_type=content_type)
 
     @app.get("/capabilities")
     def capabilities(user=Depends(owner)):

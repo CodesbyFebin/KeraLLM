@@ -8,6 +8,9 @@ from contextlib import contextmanager
 from pathlib import Path
 from uuid import uuid4
 
+from agents.migrations import apply_migrations
+from agents.sql import postgres_placeholders
+
 
 class Store:
     def __init__(self, url=None):
@@ -31,6 +34,7 @@ class Store:
             conn.row_factory = sqlite3.Row
             conn.execute("PRAGMA foreign_keys=ON")
             conn.execute("PRAGMA busy_timeout=30000")
+            conn.execute("PRAGMA journal_mode=WAL")
         try:
             yield conn
             conn.commit()
@@ -41,23 +45,11 @@ class Store:
             conn.close()
 
     def run(self, conn, sql, args=()):
-        return conn.execute(sql.replace("?", "%s") if self.postgres else sql, args)
+        return conn.execute(postgres_placeholders(sql) if self.postgres else sql, args)
 
     def init(self):
         with self.connection() as conn:
-            for sql in (
-                "CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, owner TEXT NOT NULL, title TEXT NOT NULL, created DOUBLE PRECISION NOT NULL)",
-                "CREATE TABLE IF NOT EXISTS messages (id TEXT PRIMARY KEY, session_id TEXT NOT NULL REFERENCES sessions(id) ON DELETE CASCADE, role TEXT NOT NULL, content TEXT NOT NULL, created DOUBLE PRECISION NOT NULL)",
-                "CREATE TABLE IF NOT EXISTS message_events (message_id TEXT PRIMARY KEY REFERENCES messages(id) ON DELETE CASCADE, events TEXT NOT NULL)",
-                "CREATE TABLE IF NOT EXISTS feedback (id TEXT PRIMARY KEY, message_id TEXT NOT NULL REFERENCES messages(id) ON DELETE CASCADE, rating INTEGER NOT NULL CHECK(rating IN (-1,1)), category TEXT NOT NULL, note TEXT NOT NULL, created DOUBLE PRECISION NOT NULL)",
-                "CREATE TABLE IF NOT EXISTS media (id TEXT PRIMARY KEY, owner TEXT NOT NULL, kind TEXT NOT NULL, state TEXT NOT NULL, path TEXT, created DOUBLE PRECISION NOT NULL)",
-                "CREATE TABLE IF NOT EXISTS limits (owner TEXT NOT NULL, bucket INTEGER NOT NULL, n INTEGER NOT NULL, PRIMARY KEY(owner,bucket))",
-                "CREATE TABLE IF NOT EXISTS document_jobs (id TEXT PRIMARY KEY, owner TEXT NOT NULL, operation TEXT NOT NULL, upstream TEXT NOT NULL, digest TEXT NOT NULL, mime TEXT NOT NULL, name TEXT NOT NULL, created DOUBLE PRECISION NOT NULL)",
-                "CREATE INDEX IF NOT EXISTS document_jobs_owner ON document_jobs(owner,created)",
-                "CREATE INDEX IF NOT EXISTS sessions_owner ON sessions(owner,created)",
-                "CREATE INDEX IF NOT EXISTS messages_session ON messages(session_id,created)",
-            ):
-                self.run(conn, sql)
+            return apply_migrations(self, conn)
 
     def session(self, owner, title):
         sid = str(uuid4())
@@ -159,11 +151,29 @@ class Store:
 
 
 def configured_users():
+    """Return {user: [tokens]} from KERALLM_USERS.
+
+    A user's value may be a single token or a list of up to four tokens, so a
+    token can be rotated (add the new token, deploy, remove the old one)
+    without locking the user out.
+    """
     value = json.loads(os.getenv("KERALLM_USERS", "{}"))
-    if not isinstance(value, dict) or any(
-        not isinstance(k, str) or not isinstance(v, str) or len(v) < 32 for k, v in value.items()
-    ):
-        raise ValueError("KERALLM_USERS must map user IDs to unique random tokens (32+ chars)")
-    if len(set(value.values())) != len(value):
-        raise ValueError("KERALLM_USERS tokens must be unique")
-    return value
+    if not isinstance(value, dict):
+        raise ValueError("KERALLM_USERS must map user IDs to random tokens (32+ chars)")
+    users = {}
+    seen = set()
+    for username, raw in value.items():
+        tokens = [raw] if isinstance(raw, str) else raw
+        if (
+            not isinstance(username, str)
+            or not username.strip()
+            or not isinstance(tokens, list)
+            or not 1 <= len(tokens) <= 4
+            or any(not isinstance(token, str) or len(token) < 32 for token in tokens)
+        ):
+            raise ValueError("KERALLM_USERS must map user IDs to random tokens (32+ chars)")
+        if len(set(tokens)) != len(tokens) or any(token in seen for token in tokens):
+            raise ValueError("KERALLM_USERS tokens must be unique")
+        seen.update(tokens)
+        users[username] = tokens
+    return users

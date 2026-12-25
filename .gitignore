@@ -27,11 +27,9 @@ training/v3/tokenizer/data/
 
 apps/web/public/kerallm-sw.js
 
-# KeraLearn ships its own data and audio (78 clips, 2.3 MB)
-!apps/web/public/learn/data/
-!apps/web/public/learn/data/*.json
-!apps/web/public/learn/data/audio/
-!apps/web/public/learn/data/audio/*.mp3
+# KeraLearn lesson data is generated from apps/web/studio/public/learn/lesson-data
+# by apps/web/studio/sync-learn.mjs (one source of truth, no duplicated audio).
+apps/web/public/learn/data/
 
 # Local coverage reports
 .coverage

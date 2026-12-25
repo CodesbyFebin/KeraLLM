@@ -8,10 +8,14 @@ on:
         default: training/eval/cases.jsonl
 permissions:
   contents: read
+concurrency:
+  group: live-eval-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   evaluate:
     environment: evaluation
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     env:
       VLLM_BASE_URL: ${{ secrets.VLLM_BASE_URL }}
       VLLM_API_KEY: ${{ secrets.VLLM_API_KEY }}
@@ -24,7 +28,7 @@ jobs:
           if [[ ${#GITHUB_SHA} -eq 64 ]]; then
             echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref_name }}
           persist-credentials: false
@@ -32,12 +36,13 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.12'
-      - run: pip install -e .
-      - run: python -m training.eval.run_evals --input "$EVAL_INPUT" --output reports/eval.jsonl
-      - uses: actions/upload-artifact@v7
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run --no-sync python -m training.eval.run_evals --input "$EVAL_INPUT" --output reports/eval.jsonl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: live-evaluation

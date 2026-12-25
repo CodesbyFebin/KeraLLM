@@ -31,7 +31,7 @@ services:
       redis:
         condition: service_healthy
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:e7642ac3e515e24afb33f63eb6a21f3326e4c0ae6110129f5ef206ee48502c93
     environment:
       POSTGRES_USER: kerallm
       POSTGRES_DB: kerallm
@@ -43,7 +43,7 @@ services:
       timeout: 5s
       retries: 10
   redis:
-    image: redis:7-alpine
+    image: redis:7-alpine@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
     command: ["redis-server","--appendonly","yes"]
     volumes: ["redisdata:/data"]
     healthcheck:
@@ -53,7 +53,7 @@ services:
       retries: 10
   vllm:
     profiles: ["text"]
-    image: ${VLLM_IMAGE:-vllm/vllm-openai:latest}
+    image: ${VLLM_IMAGE:-vllm/vllm-openai:v0.36.0}
     gpus: all
     command: ["--model", "${MODEL_PATH:-}", "--served-model-name", "${VLLM_MODEL_NAME:-}", "--api-key", "${VLLM_API_KEY:-}", "--max-model-len", "8192"]
     volumes: ["vllm-cache:/root/.cache/huggingface"]

@@ -11,7 +11,9 @@ are trained, deployed or secure.
 | Manifest metadata | Private root/web packages with Apache-2.0 license, real repository/issue URLs and keywords |
 | Security policy | Root SECURITY.md and existing technical notes; GitHub private reporting requires repo enablement |
 | Coverage | Node built-in unit coverage; Python branch/line coverage with XML artifact; training/v3 separate tests |
-| Updates | Weekly Dependabot for pnpm, Python, Actions, Docker; changes still require review |
+| Updates | Weekly Dependabot for pnpm, Python, Actions, Docker; GitHub Actions pinned to commit SHAs; changes still require review |
+| Python reproducibility | Committed `uv.lock`; CI installs with `uv sync --frozen` and Docker exports hashed requirements from the lock |
+| Schema changes | Ordered migrations in `agents/migrations.py` recorded in `schema_migrations`; applied at startup for SQLite and PostgreSQL |
 | Code scanning | CodeQL JavaScript/TypeScript and Python on main, pull requests and schedule |
 | Code ownership | Actual repository owner in CODEOWNERS |
 | Community | Changelog, conduct, FAQ, contributing links |
