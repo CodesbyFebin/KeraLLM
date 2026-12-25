@@ -63,7 +63,7 @@ the 200-case result is not inflated by memorisation.
 
 `run-malayalam-bench.mjs --route` routes every case through KeraRouter in one
 pass: conversion cases are answered by KeraManglish, the rest by the live
-Qwen3-0.6B wllama model. Result: ROUTED_RESULT
+Qwen3-0.6B wllama model. Result: **94/200 (47.0%)** — KeraManglish answered 24/25 conversion cases (96.0%), the live Qwen3-0.6B model the other 175; 199/200 offline; 4 translation cases (tran-06…tran-09) hit UI timeouts in this run. The 49.0% composite in §3 reuses the earlier recorded Qwen3 responses and is an estimate; the fresh routed run is the end-to-end result (`results/qwen3-0.6b-q4km-routed-200.json`). This run predates KeraTranslate routing (RC5); with it, the composite is 113/200 (56.5%) in `results/qwen3-0.6b-q4km-system-v2.json`.
 
 ## 6. Files added
 

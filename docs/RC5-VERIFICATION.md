@@ -38,6 +38,15 @@ By category (200-case set, RC5 composite): comprehension 33.3%, generation
 75.0%, Kerala knowledge 15.0%, RAG 30.0%, instruction following 53.3%, safety
 46.7%. Targets met: generation, Manglish conversion. Still short: the rest.
 
+## 2b. Fresh end-to-end routed run (RC4, before KeraTranslate)
+
+`results/qwen3-0.6b-q4km-routed-200.json`: KeraRouter sent 25 conversion
+cases to KeraManglish (24/25) and 175 to the live Qwen3-0.6B model;
+**94/200 (47.0%)**, 199/200 offline, 4 translation cases timed out in the
+UI. The RC5 composite (113/200, 56.5%) is an estimate that adds
+KeraTranslate's 15/20; a fresh routed run including KeraTranslate is still
+to be executed.
+
 ## 3. KeraRAG — not completed
 
 The live multilingual PDF-embeddings browser test (`studio.spec.mjs`, model
