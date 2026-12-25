@@ -10,6 +10,7 @@ from uuid import UUID
 
 from fastapi import FastAPI, Depends, HTTPException, Header, Request, Response, UploadFile, File
 from fastapi.responses import StreamingResponse, FileResponse
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 from agents.auth import resolve_user, validate_auth_config
 from agents.config import provider
@@ -153,7 +154,7 @@ def create_app(store=None):
         except ProviderUnavailable as exc:
             raise HTTPException(503, str(exc)) from exc
         sid = str(body.session_id)
-        rows = db.messages(user, sid)
+        rows = await run_in_threadpool(db.messages, user, sid)
         if rows is None:
             raise HTTPException(404, "Session not found")
         trimmed = trim_history(
@@ -175,7 +176,7 @@ def create_app(store=None):
                     if event["type"] == "tool":
                         artifacts.append(event)
                     yield json.dumps(event, ensure_ascii=False) + "\n"
-                mid = db.add_exchange(user, sid, body.prompt, "".join(answer), artifacts)
+                mid = await run_in_threadpool(db.add_exchange, user, sid, body.prompt, "".join(answer), artifacts)
                 yield json.dumps({"type": "done", "message_id": mid}) + "\n"
             except Exception:
                 log.exception("Chat failed")

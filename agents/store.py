@@ -18,17 +18,36 @@ class Store:
         self.postgres = self.url.startswith(("postgresql://", "postgres://"))
         if not self.postgres and not self.url.startswith("sqlite:///"):
             raise ValueError("DATABASE_URL must be sqlite:/// or postgresql://")
+        self.pool = None
         if not self.postgres:
             self.path = Path(self.url[len("sqlite:///") :])
             self.path.parent.mkdir(parents=True, exist_ok=True)
 
+    def _postgres_pool(self):
+        if self.pool is None:
+            from psycopg.rows import dict_row
+            from psycopg_pool import ConnectionPool
+
+            self.pool = ConnectionPool(
+                self.url,
+                min_size=1,
+                max_size=int(os.getenv("DB_POOL_MAX", "10")),
+                kwargs={"row_factory": dict_row},
+                open=True,
+            )
+        return self.pool
+
     @contextmanager
     def connection(self):
         if self.postgres:
-            import psycopg
-            from psycopg.rows import dict_row
-
-            conn = psycopg.connect(self.url, row_factory=dict_row)
+            with self._postgres_pool().connection() as conn:
+                try:
+                    yield conn
+                    conn.commit()
+                except BaseException:
+                    conn.rollback()
+                    raise
+            return
         else:
             conn = sqlite3.connect(self.path, timeout=30)
             conn.row_factory = sqlite3.Row

@@ -102,7 +102,7 @@ services:
       DATABASE_URL: postgresql://kerallm:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/kerallm
       REDIS_URL: redis://redis:6379/0
       MEDIA_ROOT: /data/media
-    command: ["rq","worker","--url","redis://redis:6379/0","kerallm-video"]
+    command: ["python","-m","inference.video.run_worker"]
     volumes: ["hf-cache:/cache","media:/data"]
     depends_on:
       redis:
