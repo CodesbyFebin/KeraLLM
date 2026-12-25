@@ -70,6 +70,12 @@ Node 24.24.0 and Node 26.15.1 both ran typecheck, tests and build.
   PNG/JPEG files and never uses ImageMath. `dependency-audit.yml` ignores this
   one ID with a comment; remove the ignore once the lock resolves >= 13.1.0.
 
+## RC2 verification
+
+See [RC2-VERIFICATION.md](RC2-VERIFICATION.md) for the ONNX offline persistence
+check, cache integrity hash, GGUF offline generation, skipped-test inventory and
+the remaining release gates.
+
 ## Not verified in this change
 
 - Real GPU/model inference, WebGPU/WebLLM, GGUF, ONNX, hosted vLLM/Sarvam calls,

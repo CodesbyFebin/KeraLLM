@@ -1,0 +1,36 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import {chromium} from '@playwright/test';
+const root = '/scratch/work/KeraLLM/apps/web/public';
+const types = {'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm','.zip':'application/zip','.mp3':'audio/mpeg','.woff2':'font/woff2','.svg':'image/svg+xml'};
+const server = http.createServer((req, res) => { const p = path.join(root, decodeURIComponent(req.url.split('?')[0])); fs.readFile(p, (e, d) => { if (e) { res.writeHead(404); res.end('nf'); return; } res.writeHead(200, {'content-type': types[path.extname(p)] || 'application/octet-stream'}); res.end(d); }); });
+await new Promise(r => server.listen(4198, '127.0.0.1', r));
+const context = await chromium.launchPersistentContext('/scratch/work/chrome-profile', {executablePath: '/usr/local/bin/chromium', args: ['--no-sandbox'], headless: true});
+const page = await context.newPage();
+page.on('console', m => { const t = m.text(); if (/Unable to add|Quota|Failed to fetch/.test(t)) console.log('CONSOLE', m.type(), t.slice(0, 200)); });
+await page.goto('http://127.0.0.1:4198/studio/index.html');
+await page.locator('#settings').click(); await page.locator('#downloads').check(); await page.locator('#close').click();
+await page.locator('#prompt').fill('Give one word for a color.');
+await page.locator('#send').click();
+await page.waitForFunction(() => /tok\/s/.test(document.querySelector('#notice')?.textContent || ''), null, {timeout: 170000});
+console.log('ONLINE NOTICE:', await page.locator('#notice').textContent());
+console.log('ONLINE ANSWER:', (await page.locator('.assistant').last().textContent()).slice(0, 200));
+const cacheInfo = await page.evaluate(async () => {
+  const out = {};
+  for (const n of await caches.keys()) { const c = await caches.open(n); const keys = await c.keys(); out[n] = {count: keys.length, hasModel: keys.some(r => r.url.includes('model_q4.onnx'))}; }
+  return out;
+});
+console.log('CACHE INFO:', JSON.stringify(cacheInfo));
+await page.evaluate(() => navigator.serviceWorker.ready);
+await context.setOffline(true);
+const failed = []; page.on('requestfailed', r => failed.push(r.url().slice(0, 160)));
+await page.reload();
+await page.locator('#history button').click();
+await page.locator('#prompt').fill('Say one word for a fruit.');
+await page.locator('#send').click();
+await page.waitForFunction(() => { const t = document.querySelector('#notice')?.textContent || ''; return /tok\/s|Failed|failed/i.test(t); }, null, {timeout: 170000}).catch(() => {});
+console.log('OFFLINE NOTICE:', await page.locator('#notice').textContent());
+console.log('OFFLINE ANSWER:', (await page.locator('.assistant').last().textContent()).slice(0, 200));
+console.log('OFFLINE FAILED REQUESTS:', JSON.stringify(failed.slice(0, 8)));
+await context.close(); server.close();

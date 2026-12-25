@@ -53,6 +53,9 @@ does not imply a published model checkpoint or a stable API release.
   17.0.0 until @duckdb/duckdb-wasm ships a stable compatible release.
 - **Versions/docs:** one 4.0.0 version across pyproject, root and web packages and
   the FastAPI app; Next.js 16 references corrected.
+- **RC2 verification:** ONNX model caching across offline reloads and its SHA-256
+  integrity, pinned GGUF offline generation, skipped-test inventory and a
+  dispatch-only preview artifact workflow (docs/RC2-VERIFICATION.md).
 
 ## Earlier work
 
