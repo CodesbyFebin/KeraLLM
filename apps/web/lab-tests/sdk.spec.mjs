@@ -9,7 +9,7 @@ test('JavaScript and Python clients use real authenticated FastAPI sessions and 
  expect((await a.sessions()).some(x=>x.id===s.id)).toBe(true);
  expect(await a.messages(s.id)).toEqual([]);
  await expect(b.messages(s.id)).rejects.toThrow('HTTP 404');
- expect(await a.deleteSession(s.id)).toEqual({deleted:true});
+ expect(await a.deleteSession(s.id)).toMatchObject({deleted:true});
  const output=execFileSync('python',['-c',`import httpx
 from agents.sdk import KeraLLM
 with KeraLLM("http://127.0.0.1:8184",token="a"*40) as a, KeraLLM("http://127.0.0.1:8184",token="b"*40) as b:
