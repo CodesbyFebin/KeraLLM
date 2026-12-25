@@ -70,6 +70,8 @@ jobs:
           python-version: '3.12'
           enable-cache: true
       - run: uv sync --frozen --extra dev
+      - name: Put the locked Python environment on PATH for Playwright's gateway
+        run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
       - run: uv run --no-sync python scripts/web_smoke.py
       - run: pnpm --filter @kerallm/web test:lab
   python:
