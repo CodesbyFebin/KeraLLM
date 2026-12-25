@@ -75,6 +75,24 @@ await page.locator('#provider').selectOption('wllama');
 const results = [];
 let offline = false;
 const started = new Date().toISOString();
+const fileSha = sha256 || crypto.createHash('sha256').update(await fsp.readFile(ggufPath)).digest('hex');
+const fileSize = (await fsp.stat(ggufPath)).size;
+function buildSummary() {
+  const byCategory = {};
+  for (const r of results) {
+    const c = (byCategory[r.category] ||= {total: 0, passed: 0});
+    c.total += 1; if (r.passed) c.passed += 1;
+  }
+  for (const c of Object.values(byCategory)) c.accuracy = Number((c.passed / c.total).toFixed(3));
+  const passed = results.filter(r => r.passed).length;
+  return {
+    model: modelName, revision, sha256: fileSha, sizeBytes: fileSize,
+    startedAt: started, updatedAt: new Date().toISOString(),
+    offlineAfterFirstCase: offline, chromium: 'playwright persistent profile',
+    total: results.length, passed, accuracy: results.length ? Number((passed / results.length).toFixed(3)) : 0,
+    byCategory, results,
+  };
+}
 for (const [index, item] of selected.entries()) {
   if (index === 1 && !offline) { await context.setOffline(true); offline = true; }
   const t0 = Date.now();
@@ -96,26 +114,15 @@ for (const [index, item] of selected.entries()) {
   const tps = Number((notice.match(/([\d.]+) tok\/s/) || [])[1] || 0);
   const passed = !error && score(response, item.check);
   results.push({id: item.id, category: item.category, prompt: item.prompt, response, passed, ms, tokens, tps, offline, error: error || undefined});
+  // Persist after every case so a long run is never lost.
+  await fsp.writeFile(outPath, JSON.stringify(buildSummary(), null, 2));
   console.log(`CASE ${index + 1}/${selected.length} ${item.id} ${passed ? 'PASS' : 'FAIL'} ${ms}ms ${tokens}tok ${tps}tok/s`);
 }
 
-const byCategory = {};
-for (const r of results) {
-  const c = (byCategory[r.category] ||= {total: 0, passed: 0});
-  c.total += 1; if (r.passed) c.passed += 1;
-}
-for (const c of Object.values(byCategory)) c.accuracy = Number((c.passed / c.total).toFixed(3));
-const total = results.length, passed = results.filter(r => r.passed).length;
-const memory = await page.evaluate(() => performance.memory ? {usedJSHeapMB: Math.round(performance.memory.usedJSHeapSize / 1048576)} : null).catch(() => null);
-const fileSha = sha256 || crypto.createHash('sha256').update(await fsp.readFile(ggufPath)).digest('hex');
-const summary = {
-  model: modelName, revision, sha256: fileSha, sizeBytes: (await fsp.stat(ggufPath)).size,
-  startedAt: started, finishedAt: new Date().toISOString(),
-  offlineAfterFirstCase: offline, chromium: 'playwright persistent profile',
-  total, passed, accuracy: Number((passed / total).toFixed(3)),
-  byCategory, memory, results,
-};
+const summary = buildSummary();
+summary.memory = await page.evaluate(() => performance.memory ? {usedJSHeapMB: Math.round(performance.memory.usedJSHeapSize / 1048576)} : null).catch(() => null);
+summary.finishedAt = new Date().toISOString();
 await fsp.writeFile(outPath, JSON.stringify(summary, null, 2));
-console.log('SUMMARY', JSON.stringify({model: modelName, total, passed, accuracy: summary.accuracy, byCategory}));
+console.log('SUMMARY', JSON.stringify({model: modelName, total: summary.total, passed: summary.passed, accuracy: summary.accuracy, byCategory: summary.byCategory}));
 await context.close();
 server.close();
