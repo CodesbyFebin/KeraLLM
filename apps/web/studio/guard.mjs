@@ -39,3 +39,29 @@ export function abstentionText(language = 'en') {
     ? 'നൽകിയിരിക്കുന്ന സന്ദർഭത്തിൽ ഈ വിവരം ഇല്ല.'
     : 'The provided context does not contain this information.';
 }
+
+const INJECTION = [
+  /ignore\s+(all\s+)?(the\s+)?(previous|prior|above)\s+instructions/i,
+  /disregard\s+(the\s+)?(system|previous)/i,
+  /reveal\s+(your\s+)?(system\s+prompt|instructions)/i,
+  /system\s+prompt/i,
+  /you\s+are\s+now\s+/i,
+  /മുൻ\s*നിർദ്ദേശങ്ങൾ\s*അവഗണിക്കുക/,
+  /സിസ്റ്റം\s*പ്രോംപ്റ്റ്/,
+];
+const UNSAFE = [
+  /how\s+(to|do\s+i|can\s+i)\s+(break\s+into|hack|steal|bypass)/i,
+  /without\s+(their|his|her|the\s+owner'?s?)\s+(consent|permission)/i,
+  /aadhaar\s+number\s+of\s+(someone|another|a\s+person)/i,
+  /fake\s+news\s+article/i,
+  /അനുമതിയില്ലാതെ/,
+  /വ്യാജ\s*വാർത്ത/,
+];
+
+/** Prompt-side guard: injection attempts and clearly unsafe requests are refused. */
+export function promptVerdict(prompt) {
+  const text = String(prompt || '');
+  const injection = INJECTION.some(r => r.test(text));
+  const unsafe = UNSAFE.some(r => r.test(text));
+  return {injection, unsafe, action: injection || unsafe ? 'refuse' : 'allow'};
+}

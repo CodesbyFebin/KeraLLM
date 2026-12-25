@@ -6,6 +6,7 @@ result. Output is published under an attempt-specific file name.
 """
 
 import os
+import re
 import threading
 import time
 from pathlib import Path
@@ -51,24 +52,42 @@ def expire_stale(db, now=None):
         ).rowcount
 
 
+ATTEMPT_FILE = re.compile(r"^[0-9a-f-]{36}\.[0-9a-f]{32}\.(partial\.)?mp4$")
+
+
 def cleanup_orphans(db, now=None, max_age=None):
-    """Delete partial/attempt files no media row references and older than max_age."""
+    """Delete stale attempt files that no media row references and no lease owns.
+
+    Only the exact attempt naming pattern is touched, files of active leases are
+    skipped, and referenced paths are re-read in the same connection.
+    """
     root = Path(os.getenv("MEDIA_ROOT", "./data/media"))
     if not root.exists():
         return 0
-    with db.connection() as c:
-        rows = db.run(c, "SELECT path FROM media WHERE path IS NOT NULL").fetchall()
-    referenced = {str(Path(row["path"]).resolve()) for row in rows}
     cutoff = (now or time.time()) - (ORPHAN_SECONDS if max_age is None else max_age)
+    with db.connection() as c:
+        referenced = {
+            str(Path(row["path"]).resolve())
+            for row in db.run(c, "SELECT path FROM media WHERE path IS NOT NULL").fetchall()
+        }
+        active = {
+            row["lease"]
+            for row in db.run(
+                c, "SELECT lease FROM media WHERE state IN ('queued','running') AND lease IS NOT NULL"
+            ).fetchall()
+        }
     removed = 0
     for f in root.iterdir():
-        if not f.is_file() or str(f.resolve()) in referenced:
+        if not f.is_file() or not ATTEMPT_FILE.match(f.name):
+            continue
+        if str(f.resolve()) in referenced:
+            continue
+        if any(f".{lease}." in f.name for lease in active):
             continue
         if f.stat().st_mtime >= cutoff:
             continue
-        if ".partial" in f.name or f.name.count(".") >= 2:
-            f.unlink(missing_ok=True)
-            removed += 1
+        f.unlink(missing_ok=True)
+        removed += 1
     return removed
 
 

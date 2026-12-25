@@ -89,22 +89,30 @@ class VideoWorkerTests(unittest.TestCase):
         root.mkdir()
         os.environ["MEDIA_ROOT"] = str(root)
         self.addCleanup(os.environ.pop, "MEDIA_ROOT", None)
-        kept = root / "kept.mp4"
+        job = "11111111-2222-3333-4444-555555555555"
+        token = "a" * 32
+        kept = root / f"{job}.{token}.mp4"
         kept.write_bytes(b"x")
         mid = self.db.new_media("alice", "video")
-        self.db.claim_media(mid, "t1")
-        self.db.complete_media(mid, str(kept), "t1")
-        stale_partial = root / "job.abc.partial.mp4"
-        stale_attempt = root / "job.abc.mp4"
-        fresh_partial = root / "other.def.partial.mp4"
-        for f in (stale_partial, stale_attempt, fresh_partial):
+        self.db.claim_media(mid, token)
+        self.db.complete_media(mid, str(kept), token)
+        stale_partial = root / f"{job}.{'b' * 32}.partial.mp4"
+        stale_attempt = root / f"{job}.{'c' * 32}.mp4"
+        fresh_partial = root / f"{job}.{'d' * 32}.partial.mp4"
+        foreign = root / "notes.mp4"  # not an attempt name: never touched
+        live_lease = root / f"{job}.{'e' * 32}.mp4"  # belongs to an active lease
+        live = self.db.new_media("alice", "video")
+        self.db.claim_media(live, "e" * 32)
+        for f in (stale_partial, stale_attempt, fresh_partial, foreign, live_lease):
             f.write_bytes(b"x")
         old = time.time() - 7200
-        os.utime(stale_partial, (old, old))
-        os.utime(stale_attempt, (old, old))
+        for f in (stale_partial, stale_attempt, foreign, live_lease):
+            os.utime(f, (old, old))
         self.assertEqual(worker.cleanup_orphans(self.db), 2)
         self.assertTrue(kept.exists())
         self.assertTrue(fresh_partial.exists())
+        self.assertTrue(foreign.exists())
+        self.assertTrue(live_lease.exists())
         self.assertFalse(stale_partial.exists())
         self.assertFalse(stale_attempt.exists())
 

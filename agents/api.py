@@ -26,7 +26,7 @@ from agents.observability import (
     setup_tracing,
 )
 from agents.context import trim_conversation
-from agents.models import capabilities as model_capabilities
+from agents.models import capabilities as model_capabilities, remote_context, server_context
 from agents.providers import ProviderUnavailable, SYSTEM, stream_chat, complete, transcribe
 from agents.store import Store
 from agents.tools.schema import Prompt, definitions, dispatch
@@ -91,6 +91,20 @@ def create_app(store=None):
             raise HTTPException(401, "Metrics token required")
         payload, content_type = metrics_payload()
         return Response(payload, media_type=content_type)
+
+    @app.get("/capabilities/vllm")
+    def vllm_capabilities(user=Depends(owner)):
+        p = provider("VLLM")
+        if not p.url:
+            raise HTTPException(503, "VLLM provider not configured")
+        caps = model_capabilities(p.model)
+        remote = remote_context(p.url, p.key)
+        return {
+            "configured_context": server_context(),
+            "remote_max_model_len": remote,
+            "model": caps,
+            "in_sync": remote is None or remote >= caps["context"],
+        }
 
     @app.get("/capabilities")
     def capabilities(user=Depends(owner)):

@@ -39,3 +39,27 @@ def capabilities(model_name):
             break
     caps["context"] = min(caps["context"], server_context())
     return {"model": model_name, **caps}
+
+
+def remote_context(url, key="", timeout=5.0):
+    """Ask a vLLM server for its actual max_model_len (OpenAI-compatible /models).
+
+    Returns None when the server is unreachable or does not report the field.
+    """
+    if not url:
+        return None
+    import httpx
+
+    try:
+        headers = {"Authorization": f"Bearer {key}"} if key else {}
+        with httpx.Client(trust_env=False, timeout=timeout) as c:
+            r = c.get(url.rstrip("/") + "/models", headers=headers)
+            r.raise_for_status()
+            data = r.json()
+    except Exception:
+        return None
+    models = data.get("data", []) if isinstance(data, dict) else []
+    for model in models:
+        if isinstance(model, dict) and isinstance(model.get("max_model_len"), int):
+            return model["max_model_len"]
+    return None

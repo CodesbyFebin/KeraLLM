@@ -5,6 +5,12 @@ does not imply a published model checkpoint or a stable API release.
 
 ## Unreleased
 
+### RC8 phase 2 (26 Dec 2026)
+
+- Orphan cleanup: exact attempt-file pattern, active-lease exclusion, single-connection read.
+- `models.remote_context` + `GET /capabilities/vllm` verify the server's actual `max_model_len`.
+- KeraGuard `promptVerdict` (English/Malayalam injection and unsafe-request refusal).
+
 ### RC8 — concurrency hardening and server-limit sync (26 Dec 2026)
 
 - Media lease tokens (migration 4, `media.lease`): `claim_media`, token-bound

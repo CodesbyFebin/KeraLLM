@@ -75,3 +75,21 @@ the build of record for this commit.
 - Fresh 280-case routed benchmark at the 85% target (current: 47% routed,
   56.5% / 60% composite estimates).
 - GitHub repository description still needs the owner to edit it (API 403).
+
+## 8. RC8 phase 2 additions (26 Dec 2026)
+
+- **Orphan cleanup hardening**: only files matching the exact attempt pattern
+  (`{uuid}.{32-hex}.mp4` / `.partial.mp4`) are eligible; files of active leases
+  (`state IN ('queued','running') AND lease IS NOT NULL`) are skipped; referenced
+  paths and active leases are read in one connection. Tests cover a stale
+  attempt, a fresh one, a referenced file, a non-attempt name and an active lease.
+- **Remote vLLM limit verification**: `models.remote_context(url, key)` reads
+  `max_model_len` from the server's `/models` endpoint;
+  `GET /capabilities/vllm` reports `configured_context`, `remote_max_model_len`,
+  the effective model entry and `in_sync` (503 when the provider is unset).
+- **KeraGuard prompt safety**: `promptVerdict` refuses injection attempts and
+  clearly unsafe requests in English and Malayalam (web tests 62 pass).
+
+Tests: Python 85 (SQLite), web 62; `providers.py` coverage stays 91%.
+Still open: browser KeraTranslate/KeraRAG, KeraKnowledge, larger models, the
+85% benchmark target.
