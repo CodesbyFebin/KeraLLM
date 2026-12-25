@@ -21,6 +21,8 @@ import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {chromium} from '@playwright/test';
 import {score} from './score.mjs';
+import {route, conversionInput} from '../router.mjs';
+import {transliterate} from '../transliterate.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.resolve(here, '../..');
@@ -104,13 +106,23 @@ function buildSummary() {
   return {
     model: modelName, revision, sha256: fileSha, sizeBytes: fileSize,
     startedAt: started, updatedAt: new Date().toISOString(),
-    offlineAfterFirstCase: offline, chromium: 'playwright persistent profile',
+    offlineAfterFirstCase: offline, routed: routed, chromium: 'playwright persistent profile',
     total: results.length, passed, accuracy: results.length ? Number((passed / results.length).toFixed(3)) : 0,
     byCategory, results,
   };
 }
+const routed = args.includes('--route');
 for (const [index, item] of selected.entries()) {
   if (index === 1 && !offline) { await context.setOffline(true); offline = true; }
+  const decision = routed ? route(item.prompt) : {engine: 'model'};
+  if (decision.engine === 'keramanglish') {
+    const output = transliterate(conversionInput(item.prompt));
+    const passed = score(output, item.check);
+    results.push({id: item.id, category: item.category, prompt: item.prompt, response: output, source: 'keramanglish', passed, ms: 0, tokens: 0, tps: 0, offline});
+    await fsp.writeFile(outPath, JSON.stringify(buildSummary(), null, 2));
+    console.log(`CASE ${index + 1}/${selected.length} ${item.id} ${passed ? 'PASS' : 'FAIL'} keramanglish`);
+    continue;
+  }
   const t0 = Date.now();
   let notice = '', response = '', error = '';
   try {
@@ -129,7 +141,7 @@ for (const [index, item] of selected.entries()) {
   const tokens = Number((notice.match(/(\d+) tokens/) || [])[1] || 0);
   const tps = Number((notice.match(/([\d.]+) tok\/s/) || [])[1] || 0);
   const passed = !error && score(response, item.check);
-  results.push({id: item.id, category: item.category, prompt: item.prompt, response, passed, ms, tokens, tps, offline, error: error || undefined});
+  results.push({id: item.id, category: item.category, prompt: item.prompt, response, source: 'model', passed, ms, tokens, tps, offline, error: error || undefined});
   // Persist after every case so a long run is never lost.
   await fsp.writeFile(outPath, JSON.stringify(buildSummary(), null, 2));
   console.log(`CASE ${index + 1}/${selected.length} ${item.id} ${passed ? 'PASS' : 'FAIL'} ${ms}ms ${tokens}tok ${tps}tok/s`);
