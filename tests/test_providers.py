@@ -5,9 +5,10 @@ import json
 import os
 import threading
 import unittest
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from agents.providers import ProviderUnavailable, complete, require, stream_chat
+from agents.providers import ProviderUnavailable, complete, media_bytes, require, save_bytes, search, storage_path, stream_chat, transcribe
 
 
 def sse(obj):
@@ -17,22 +18,38 @@ def sse(obj):
 class Handler(BaseHTTPRequestHandler):
     script = []
     bodies = []
+    paths = []
+    get_json = {"results": [{"title": "Kerala", "url": "https://example.org", "content": "snippet"}]}
 
     def log_message(self, *args):
         pass
 
+    def _send(self, data, content_type):
+        self.send_response(200)
+        self.send_header("content-type", content_type)
+        self.send_header("content-length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        Handler.paths.append(self.path)
+        self._send(json.dumps(Handler.get_json).encode(), "application/json")
+
     def do_POST(self):
+        Handler.paths.append(self.path)
         length = int(self.headers.get("content-length", 0))
-        body = json.loads(self.rfile.read(length) or b"{}")
+        raw = self.rfile.read(length)
+        try:
+            body = json.loads(raw or b"{}")
+        except ValueError:
+            body = {"_raw": raw[:200].decode("utf-8", "replace")}
         Handler.bodies.append(body)
         step = Handler.script.pop(0)
         if "json" in step:
-            data = json.dumps(step["json"]).encode()
-            self.send_response(200)
-            self.send_header("content-type", "application/json")
-            self.send_header("content-length", str(len(data)))
-            self.end_headers()
-            self.wfile.write(data)
+            self._send(json.dumps(step["json"]).encode(), "application/json")
+            return
+        if "bytes" in step:
+            self._send(step["bytes"], step.get("content_type", "application/octet-stream"))
             return
         self.send_response(200)
         self.send_header("content-type", "text/event-stream")
@@ -59,6 +76,7 @@ class ProviderTests(unittest.TestCase):
         self.addCleanup(self.restore_env)
         Handler.script = []
         Handler.bodies = []
+        Handler.paths = []
         os.environ["VLLM_BASE_URL"] = self.base
         os.environ["VLLM_MODEL_NAME"] = "test-model"
         os.environ["VLLM_API_KEY"] = "test-key"
@@ -135,6 +153,61 @@ class ProviderTests(unittest.TestCase):
         events = asyncio.run(self.collect([{"role": "user", "content": "hi"}], [{"type": "function"}], execute))
         self.assertEqual(events[0]["result"], {"error": "Tool failed; no result was produced"})
         self.assertEqual(events[-1]["text"], "sorry")
+
+    def test_media_bytes_returns_png_and_wav(self):
+        png = b"\x89PNG\r\n\x1a\n" + b"0" * 16
+        wav = b"RIFF" + b"0" * 32
+        os.environ["FLUX_BASE_URL"] = self.base
+        os.environ["FLUX_MODEL_NAME"] = "flux"
+        os.environ["TTS_BASE_URL"] = self.base
+        os.environ["TTS_MODEL_NAME"] = "tts"
+        Handler.script = [{"bytes": png, "content_type": "image/png"}]
+        self.assertEqual(asyncio.run(media_bytes("FLUX", "/images/generations", {"prompt": "x"})), png)
+        Handler.script = [{"bytes": wav, "content_type": "audio/wav"}]
+        self.assertEqual(asyncio.run(media_bytes("TTS", "/audio/speech", {"input": "x"})), wav)
+
+    def test_media_bytes_accepts_base64_json_images_and_rejects_wrong_types(self):
+        import base64
+
+        png = b"\x89PNG\r\n\x1a\n" + b"0" * 16
+        os.environ["FLUX_BASE_URL"] = self.base
+        os.environ["FLUX_MODEL_NAME"] = "flux"
+        os.environ["TTS_BASE_URL"] = self.base
+        os.environ["TTS_MODEL_NAME"] = "tts"
+        Handler.script = [{"json": {"data": [{"b64_json": base64.b64encode(png).decode()}]}}]
+        self.assertEqual(asyncio.run(media_bytes("FLUX", "/images/generations", {})), png)
+        Handler.script = [{"bytes": b"<html>", "content_type": "text/html"}]
+        with self.assertRaises(ProviderUnavailable):
+            asyncio.run(media_bytes("FLUX", "/images/generations", {}))
+        Handler.script = [{"json": {"nope": 1}}]
+        with self.assertRaises(ProviderUnavailable):
+            asyncio.run(media_bytes("TTS", "/audio/speech", {}))
+
+    def test_transcribe_and_search(self):
+        os.environ["STT_BASE_URL"] = self.base
+        os.environ["STT_MODEL_NAME"] = "stt"
+        os.environ["SEARCH_BASE_URL"] = self.base
+        os.environ.pop("SEARCH_MODEL_NAME", None)
+        Handler.script = [{"json": {"text": "നമസ്കാരം"}}]
+        self.assertEqual(asyncio.run(transcribe(b"RIFF", "audio/wav")), "നമസ്കാരം")
+        results = asyncio.run(search("kerala"))
+        self.assertEqual(results, [{"title": "Kerala", "url": "https://example.org", "snippet": "snippet"}])
+        self.assertIn("/search", Handler.paths[-1])
+        with self.assertRaises(ProviderUnavailable):
+            os.environ.pop("SEARCH_BASE_URL")
+            asyncio.run(search("kerala"))
+
+    def test_save_bytes_writes_the_file_atomically(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as root:
+            os.environ["MEDIA_ROOT"] = root
+            path = save_bytes("job-1", ".png", b"data")
+            self.assertTrue(Path(path).exists())
+            self.assertEqual(Path(path).read_bytes(), b"data")
+            self.assertFalse(list(Path(root).glob("*.partial")))
+            self.assertEqual(storage_path("job-2", ".wav").parent, Path(root).resolve())
+            os.environ.pop("MEDIA_ROOT")
 
 
 if __name__ == "__main__":

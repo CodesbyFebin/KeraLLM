@@ -35,6 +35,13 @@ MIGRATIONS = (
             "ALTER TABLE media ADD COLUMN session_id TEXT",
         ),
     ),
+    (
+        3,
+        "media_heartbeat",
+        (
+            "ALTER TABLE media ADD COLUMN heartbeat DOUBLE PRECISION",
+        ),
+    ),
 )
 
 

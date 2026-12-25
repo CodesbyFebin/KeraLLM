@@ -5,6 +5,17 @@ does not imply a published model checkpoint or a stable API release.
 
 ## Unreleased
 
+### RC7 — production hardening (26 Dec 2026)
+
+- `agents/models.py`: model capability registry (context, max output, tool parser, thinking).
+- `agents/context.py`: tokenizer-aware counting (`KERALLM_TOKENIZER`), tool-schema and
+  tool-call costs, tool-result-safe trimming; `stream_chat` recalculates the budget
+  before every request (each tool round).
+- Video worker: heartbeat thread, lease-fenced `complete_media`, migration 3
+  (`media.heartbeat`), periodic stale-job recovery thread in `run_worker.py`.
+- Tests: 74 SQLite / 78 PostgreSQL; `providers.py` coverage 91% (target 85%).
+  Record: `docs/RC7-VERIFICATION.md`.
+
 ### Fixed (remediation pass, 26 Dec 2026)
 
 - README no longer advertises 7B weights, FLUX 3, Maya 2 TTS, Pipecat barge-in or

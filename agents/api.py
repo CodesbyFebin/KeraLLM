@@ -25,7 +25,7 @@ from agents.observability import (
     observe_request,
     setup_tracing,
 )
-from agents.context import estimate_tokens, trim_history
+from agents.context import trim_conversation
 from agents.providers import ProviderUnavailable, SYSTEM, stream_chat, complete, transcribe
 from agents.store import Store
 from agents.tools.schema import Prompt, definitions, dispatch
@@ -157,19 +157,23 @@ def create_app(store=None):
         rows = await run_in_threadpool(db.messages, user, sid)
         if rows is None:
             raise HTTPException(404, "Session not found")
-        trimmed = trim_history(
-            [{"role": r["role"], "content": r["content"]} for r in rows],
-            body.prompt,
-            system_tokens=estimate_tokens(SYSTEM),
+        caps = capabilities(provider("VLLM").model)
+        output_cap = min(caps["max_output"], 1024)
+        trimmed = trim_conversation(
+            [{"role": "system", "content": SYSTEM}, *[{"role": r["role"], "content": r["content"]} for r in rows]],
+            context_tokens=caps["context"],
+            output_tokens=output_cap,
+            tools=definitions(),
         )
-        history = [*trimmed, {"role": "user", "content": body.prompt}]
+        history = [*trimmed[1:], {"role": "user", "content": body.prompt}]
 
         async def events():
             answer = []
             artifacts = []
             try:
                 async for event in stream_chat(
-                    history, definitions(), lambda name, args: dispatch(db, user, name, args, session_id=sid)
+                    history, definitions(), lambda name, args: dispatch(db, user, name, args, session_id=sid),
+                    max_tokens=output_cap, context_tokens=caps["context"],
                 ):
                     if event["type"] == "token":
                         answer.append(event["text"])

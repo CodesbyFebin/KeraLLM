@@ -30,6 +30,42 @@ class VideoWorkerTests(unittest.TestCase):
         self.assertEqual(self.db.media("alice", fresh)["state"], "running")
         self.assertEqual(self.db.media("alice", done)["state"], "completed")
 
+    def test_heartbeat_keeps_a_long_running_job_alive(self):
+        mid = self.db.new_media("alice", "video")
+        self.db.set_media(mid, "running")
+        with self.db.connection() as c:
+            self.db.run(c, "UPDATE media SET created=? WHERE id=?", (time.time() - worker.STALE_SECONDS - 60, mid))
+        self.db.touch_media(mid)
+        self.assertEqual(worker.expire_stale(self.db), 0)
+        self.assertEqual(self.db.media("alice", mid)["state"], "running")
+
+    def test_completion_is_lease_fenced(self):
+        mid = self.db.new_media("alice", "video")
+        self.db.set_media(mid, "running")
+        self.assertTrue(self.db.complete_media(mid, "/tmp/a.mp4"))
+        self.assertFalse(self.db.complete_media(mid, "/tmp/b.mp4"))
+        self.assertEqual(self.db.media("alice", mid)["path"], "/tmp/a.mp4")
+        lost = self.db.new_media("alice", "video")
+        self.db.set_media(lost, "failed")
+        self.assertFalse(self.db.complete_media(lost, "/tmp/c.mp4"))
+
+    def test_recovery_loop_expires_stale_jobs(self):
+        import threading
+        from inference.video import run_worker
+
+        old = self.db.new_media("alice", "video")
+        with self.db.connection() as c:
+            self.db.run(c, "UPDATE media SET created=? WHERE id=?", (time.time() - worker.STALE_SECONDS - 60, old))
+        stop = threading.Event()
+        t = threading.Thread(target=run_worker.recover_forever, args=(stop, 0.01, lambda: self.db), daemon=True)
+        t.start()
+        deadline = time.time() + 5
+        while time.time() < deadline and self.db.media("alice", old)["state"] != "failed":
+            time.sleep(0.02)
+        stop.set()
+        t.join(timeout=2)
+        self.assertEqual(self.db.media("alice", old)["state"], "failed")
+
     def test_pipeline_is_loaded_once(self):
         worker._PIPELINE = None
         calls = []

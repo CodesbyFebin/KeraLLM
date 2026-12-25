@@ -166,6 +166,18 @@ class Store:
         with self.connection() as c:
             self.run(c, "UPDATE media SET state=?,path=? WHERE id=?", (state, path, mid))
 
+    def touch_media(self, mid, when=None):
+        """Heartbeat: the worker still owns this job."""
+        with self.connection() as c:
+            self.run(c, "UPDATE media SET heartbeat=? WHERE id=?", (when or time.time(), mid))
+
+    def complete_media(self, mid, path):
+        """Lease-fenced completion: succeeds only if the row is still running."""
+        with self.connection() as c:
+            return self.run(
+                c, "UPDATE media SET state='completed',path=? WHERE id=? AND state='running'", (path, mid)
+            ).rowcount > 0
+
     def media(self, owner, mid):
         with self.connection() as c:
             row = self.run(c, "SELECT * FROM media WHERE id=? AND owner=?", (mid, owner)).fetchone()
