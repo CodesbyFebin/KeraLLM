@@ -60,7 +60,9 @@ does not imply a published model checkpoint or a stable API release.
   revision + SHA-256), `enable_thinking=false` for wllama chat, 200-case authored
   Malayalam benchmark (9 categories) with a real browser runner, storage quota
   detection before model downloads, and a persistent-profile Playwright config
-  for live offline tests (docs/RC3-VERIFICATION.md).
+  for live offline tests (docs/RC3-VERIFICATION.md). Measured with the real
+  wllama path, 199/200 cases offline: Qwen3-0.6B 75/200 (37.5%) vs SmolLM2-135M
+  38/200 (19.0%); neither meets the proposed quality targets.
 
 ## Earlier work
 
