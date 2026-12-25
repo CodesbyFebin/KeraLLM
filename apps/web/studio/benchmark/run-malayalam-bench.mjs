@@ -41,9 +41,24 @@ const profile = arg('profile', '/tmp/kerallm-bench-profile');
 if (!ggufPath) throw Error('--gguf <path> is required');
 
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.zip': 'application/zip', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml'};
+// Map URL paths to files once at startup; request input is only a lookup key and
+// never becomes part of a filesystem path.
+async function listFiles(dir, prefix = '') {
+  const map = new Map();
+  for (const entry of await fsp.readdir(dir, {withFileTypes: true})) {
+    const url = prefix + '/' + entry.name;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) for (const [k, v] of await listFiles(full, url)) map.set(k, v);
+    else map.set(url, full);
+  }
+  return map;
+}
+const files = await listFiles(publicRoot);
 const server = http.createServer((req, res) => {
-  const file = path.resolve(publicRoot, '.' + decodeURIComponent(req.url.split('?')[0]));
-  if (file !== publicRoot && !file.startsWith(publicRoot + path.sep)) { res.writeHead(403); res.end('forbidden'); return; }
+  let url;
+  try { url = decodeURIComponent(req.url.split('?')[0]); } catch { res.writeHead(400); res.end('bad request'); return; }
+  const file = files.get(url);
+  if (!file) { res.writeHead(404); res.end('not found'); return; }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); res.end('not found'); return; }
     res.writeHead(200, {'content-type': types[path.extname(file)] || 'application/octet-stream'});
