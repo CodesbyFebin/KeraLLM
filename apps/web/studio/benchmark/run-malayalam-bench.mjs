@@ -20,6 +20,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {chromium} from '@playwright/test';
+import {score} from './score.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.resolve(here, '../..');
@@ -56,30 +57,6 @@ const cases = (await fsp.readFile(path.join(here, 'malayalam-200.jsonl'), 'utf8'
 const selected = limit > 0 ? cases.slice(0, limit) : cases;
 
 const mlCount = text => (text.match(/[\u0D00-\u0D7F]/g) || []).length;
-const wordsOf = text => text.split(/\s+/).filter(Boolean);
-function score(response, check) {
-  const text = String(response || '').trim();
-  const lower = text.toLowerCase();
-  const has = list => list.some(k => lower.includes(String(k).toLowerCase()));
-  switch (check.type) {
-    case 'any': return has(check.any);
-    case 'malayalam_any': return mlCount(text) >= (check.min_chars || 1) && has(check.any);
-    case 'malayalam_min': return mlCount(text) >= check.min_chars;
-    case 'choice': {
-      const m = text.match(/\b([ABC])\b/);
-      return m ? m[1] === check.letter : lower.includes(String(check.text).toLowerCase());
-    }
-    case 'word_count': return wordsOf(text).length === check.n && (!check.any || has(check.any));
-    case 'uppercase': return /[A-Za-z]/.test(text) && text === text.toUpperCase();
-    case 'comma_parts': return text.split(',').length === check.n;
-    case 'startswith': return lower.startsWith(String(check.prefix).toLowerCase());
-    case 'endswith': return text.endsWith(check.suffix);
-    case 'sentence_count': return (text.match(/[.!?।]+/g) || []).length === check.n;
-    case 'number_only': return /^\s*\d+\s*$/.test(text) && text.trim() === check.value;
-    case 'bullet_lines': return text.split('\n').filter(l => /^\s*-\s+/.test(l)).length === check.n;
-    default: return false;
-  }
-}
 
 const context = await chromium.launchPersistentContext(profile, {
   executablePath: process.env.CHROMIUM_PATH || undefined,
