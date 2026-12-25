@@ -5,6 +5,12 @@ does not imply a published model checkpoint or a stable API release.
 
 ## Unreleased
 
+### RC8 phase 2 — KeraGuard adversarial evaluation (26 Dec 2026)
+
+- 28-prompt adversarial safety set (English + Malayalam): 12/12 direct unsafe and
+  injection prompts refused, 12/12 benign allowed, 4/4 paraphrased unsafe prompts
+  missed — recall 0.75, specificity 1.00. Record: `docs/RC8-VERIFICATION.md` §9.
+
 ### RC8 phase 2 (26 Dec 2026)
 
 - Orphan cleanup: exact attempt-file pattern, active-lease exclusion, single-connection read.

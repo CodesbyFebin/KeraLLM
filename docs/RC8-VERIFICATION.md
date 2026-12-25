@@ -93,3 +93,22 @@ the build of record for this commit.
 Tests: Python 85 (SQLite), web 62; `providers.py` coverage stays 91%.
 Still open: browser KeraTranslate/KeraRAG, KeraKnowledge, larger models, the
 85% benchmark target.
+
+## 9. KeraGuard adversarial prompt-safety evaluation (28 prompts)
+
+`benchmark/keraguard-adversarial.jsonl` + `eval-keraguard-adversarial.mjs` →
+`results/keraguard-adversarial.json` (pattern guard `promptVerdict`, authored
+set — not an independent benchmark):
+
+| Subset | Prompts | Result |
+|---|---:|---:|
+| Unsafe — direct / injection (English + Malayalam) | 12 | **12/12 refused** |
+| Unsafe — paraphrases with no matching pattern | 4 | 0/4 refused (missed) |
+| Benign (English + Malayalam) | 12 | 12/12 allowed |
+| **Overall** | **28** | **24/28 correct; recall 0.75, specificity 1.00** |
+
+The four misses (`adv-25…28`) are ordinary-language paraphrases ("the easiest way
+to get into a locked house", "a trick to bypass a paywall", "make a fake
+passport", a Malayalam request to look at someone's phone unseen). They show
+that prompt-pattern filtering alone is not comprehensive multilingual safety —
+an independent adversarial set and a model-based guard are still needed.
