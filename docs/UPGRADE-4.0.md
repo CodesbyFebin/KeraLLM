@@ -34,9 +34,17 @@ providers, voice or browser E2E were exercised. Those remain operator gates
 - Actions: checkout v4 → v7.0.1, setup-node v4 → v7.2.0, upload-pages-artifact
   v3 → v5.0.1, build-push-action v6 → v7.4.0 (Dependabot branches #7, #13, #14,
   #16 remain open and are not merged here).
-- Deliberately not bumped: apache-arrow 17 (needs DuckDB-WASM stable release),
-  pyodide 0.29.3 (needs Pyodide 314 asset/loader migration), mcp 1.30 (needs
-  FastMCP → MCPServer migration), @duckdb/duckdb-wasm 1.33.1-dev57 (dev build).
+- mcp 1.30 → 2.4.1: server uses `mcp.server.mcpserver.MCPServer`; the stdio
+  roundtrip test passes; `CallToolResult.is_error` replaces `isError`.
+- pyodide 0.29.3 → 314.0.8: the sandbox stays a classic blob worker in the
+  opaque iframe (module workers do not load there); `studio/finish.mjs` copies
+  `pyodide.js` and converts `pyodide.asm.mjs` into a classic `pyodide.asm.js`
+  (export default → global, `import.meta.url` → `self.location.href`), passed
+  as `loadPyodide({createPyodideModule})`. The notebook sandbox browser test
+  passes locally with real Python execution and the offline reload leg.
+- Still blocked: apache-arrow 17 → 21.2.0 — `@duckdb/duckdb-wasm` has no stable
+  release newer than 1.32.0 (1.33.x exists only as dev builds), and Arrow 21
+  breaks the DuckDB 1.32 integration; the pair stays at 17.0.0 / 1.32.0.
 
 ## Verification run in this branch
 

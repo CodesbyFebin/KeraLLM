@@ -4,7 +4,13 @@ import {readdir,copyFile,mkdir,writeFile,readFile} from 'node:fs/promises';impor
 const req=createRequire(import.meta.url);const tr=createRequire(req.resolve('@huggingface/transformers'));const ort=dirname(tr.resolve('onnxruntime-web'));const dist=resolve('public/studio');await mkdir(resolve(dist,'ort'),{recursive:true});
 for(const f of await readdir(ort))if(/^ort-wasm-simd-threaded.*\.(wasm|mjs)$/.test(f))await copyFile(resolve(ort,f),resolve(dist,'ort',f));
 const py=dirname(req.resolve('pyodide/package.json'));await mkdir(resolve(dist,'python'),{recursive:true});
-for(const f of ['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'])await copyFile(resolve(py,f),resolve(dist,'python',f));
+for(const f of ['pyodide.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'])await copyFile(resolve(py,f),resolve(dist,'python',f));
+// Pyodide 314 ships the asm loader as an ES module. The sandbox worker is a classic
+// blob worker in an opaque origin (module workers do not load there), so expose the
+// default export as a global and pass it as loadPyodide({createPyodideModule}).
+const asmSource=await readFile(resolve(py,'pyodide.asm.mjs'),'utf8');
+if(!asmSource.includes('export default _createPyodideModule;'))throw Error('Unexpected Pyodide asm module layout');
+await writeFile(resolve(dist,'python','pyodide.asm.js'),asmSource.replace('export default _createPyodideModule;','self._createPyodideModule = _createPyodideModule;').replaceAll('import.meta.url','self.location.href'));
 const sql=dirname(req.resolve('@duckdb/duckdb-wasm/dist/duckdb-browser-eh.worker.js'));await mkdir(resolve(dist,'duckdb'),{recursive:true});
 for(const f of ['duckdb-browser-eh.worker.js','duckdb-eh.wasm'])await copyFile(resolve(sql,f),resolve(dist,'duckdb',f));
 const fontDir=dirname(req.resolve('@fontsource/noto-sans-malayalam/package.json'));

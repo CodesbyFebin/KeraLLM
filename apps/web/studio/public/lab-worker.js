@@ -15,7 +15,7 @@ self.onmessage=async ({data})=>{
    if(!asset)throw Error('Notebook network access disabled');
    return new Response(asset[0],{headers:{'Content-Type':asset[1]}});
   }});
-  const py=await loadPyodide({indexURL:base,packageBaseUrl:base,lockFileContents:new TextDecoder().decode(data.lock),jsglobals:Object.freeze(Object.create(null)),
+  const py=await loadPyodide({indexURL:base,packageBaseUrl:base,lockFileContents:new TextDecoder().decode(data.lock),jsglobals:Object.freeze(Object.create(null)),createPyodideModule:self._createPyodideModule,
    stdout:s=>send('output',s),stderr:s=>send('output',s)});
   files.clear();
   py.globals.set('_dataset_json',JSON.stringify(data.dataset));

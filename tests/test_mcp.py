@@ -72,7 +72,7 @@ class MCPTests(unittest.TestCase):
                                 },
                             )
                             result = await session.call_tool("list_sessions", {})
-                            self.assertFalse(result.isError)
+                            self.assertFalse(result.is_error)
                             self.assertIn("Real MCP session", str(result))
 
                 asyncio.run(main())

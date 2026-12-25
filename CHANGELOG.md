@@ -48,7 +48,9 @@ does not imply a published model checkpoint or a stable API release.
 - **Web:** CSP for the application routes; KeraLearn audio deduplicated (one
   source in `studio/public/learn/lesson-data`, synced at build time).
 - **Dependencies:** next 16.5.3, react/react-dom 19.3.1, vite 8.4.6,
-  typescript 7.1.2; pinned vllm/vllm-openai:v0.36.0 default.
+  typescript 7.1.2, mcp 2.4.1 (MCPServer), pyodide 314.0.8 (classic-worker
+  asm loader); pinned vllm/vllm-openai:v0.36.0 default. apache-arrow stays at
+  17.0.0 until @duckdb/duckdb-wasm ships a stable compatible release.
 - **Versions/docs:** one 4.0.0 version across pyproject, root and web packages and
   the FastAPI app; Next.js 16 references corrected.
 
