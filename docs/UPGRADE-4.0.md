@@ -54,6 +54,14 @@ pnpm build                                  # then git status: clean
 
 Node 24.24.0 and Node 26.15.1 both ran typecheck, tests and build.
 
+## Known advisories accepted temporarily
+
+- Pillow 13.0.0: CVE-2026-137940 (ImageMath divide/modulo crash on a crafted
+  mode-I TIFF). Fixed in Pillow 13.1.0, which is not yet published on PyPI
+  (checked 25 Dec 2026). KeraLLM only calls `Image.verify()` on uploaded
+  PNG/JPEG files and never uses ImageMath. `dependency-audit.yml` ignores this
+  one ID with a comment; remove the ignore once the lock resolves >= 13.1.0.
+
 ## Not verified in this change
 
 - Real GPU/model inference, WebGPU/WebLLM, GGUF, ONNX, hosted vLLM/Sarvam calls,

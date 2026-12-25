@@ -56,4 +56,8 @@ jobs:
       - run: uv sync --frozen --extra dev --extra observability
       - run: uv pip install --python .venv/bin/python -r training/v3/requirements.txt
       - run: uv pip install --python .venv/bin/python pip-audit==2.10.1
-      - run: uv run --no-sync python -m pip_audit --local --skip-editable
+      # CVE-2026-137940: Pillow <=13.0.0 ImageMath divide/modulo crash on a crafted
+      # mode-I TIFF. Fixed in 13.1.0, not yet on PyPI (2026-12-25). KeraLLM only
+      # calls Image.verify() on PNG/JPEG uploads and never uses ImageMath. Remove
+      # this ignore once uv.lock resolves Pillow >= 13.1.0.
+      - run: uv run --no-sync python -m pip_audit --local --skip-editable --ignore-vuln CVE-2026-137940
