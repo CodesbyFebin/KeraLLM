@@ -8,7 +8,7 @@
 // Usage:
 //   node studio/benchmark/run-malayalam-bench.mjs --gguf /path/model.gguf \
 //     --model-name "Qwen3-0.6B-Q4_K_M.gguf" --revision <hf-sha> --sha256 <file-sha256> \
-//     --out results.json [--limit N] [--profile /tmp/bench-profile] [--port 4193]
+//     --out results.json [--cases file.jsonl] [--limit N] [--profile dir] [--port 4193]
 //
 // Scoring is deterministic keyword/format matching on authored cases; it is a
 // reproducible smoke benchmark, not a native-speaker quality review.
@@ -67,7 +67,8 @@ const server = http.createServer((req, res) => {
 });
 await new Promise(resolve => server.listen(port, '127.0.0.1', resolve));
 
-const cases = (await fsp.readFile(path.join(here, 'malayalam-200.jsonl'), 'utf8'))
+const casesFile = arg('cases', path.join(here, 'malayalam-200.jsonl'));
+const cases = (await fsp.readFile(casesFile, 'utf8'))
   .split('\n').filter(Boolean).map(line => JSON.parse(line));
 const selected = limit > 0 ? cases.slice(0, limit) : cases;
 

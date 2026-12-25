@@ -63,6 +63,12 @@ does not imply a published model checkpoint or a stable API release.
   for live offline tests (docs/RC3-VERIFICATION.md). Measured with the real
   wllama path, 199/200 cases offline: Qwen3-0.6B 75/200 (37.5%) vs SmolLM2-135M
   38/200 (19.0%); neither meets the proposed quality targets.
+- **RC4 Malayalam native intelligence:** KeraManglish rule-based Manglish →
+  Malayalam transliteration engine (`studio/transliterate.mjs`, 24/25 on the
+  benchmark conversion cases vs Qwen3's 1/25; 10/10 on held-out), KeraRouter
+  task/hardware routing (`studio/router.mjs`, system-level score 49.0% vs
+  37.5% model-only), and an 80-case held-out benchmark
+  (`malayalam-heldout-80.jsonl`) run with Qwen3-0.6B (docs/RC4-VERIFICATION.md).
 
 ## Earlier work
 

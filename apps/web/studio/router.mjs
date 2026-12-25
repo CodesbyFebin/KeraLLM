@@ -1,0 +1,29 @@
+/** KeraRouter — task- and hardware-aware routing for the Studio.
+ *
+ * Deterministic, offline decisions:
+ *  - Manglish → Malayalam conversion requests go to the KeraManglish engine.
+ *  - Everything else uses a model: WebLLM when WebGPU is available, the imported
+ *    GGUF (wllama) when one is loaded, otherwise the Transformers.js ONNX model.
+ *  - Translation currently has no dedicated engine and falls back to the model.
+ */
+
+export function detectTask(prompt) {
+  const text = String(prompt || '');
+  if (/മലയാളം ലിപിയിൽ എഴുതുക|transliterat|convert .*malayalam script/i.test(text)) return 'transliterate';
+  if (/^\s*translate\b.*\bmalayalam\b/i.test(text) || /translate to malayalam/i.test(text)) return 'translate';
+  return 'chat';
+}
+
+export function route(prompt, hardware = {}) {
+  const task = detectTask(prompt);
+  if (task === 'transliterate') return {task, engine: 'keramanglish'};
+  const engine = hardware.webgpu ? 'webllm' : hardware.gguf ? 'wllama' : 'transformers';
+  return {task, engine, dedicated: false};
+}
+
+/** The sentence to transliterate when the prompt is a conversion request. */
+export function conversionInput(prompt) {
+  const text = String(prompt || '');
+  const i = text.lastIndexOf(': ');
+  return i >= 0 ? text.slice(i + 2) : text;
+}
