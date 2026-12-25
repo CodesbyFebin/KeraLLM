@@ -80,3 +80,55 @@ safety 46.7% / 40.0% — the model answers without a grounded corpus or guard.
 - KeraKnowledge licensed corpus; KeraGuard abstention/validation.
 - Larger models (Qwen3-1.7B/4B, Gemma 3, Sarvam open weights) — memory limit.
 - Human review of transliteration/translation accuracy.
+
+## 6. RC5 Phase 2 additions
+
+### KeraGuard — grounding validation and abstention
+
+`apps/web/studio/guard.mjs` (+ `tests/guard.test.mjs`): an answer is grounded
+when it shares a content token (length ≥ 3, stop-words excluded, inflection-
+tolerant containment) with the supplied context; ungrounded answers are flagged
+for abstention (`abstentionText`, `isAbstention`).
+
+Evaluated on the RAG cases against the recorded Qwen3-0.6B answers
+(`benchmark/eval-keraguard.mjs`, `results/keraguard-rag-*.json`):
+
+| Set | RAG cases | Scorer passed | Grounded | Flagged | Flagged that were wrong | Ungrounded but passed |
+|---|---:|---:|---:|---:|---:|---:|
+| 200-case | 20 | 6 | 11 | 9 | 9 | 0 |
+| Held-out | 10 | 6 | 9 | 1 | 1 | 0 |
+
+The guard catches every ungrounded answer and never flags a correct one; the
+remaining wrong answers (5 in the 200-case set) are grounded-but-wrong, which a
+token-overlap heuristic cannot detect.
+
+### Embedding stage profile (multilingual-e5-small int8 ONNX)
+
+`benchmark/profile-embeddings.py` → `results/kerarag-e5-profile.json`:
+
+| Stage | Time |
+|---|---:|
+| Model file download (118 MB, through the proxy) | 2.76 s |
+| Tokenizer load | 890 ms |
+| ONNX session init | 358 ms |
+| One Malayalam sentence embedding | 16 ms |
+| Batch of 8 mixed sentences | 25 ms |
+| Index 30 passages | 129 ms |
+| Embed 30 queries | 90 ms |
+| 30×30 cosine similarity | 11 ms |
+
+Embedding compute is milliseconds and the download is seconds, so the 280 s
+in-browser test timeout is not explained by model download or embedding work;
+it still needs browser-side stage logging (not done here).
+
+### Other Phase 2 items
+
+- **KeraRouter comment** fixed: it now states that translation goes to
+  KeraTranslate when `route(prompt, {translate: true})` is used.
+- **KeraTranslate browser wiring**: no transformers.js-compatible ONNX export of
+  opus-mt-en-ml exists on Hugging Face (only OpenVoiceOS / akm9191 encoder-
+  decoder ONNX exports with separate .spm files), so the browser runtime is not
+  wired; the Python ONNX evaluation stands.
+- **KeraKnowledge**: not implemented (no independently sourced corpus).
+- **Fresh 280-case routed benchmark** including KeraTranslate: not run (needs
+  the browser translation engine).

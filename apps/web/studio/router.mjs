@@ -4,7 +4,8 @@
  *  - Manglish → Malayalam conversion requests go to the KeraManglish engine.
  *  - Everything else uses a model: WebLLM when WebGPU is available, the imported
  *    GGUF (wllama) when one is loaded, otherwise the Transformers.js ONNX model.
- *  - Translation currently has no dedicated engine and falls back to the model.
+ *  - Translation goes to KeraTranslate when the caller enables that capability
+ *    (`route(prompt, {translate: true})`); otherwise it falls back to the model.
  */
 
 export function detectTask(prompt) {

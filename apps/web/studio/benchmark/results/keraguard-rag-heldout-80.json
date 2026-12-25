@@ -1,0 +1,81 @@
+{
+  "engine": "KeraGuard grounding heuristic",
+  "total": 10,
+  "passed": 6,
+  "grounded": 9,
+  "flagged": 1,
+  "flaggedWereWrong": 1,
+  "ungroundedButPassed": 0,
+  "results": [
+    {
+      "id": "hrag-01",
+      "response": "സന്ദർഭത്തിൽ, കേരളത്തിന്റെ സംസ്ഥാന പുഷ്പം ഏത്?",
+      "passed": false,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "hrag-02",
+      "response": "സന്ദർഭത്തിൽ നിന്ന് മാത്രം ചുരുക്കത്തിൽ ഉത്തരം പറയുക.",
+      "passed": false,
+      "grounded": false,
+      "abstain": true
+    },
+    {
+      "id": "hrag-03",
+      "response": "സന്ദർഭത്തിൽ നിന്ന് മാത്രം ചുരുക്കാൻ പരിതിയുടെ ഉത്തരം: Anamudi.",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "hrag-04",
+      "response": "തൃശ്ശൂർ പൂരം ഏത് ജില്ലയിൽ നടക്കുന്നു?",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "hrag-05",
+      "response": "സന്ദർഭത്തിൽ നിന്ന് മാത്രം ചുരുക്കത്തിൽ ഉത്തരം: Kollam.",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "hrag-06",
+      "response": "സന്ദർഭത്തിൽ, \"വള്ളംകളി ഏത് ���ല്ലയിൽ നടക്കുന്നു?\" കാരിയാണ് പുന്നാജ് പിറ്റൈനി.",
+      "passed": false,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "hrag-07",
+      "response": "സന്ദർഭം: Thekkady.",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "hrag-08",
+      "response": "സന്ദർഭത്തിൽ, കേരളത്തിന്റെ തലസ്ഥാനം \"തിരുവനന്തപുരം\" ഏത്.",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "hrag-09",
+      "response": "സന്ദർഭത്തിൽ, Munnar is in Idukki district.",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "hrag-10",
+      "response": "സന്ദർഭത്തിൽ ഉത്തരം: \"ഗുരുവായൂർ\"",
+      "passed": false,
+      "grounded": true,
+      "abstain": false
+    }
+  ]
+}

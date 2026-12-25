@@ -75,7 +75,9 @@ does not imply a published model checkpoint or a stable API release.
   (`route(prompt, {translate: true})`); composite rises to 113/200 (56.5%) and
   48/80 (60.0%). KeraRAG live embeddings test timed out in the sandbox
   KeraRAG retrieval with multilingual-e5-small ONNX: top-1 29/30 (96.7%),
-  top-3 30/30 (docs/RC5-VERIFICATION.md).
+  top-3 30/30; KeraGuard grounding/abstention module + evaluation (flags all
+  9 ungrounded 200-case RAG answers, 0 false flags), embedding stage profile,
+  router comment fix (docs/RC5-VERIFICATION.md §6).
 
 ## Earlier work
 
