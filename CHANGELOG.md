@@ -74,7 +74,8 @@ does not imply a published model checkpoint or a stable API release.
   cases and 8/10 (80%) held-out vs 0% for Qwen3; router sends translation to it
   (`route(prompt, {translate: true})`); composite rises to 113/200 (56.5%) and
   48/80 (60.0%). KeraRAG live embeddings test timed out in the sandbox
-  (docs/RC5-VERIFICATION.md).
+  KeraRAG retrieval with multilingual-e5-small ONNX: top-1 29/30 (96.7%),
+  top-3 30/30 (docs/RC5-VERIFICATION.md).
 
 ## Earlier work
 

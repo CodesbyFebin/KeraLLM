@@ -47,13 +47,27 @@ UI. The RC5 composite (113/200, 56.5%) is an estimate that adds
 KeraTranslate's 15/20; a fresh routed run including KeraTranslate is still
 to be executed.
 
-## 3. KeraRAG — not completed
+## 3. KeraRAG — multilingual-e5-small retrieval
 
-The live multilingual PDF-embeddings browser test (`studio.spec.mjs`, model
-`Xenova/multilingual-e5-small`, `KERALLM_LIVE_BROWSER=1`) was started in this
-sandbox and timed out at 280 s without completing the model download/indexing.
-No retrieval-accuracy numbers exist yet; the embedding path is unchanged and
-untested here. This stays an open P0.
+Engine: `Xenova/multilingual-e5-small` (onnx `model_quantized`, 118 MB), e5
+"query: "/"passage: " prefixes, mean pooling, cosine similarity
+(`apps/web/studio/benchmark/eval-kerarag.py`).
+
+Corpus: the 30 RAG passages from the 200-case and held-out datasets (they are
+topically similar Kerala facts, so this is a hard top-1 test). Queries: the 30
+RAG questions.
+
+| Metric | Result |
+|---|---:|
+| Top-1 retrieval | **29/30 (96.7%)** |
+| Top-3 retrieval | **30/30 (100%)** |
+
+The single top-1 miss is `rag-03` ("കേരളത്തിന്റെ തലസ്ഥാനം ഏതാണ്?"), whose
+passage ranked 2 because the held-out capital passage is a near-duplicate.
+
+Not done: the in-browser PDF-embedding live test still times out in this
+sandbox (280 s), and no source-grounded answer evaluation exists yet — the RAG
+category of the benchmark (Qwen3 30.0% / held-out 60.0%) remains model-only.
 
 ## 4. KeraKnowledge / KeraGuard
 
