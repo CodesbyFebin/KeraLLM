@@ -27,9 +27,6 @@ training/v3/tokenizer/data/
 
 apps/web/public/kerallm-sw.js
 
-# KeraLearn lesson data is generated from apps/web/studio/public/learn/lesson-data
-# by apps/web/studio/sync-learn.mjs (one source of truth, no duplicated audio).
-apps/web/public/learn/data/
 
 # Local coverage reports
 .coverage

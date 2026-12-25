@@ -38,13 +38,13 @@ async def complete(messages, *, max_tokens=512):
         return r.json()["choices"][0]["message"]["content"]
 
 
-async def stream_chat(messages, tools, execute):
+async def stream_chat(messages, tools, execute, max_tokens=1024):
     """Stream genuine tokens; aggregate tool-call fragments, execute server-owned tools."""
     p = require("VLLM")
     history = [{"role": "system", "content": SYSTEM}, *messages]
     async with httpx.AsyncClient(trust_env=False, timeout=httpx.Timeout(120, connect=10)) as c:
         for step in range(5):
-            body = {"model": p.model, "messages": history, "max_tokens": 4096, "stream": True}
+            body = {"model": p.model, "messages": history, "max_tokens": max_tokens, "stream": True}
             if tools and step < 4:
                 body["tools"] = tools
                 body["tool_choice"] = "auto"

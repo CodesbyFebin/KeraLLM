@@ -4,6 +4,7 @@ import json
 import os
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
@@ -23,7 +24,8 @@ from agents.observability import (
     observe_request,
     setup_tracing,
 )
-from agents.providers import ProviderUnavailable, stream_chat, complete, transcribe
+from agents.context import estimate_tokens, trim_history
+from agents.providers import ProviderUnavailable, SYSTEM, stream_chat, complete, transcribe
 from agents.store import Store
 from agents.tools.schema import Prompt, definitions, dispatch
 
@@ -127,9 +129,14 @@ def create_app(store=None):
 
     @app.delete("/sessions/{sid}")
     def delete(sid: UUID, user=Depends(owner)):
+        media = db.media_for_session(user, str(sid))
         if not db.delete(user, str(sid)):
             raise HTTPException(404, "Session not found")
-        return {"deleted": True}
+        for row in media:
+            db.delete_media(user, row["id"])
+            if row["path"]:
+                Path(row["path"]).unlink(missing_ok=True)
+        return {"deleted": True, "media_deleted": len(media)}
 
     @app.post("/feedback", status_code=201)
     def feedback(body: Feedback, user=Depends(owner)):
@@ -149,15 +156,19 @@ def create_app(store=None):
         rows = db.messages(user, sid)
         if rows is None:
             raise HTTPException(404, "Session not found")
-        history = [{"role": r["role"], "content": r["content"]} for r in rows[-20:]]
-        history.append({"role": "user", "content": body.prompt})
+        trimmed = trim_history(
+            [{"role": r["role"], "content": r["content"]} for r in rows],
+            body.prompt,
+            system_tokens=estimate_tokens(SYSTEM),
+        )
+        history = [*trimmed, {"role": "user", "content": body.prompt}]
 
         async def events():
             answer = []
             artifacts = []
             try:
                 async for event in stream_chat(
-                    history, definitions(), lambda name, args: dispatch(db, user, name, args)
+                    history, definitions(), lambda name, args: dispatch(db, user, name, args, session_id=sid)
                 ):
                     if event["type"] == "token":
                         answer.append(event["text"])
@@ -243,6 +254,15 @@ def create_app(store=None):
             media_type={"image": "image/png", "audio": "audio/wav", "video": "video/mp4"}[row["kind"]],
             headers={"Cache-Control": "private, no-store"},
         )
+
+    @app.delete("/media/{mid}")
+    def delete_media(mid: UUID, user=Depends(owner)):
+        row = db.delete_media(user, str(mid))
+        if not row:
+            raise HTTPException(404, "Media not found")
+        if row["path"]:
+            Path(row["path"]).unlink(missing_ok=True)
+        return {"deleted": True}
 
     register_lab(app, db, owner)
     register_cowork(app, owner)

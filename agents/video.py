@@ -4,13 +4,13 @@ import os
 from agents.providers import ProviderUnavailable
 
 
-def enqueue(store, owner, prompt):
+def enqueue(store, owner, prompt, session_id=None):
     if not os.getenv("REDIS_URL") or not os.getenv("VIDEO_MODEL_PATH"):
         raise ProviderUnavailable("Video worker/Redis not configured")
     from redis import Redis
     from rq import Queue
 
-    mid = store.new_media(owner, "video")
+    mid = store.new_media(owner, "video", session_id)
     try:
         q = Queue("kerallm-video", connection=Redis.from_url(os.environ["REDIS_URL"]))
         q.enqueue(

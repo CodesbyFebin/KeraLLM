@@ -21,7 +21,7 @@ providers, voice or browser E2E were exercised. Those remain operator gates
 | F10 | SQLite WAL mode | `PRAGMA journal_mode=WAL` on SQLite connections | `tests/test_migrations.py` uses file databases |
 | F11 | Unused dependencies and metadata | PyJWT is now used by OIDC/JWT auth; pyproject gains license, readme, authors, keywords, classifiers, urls | `pip install -e '.[dev]'` builds; `tests/test_auth.py` |
 | F12 | Unify versioning and docs | `4.0.0` in pyproject, root package.json, apps/web package.json, FastAPI app; README/SPEC_COVERAGE say Next.js 16 | `tests/test_version.py` |
-| F13 | Deduplicate Malayalam learning audio | Removed 78 duplicated clips + 2 JSON from `apps/web/public/learn/data`; `apps/web/studio/sync-learn.mjs` regenerates from `studio/public/learn/lesson-data` on dev/build | `node apps/web/studio/sync-learn.mjs` restores 78 clips; gitignored |
+| F13 | Deduplicate Malayalam learning audio | Removed the legacy `apps/web/public/learn` copy and its sync script; one KeraLearn copy remains in `studio/public/learn` | `git ls-files apps/web/public/learn` is empty |
 | F14 | Enforce Node engine requirements | `engines.node >=24` in root and web packages; `.npmrc` `engine-strict=true` | `tests/test_version.py` |
 | F15 | OIDC/JWT authentication and token rotation | `agents/auth.py`: static tokens (list = rotation) and JWT (JWKS, public key, HS256; issuer/audience/expiry); `KERALLM_USERS` accepts lists | `tests/test_auth.py` (HS256, RS256 via local JWKS, rotation, fail-closed config) |
 | F16 | CI concurrency, timeouts, dependency audits | `concurrency` + `timeout-minutes` on all workflows; `pnpm audit --audit-level moderate`; pip-audit 2.10.1; uv-based audit env | workflow YAML scan; pip-audit run below |

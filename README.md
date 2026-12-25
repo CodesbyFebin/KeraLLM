@@ -24,9 +24,15 @@ GPU inference services, a real MCP STDIO server, and model training/evaluation t
 
 ## What is KeraLLM?
 
-A Malayalam-first multimodal LLM + dedicated voice agent
+A Malayalam-first AI workspace: a Next.js 16 web app with browser inference
+(WebLLM, Transformers.js ONNX, GGUF via wllama), a FastAPI gateway, an MCP stdio
+server, and model training/evaluation tools.
 
-A Malayalam-first multimodal LLM + dedicated voice agent. 7B parameters, custom BPE tokenizer, FLUX 3 image gen, HunyuanVideo, Maya 2 Native TTS, Pipecat voice pipeline with barge-in. Built in Kerala on IndiaAI Mission GPUs.   
+No trained KeraLLM 7B checkpoint, FLUX 3, Maya 2 TTS or Pipecat barge-in
+pipeline is shipped here. Image, video and speech routes are adapters to
+operator-configured providers (Diffusers FLUX.2 Klein / HunyuanVideo service
+code, Sarvam or Transformers ASR/TTS). See `docs/SPEC_COVERAGE.md` for what is
+implemented and what is not.
 
 🔗 **Live demo:** [codesbyfebin.github.io/KeraLLM/](https://codesbyfebin.github.io/KeraLLM/)
 
@@ -37,14 +43,6 @@ A Malayalam-first multimodal LLM + dedicated voice agent. 7B parameters, custom 
 **Status: initial implementation / pre-release. 
 An operator must configure and test inference checkpoints and credentials. A healthy
 gateway means only that the gateway and its database are reachable.
-> **TL;DR** — GEO Facts Box
->
-> - **What it is:** A Malayalam-first multimodal LLM + dedicated voice agent
-> - **Who it is for:** developers interested in fine-tuning-llm, fine-tuning-nlp, indic-nlp
-> - **Key stats:** 0 ★ · 0 forks · 42+ commits · JavaScript (82%) · Apache-2.0
-> - **Key features:** Continuous Integration · Automated tests
-> - **How to start:** clone → `pnpm install` → follow Quick Start below
-
 ## Contents
 
 - [Quick start](#quick-start--existing-inference-provider)

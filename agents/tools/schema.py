@@ -42,14 +42,14 @@ def definitions():
     return items
 
 
-async def dispatch(store, owner, name, args):
+async def dispatch(store, owner, name, args, session_id=None):
     if name == "web_search":
         return {"results": await search(Search.model_validate(args).query)}
     prompt = Prompt.model_validate(args).prompt
     if name == "generate_video":
         from agents.video import enqueue
 
-        return enqueue(store, owner, prompt)
+        return enqueue(store, owner, prompt, session_id)
     kind = {
         "generate_image": ("FLUX", "/images/generations", ".png", "image"),
         "generate_speech": ("TTS", "/audio/speech", ".wav", "audio"),
@@ -58,7 +58,7 @@ async def dispatch(store, owner, name, args):
         raise ValueError("Unknown tool")
     provider_name, endpoint, suffix, media_kind = kind
     require(provider_name)
-    mid = store.new_media(owner, media_kind)
+    mid = store.new_media(owner, media_kind, session_id)
     try:
         data = await media_bytes(
             provider_name,

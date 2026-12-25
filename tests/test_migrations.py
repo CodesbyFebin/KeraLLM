@@ -48,7 +48,7 @@ class MigrationTests(unittest.TestCase):
         conn.commit()
         conn.close()
 
-        self.assertEqual(self.db.init(), [1])
+        self.assertEqual(self.db.init(), [1, 2])
         with self.db.connection() as c:
             row = self.db.run(c, "SELECT title FROM sessions WHERE id=?", ("legacy-1",)).fetchone()
         self.assertEqual(row["title"], "old")
@@ -56,14 +56,14 @@ class MigrationTests(unittest.TestCase):
     def test_new_migration_runs_once(self):
         self.db.init()
         second = (
-            2,
+            3,
             "add session pin flag",
             ("ALTER TABLE sessions ADD COLUMN pinned INTEGER NOT NULL DEFAULT 0",),
         )
         with mock.patch.object(migrations, "MIGRATIONS", migrations.MIGRATIONS + (second,)):
             with self.db.connection() as c:
-                self.assertEqual(apply_migrations(self.db, c), [2])
-                self.assertEqual(applied_versions(self.db, c), [1, 2])
+                self.assertEqual(apply_migrations(self.db, c), [3])
+                self.assertEqual(applied_versions(self.db, c), [1, 2, 3])
             with self.db.connection() as c:
                 self.assertEqual(apply_migrations(self.db, c), [])
                 self.assertIn("pinned", self.columns(c, "sessions"))

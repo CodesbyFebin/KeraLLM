@@ -28,6 +28,13 @@ MIGRATIONS = (
             "CREATE INDEX IF NOT EXISTS messages_session ON messages(session_id,created)",
         ),
     ),
+    (
+        2,
+        "media_session",
+        (
+            "ALTER TABLE media ADD COLUMN session_id TEXT",
+        ),
+    ),
 )
 
 

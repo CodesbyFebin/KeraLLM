@@ -121,13 +121,27 @@ class Store:
             )
             return True
 
-    def new_media(self, owner, kind):
+    def new_media(self, owner, kind, session_id=None):
         mid = str(uuid4())
         with self.connection() as c:
             self.run(
-                c, "INSERT INTO media VALUES (?,?,?,?,?,?)", (mid, owner, kind, "queued", None, time.time())
+                c,
+                "INSERT INTO media (id, owner, kind, state, path, created, session_id) VALUES (?,?,?,?,?,?,?)",
+                (mid, owner, kind, "queued", None, time.time(), session_id),
             )
         return mid
+
+    def media_for_session(self, owner, sid):
+        with self.connection() as c:
+            return self.run(c, "SELECT * FROM media WHERE owner=? AND session_id=?", (owner, sid)).fetchall()
+
+    def delete_media(self, owner, mid):
+        with self.connection() as c:
+            row = self.run(c, "SELECT * FROM media WHERE owner=? AND id=?", (owner, mid)).fetchone()
+            if row is None:
+                return None
+            self.run(c, "DELETE FROM media WHERE owner=? AND id=?", (owner, mid))
+            return row
 
     def set_media(self, mid, state, path=None):
         with self.connection() as c:

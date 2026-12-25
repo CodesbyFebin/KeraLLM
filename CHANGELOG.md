@@ -5,6 +5,27 @@ does not imply a published model checkpoint or a stable API release.
 
 ## Unreleased
 
+### Fixed (remediation pass, 26 Dec 2026)
+
+- README no longer advertises 7B weights, FLUX 3, Maya 2 TTS, Pipecat barge-in or
+  IndiaAI GPUs; the hand-written GEO facts box is gone. (The GitHub repository
+  description needs the same edit in the repository settings — the App lacks
+  permission to change it.)
+- vLLM compose command now passes `--enable-auto-tool-choice` and
+  `--tool-call-parser ${VLLM_TOOL_CALL_PARSER:-hermes}` to match the gateway's
+  `tool_choice: auto`; `.env.example` documents the parser.
+- Chat history is trimmed by a token budget (`agents/context.py`, 8192 context /
+  1024 output) instead of the last 20 messages; provider `stream_chat` defaults
+  to `max_tokens=1024`.
+- Document AI job lookups and the CPU-heavy XLSX/searchable-PDF builders run in
+  the threadpool instead of on the event loop.
+- Media rows carry `session_id` (migration 2); deleting a session deletes its
+  media rows and files, and `DELETE /media/{mid}` removes one item.
+- Community list uses three grouped queries instead of three per row.
+- Removed the legacy `apps/web/public/learn` duplicate and its sync script.
+- Tests: provider adapters against a local HTTP server, session-scoped media
+  deletion, token-budget trimming, migration 2.
+
 ### Added
 
 - Searchable KeraDocs: eight guides, eight tutorials, ten source references,
