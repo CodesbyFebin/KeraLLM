@@ -1,8 +1,15 @@
-"""GPU worker for HunyuanVideo 1.5 Diffusers checkpoint."""
+"""GPU worker for HunyuanVideo 1.5 Diffusers checkpoint.
+
+Each attempt takes a unique lease token; heartbeats, completion and failure are
+bound to that token, so a stale worker can never overwrite another attempt's
+result. Output is published under an attempt-specific file name.
+"""
 
 import os
 import threading
 import time
+from pathlib import Path
+from uuid import uuid4
 
 from agents.store import Store
 from agents.providers import storage_path
@@ -10,6 +17,7 @@ from agents.providers import storage_path
 _PIPELINE = None
 STALE_SECONDS = int(os.getenv("VIDEO_STALE_SECONDS", "7200"))
 HEARTBEAT_SECONDS = int(os.getenv("VIDEO_HEARTBEAT_SECONDS", "30"))
+ORPHAN_SECONDS = int(os.getenv("VIDEO_ORPHAN_SECONDS", "3600"))
 
 
 def _pipeline():
@@ -28,24 +36,47 @@ def _pipeline():
 
 
 def expire_stale(db, now=None):
-    """Fail video jobs whose worker stopped heartbeating beyond VIDEO_STALE_SECONDS."""
+    """Atomically fail video jobs whose lease stopped heartbeating.
+
+    State and heartbeat are rechecked inside the same UPDATE, so a worker that
+    heartbeats concurrently is never expired by a stale read.
+    """
     cutoff = (now or time.time()) - STALE_SECONDS
     with db.connection() as c:
-        rows = db.run(
+        return db.run(
             c,
-            "SELECT id FROM media WHERE kind='video' AND state IN ('queued','running') "
+            "UPDATE media SET state='failed' WHERE kind='video' AND state IN ('queued','running') "
             "AND COALESCE(heartbeat, created) < ?",
             (cutoff,),
-        ).fetchall()
-        for row in rows:
-            db.run(c, "UPDATE media SET state='failed' WHERE id=?", (row["id"],))
-    return len(rows)
+        ).rowcount
 
 
-def _heartbeat_loop(mid, db, stop):
+def cleanup_orphans(db, now=None, max_age=None):
+    """Delete partial/attempt files no media row references and older than max_age."""
+    root = Path(os.getenv("MEDIA_ROOT", "./data/media"))
+    if not root.exists():
+        return 0
+    with db.connection() as c:
+        rows = db.run(c, "SELECT path FROM media WHERE path IS NOT NULL").fetchall()
+    referenced = {str(Path(row["path"]).resolve()) for row in rows}
+    cutoff = (now or time.time()) - (ORPHAN_SECONDS if max_age is None else max_age)
+    removed = 0
+    for f in root.iterdir():
+        if not f.is_file() or str(f.resolve()) in referenced:
+            continue
+        if f.stat().st_mtime >= cutoff:
+            continue
+        if ".partial" in f.name or f.name.count(".") >= 2:
+            f.unlink(missing_ok=True)
+            removed += 1
+    return removed
+
+
+def _heartbeat_loop(mid, token, db, stop):
     while not stop.is_set():
         try:
-            db.touch_media(mid)
+            if not db.touch_media(mid, token):
+                return
         except Exception:
             pass
         stop.wait(HEARTBEAT_SECONDS)
@@ -58,13 +89,13 @@ def generate(mid: str, prompt: str):
     db = Store()
     db.init()
     expire_stale(db)
-    db.set_media(mid, "running")
-    db.touch_media(mid)
-    path = storage_path(mid, ".mp4")
-    partial = path.with_name(mid + ".partial.mp4")
+    token = uuid4().hex
+    if not db.claim_media(mid, token):
+        raise RuntimeError("Video job is not claimable (already leased or finished)")
+    path = storage_path(mid, f".{token}.mp4")
+    partial = storage_path(mid, f".{token}.partial.mp4")
     stop = threading.Event()
-    beat = threading.Thread(target=_heartbeat_loop, args=(mid, db, stop), daemon=True)
-    beat.start()
+    threading.Thread(target=_heartbeat_loop, args=(mid, token, db, stop), daemon=True).start()
     try:
         from diffusers.utils import export_to_video
 
@@ -72,12 +103,14 @@ def generate(mid: str, prompt: str):
         frames = pipe(prompt=prompt, height=480, width=832, num_frames=49, num_inference_steps=30).frames[0]
         export_to_video(frames, str(partial), fps=16)
         partial.replace(path)
-        if not db.complete_media(mid, str(path)):
+        if not db.complete_media(mid, str(path), token):
+            path.unlink(missing_ok=True)
             raise RuntimeError("Video lease lost: job was expired or reassigned")
         return {"id": mid}
     except BaseException:
         partial.unlink(missing_ok=True)
-        db.set_media(mid, "failed")
+        path.unlink(missing_ok=True)
+        db.fail_media(mid, token)
         raise
     finally:
         stop.set()

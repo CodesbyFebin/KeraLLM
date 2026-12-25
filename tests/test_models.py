@@ -14,12 +14,26 @@ from agents.models import capabilities
 
 class ModelsTests(unittest.TestCase):
     def test_registry_matches_by_model_name(self):
+        import os
+
+        os.environ["VLLM_MAX_MODEL_LEN"] = "65536"
+        self.addCleanup(os.environ.pop, "VLLM_MAX_MODEL_LEN", None)
         self.assertEqual(capabilities("Qwen3-0.6B-Q4_K_M")["context"], 32768)
         self.assertTrue(capabilities("Qwen3-0.6B")["thinking"])
         self.assertEqual(capabilities("SmolLM2-135M-Instruct")["max_output"], 512)
         self.assertEqual(capabilities("Llama-3.1-8B")["tool_parser"], "llama3_json")
         unknown = capabilities("some-new-model")
         self.assertEqual((unknown["context"], unknown["max_output"], unknown["tool_parser"]), (8192, 1024, "hermes"))
+
+    def test_registry_context_is_capped_by_the_server_limit(self):
+        import os
+
+        os.environ["VLLM_MAX_MODEL_LEN"] = "4096"
+        self.addCleanup(os.environ.pop, "VLLM_MAX_MODEL_LEN", None)
+        self.assertEqual(capabilities("Qwen3-0.6B")["context"], 4096)
+        os.environ["VLLM_MAX_MODEL_LEN"] = "65536"
+        self.assertEqual(capabilities("Qwen3-0.6B")["context"], 32768)
+        self.assertEqual(capabilities("SmolLM2-135M")["context"], 8192)
 
 
 class BudgetTests(unittest.TestCase):

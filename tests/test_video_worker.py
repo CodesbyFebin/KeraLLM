@@ -39,15 +39,74 @@ class VideoWorkerTests(unittest.TestCase):
         self.assertEqual(worker.expire_stale(self.db), 0)
         self.assertEqual(self.db.media("alice", mid)["state"], "running")
 
-    def test_completion_is_lease_fenced(self):
+    def test_lease_tokens_fence_heartbeat_completion_and_failure(self):
         mid = self.db.new_media("alice", "video")
-        self.db.set_media(mid, "running")
-        self.assertTrue(self.db.complete_media(mid, "/tmp/a.mp4"))
-        self.assertFalse(self.db.complete_media(mid, "/tmp/b.mp4"))
+        self.assertTrue(self.db.claim_media(mid, "token-a"))
+        self.assertFalse(self.db.claim_media(mid, "token-b"))  # already leased
+        self.assertFalse(self.db.touch_media(mid, "token-b"))
+        self.assertTrue(self.db.touch_media(mid, "token-a"))
+        self.assertFalse(self.db.complete_media(mid, "/tmp/b.mp4", "token-b"))
+        self.assertFalse(self.db.fail_media(mid, "token-b"))
+        self.assertEqual(self.db.media("alice", mid)["state"], "running")
+        self.assertTrue(self.db.complete_media(mid, "/tmp/a.mp4", "token-a"))
         self.assertEqual(self.db.media("alice", mid)["path"], "/tmp/a.mp4")
+        self.assertFalse(self.db.complete_media(mid, "/tmp/c.mp4", "token-a"))  # already completed
         lost = self.db.new_media("alice", "video")
-        self.db.set_media(lost, "failed")
-        self.assertFalse(self.db.complete_media(lost, "/tmp/c.mp4"))
+        self.db.claim_media(lost, "token-x")
+        self.db.set_media(lost, "failed")  # expired by recovery
+        self.assertFalse(self.db.complete_media(lost, "/tmp/d.mp4", "token-x"))
+
+    def test_failed_job_can_be_reclaimed_with_a_new_token(self):
+        mid = self.db.new_media("alice", "video")
+        self.db.claim_media(mid, "token-a")
+        self.db.fail_media(mid, "token-a")
+        self.assertTrue(self.db.claim_media(mid, "token-b"))
+        self.assertEqual(self.db.media("alice", mid)["state"], "running")
+
+    def test_concurrent_claims_have_exactly_one_winner(self):
+        import threading
+
+        mid = self.db.new_media("alice", "video")
+        results = []
+        barrier = threading.Barrier(4)
+
+        def claim(i):
+            barrier.wait()
+            results.append(self.db.claim_media(mid, f"t{i}"))
+
+        threads = [threading.Thread(target=claim, args=(i,)) for i in range(4)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(sum(results), 1)
+
+    def test_orphan_cleanup_removes_only_unreferenced_old_attempt_files(self):
+        import os
+        from pathlib import Path
+
+        root = Path(self.dir.name) / "media"
+        root.mkdir()
+        os.environ["MEDIA_ROOT"] = str(root)
+        self.addCleanup(os.environ.pop, "MEDIA_ROOT", None)
+        kept = root / "kept.mp4"
+        kept.write_bytes(b"x")
+        mid = self.db.new_media("alice", "video")
+        self.db.claim_media(mid, "t1")
+        self.db.complete_media(mid, str(kept), "t1")
+        stale_partial = root / "job.abc.partial.mp4"
+        stale_attempt = root / "job.abc.mp4"
+        fresh_partial = root / "other.def.partial.mp4"
+        for f in (stale_partial, stale_attempt, fresh_partial):
+            f.write_bytes(b"x")
+        old = time.time() - 7200
+        os.utime(stale_partial, (old, old))
+        os.utime(stale_attempt, (old, old))
+        self.assertEqual(worker.cleanup_orphans(self.db), 2)
+        self.assertTrue(kept.exists())
+        self.assertTrue(fresh_partial.exists())
+        self.assertFalse(stale_partial.exists())
+        self.assertFalse(stale_attempt.exists())
 
     def test_recovery_loop_expires_stale_jobs(self):
         import threading

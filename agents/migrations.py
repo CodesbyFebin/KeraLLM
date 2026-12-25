@@ -42,6 +42,13 @@ MIGRATIONS = (
             "ALTER TABLE media ADD COLUMN heartbeat DOUBLE PRECISION",
         ),
     ),
+    (
+        4,
+        "media_lease",
+        (
+            "ALTER TABLE media ADD COLUMN lease TEXT",
+        ),
+    ),
 )
 
 

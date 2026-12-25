@@ -155,27 +155,53 @@ class Store:
             return self.run(c, "SELECT * FROM media WHERE owner=? AND session_id=?", (owner, sid)).fetchall()
 
     def delete_media(self, owner, mid):
+        """Delete one media row; only the caller whose DELETE removed it wins."""
         with self.connection() as c:
             row = self.run(c, "SELECT * FROM media WHERE owner=? AND id=?", (owner, mid)).fetchone()
             if row is None:
                 return None
-            self.run(c, "DELETE FROM media WHERE owner=? AND id=?", (owner, mid))
+            if self.run(c, "DELETE FROM media WHERE owner=? AND id=?", (owner, mid)).rowcount == 0:
+                return None
             return row
 
     def set_media(self, mid, state, path=None):
         with self.connection() as c:
             self.run(c, "UPDATE media SET state=?,path=? WHERE id=?", (state, path, mid))
 
-    def touch_media(self, mid, when=None):
-        """Heartbeat: the worker still owns this job."""
-        with self.connection() as c:
-            self.run(c, "UPDATE media SET heartbeat=? WHERE id=?", (when or time.time(), mid))
-
-    def complete_media(self, mid, path):
-        """Lease-fenced completion: succeeds only if the row is still running."""
+    def claim_media(self, mid, token, when=None):
+        """Take a unique lease token on a queued (or retried) job."""
         with self.connection() as c:
             return self.run(
-                c, "UPDATE media SET state='completed',path=? WHERE id=? AND state='running'", (path, mid)
+                c,
+                "UPDATE media SET state='running', lease=?, heartbeat=? WHERE id=? AND state IN ('queued','failed')",
+                (token, when or time.time(), mid),
+            ).rowcount > 0
+
+    def touch_media(self, mid, token=None, when=None):
+        """Heartbeat bound to the lease token; False means the lease was lost."""
+        with self.connection() as c:
+            if token is None:
+                return self.run(c, "UPDATE media SET heartbeat=? WHERE id=?", (when or time.time(), mid)).rowcount > 0
+            return self.run(
+                c,
+                "UPDATE media SET heartbeat=? WHERE id=? AND state='running' AND lease=?",
+                (when or time.time(), mid, token),
+            ).rowcount > 0
+
+    def complete_media(self, mid, path, token):
+        """Lease-fenced completion: only the current lease holder can finish the job."""
+        with self.connection() as c:
+            return self.run(
+                c,
+                "UPDATE media SET state='completed',path=? WHERE id=? AND state='running' AND lease=?",
+                (path, mid, token),
+            ).rowcount > 0
+
+    def fail_media(self, mid, token):
+        """Fail the job only if this attempt still holds the lease."""
+        with self.connection() as c:
+            return self.run(
+                c, "UPDATE media SET state='failed' WHERE id=? AND lease=?", (mid, token)
             ).rowcount > 0
 
     def media(self, owner, mid):

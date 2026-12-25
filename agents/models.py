@@ -5,6 +5,8 @@ registry entry rather than a code change. Unknown models get the safe default
 (8192 context, 1024 output, hermes parser).
 """
 
+import os
+
 DEFAULT = {"context": 8192, "max_output": 1024, "tool_parser": "hermes", "thinking": False}
 
 MODELS = {
@@ -19,9 +21,21 @@ MODELS = {
 }
 
 
+def server_context():
+    """The vLLM server's actual window (--max-model-len / VLLM_MAX_MODEL_LEN)."""
+    try:
+        return int(os.getenv("VLLM_MAX_MODEL_LEN", "8192"))
+    except ValueError:
+        return 8192
+
+
 def capabilities(model_name):
+    """Registry entry, capped by the vLLM server's configured context window."""
     name = (model_name or "").lower()
-    for key, caps in MODELS.items():
+    caps = dict(DEFAULT)
+    for key, entry in MODELS.items():
         if key in name:
-            return {"model": model_name, **DEFAULT, **caps}
-    return {"model": model_name, **DEFAULT}
+            caps.update(entry)
+            break
+    caps["context"] = min(caps["context"], server_context())
+    return {"model": model_name, **caps}

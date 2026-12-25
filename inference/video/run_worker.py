@@ -22,7 +22,9 @@ def recover_forever(stop=None, interval=RECOVERY_SECONDS, store_factory=Store):
     stop = stop or threading.Event()
     while not stop.is_set():
         try:
-            worker.expire_stale(store_factory())
+            store = store_factory()
+            worker.expire_stale(store)
+            worker.cleanup_orphans(store)
         except Exception:
             pass
         stop.wait(interval)
@@ -32,7 +34,9 @@ def recover_forever(stop=None, interval=RECOVERY_SECONDS, store_factory=Store):
 def main():
     connection = Redis.from_url(os.environ["REDIS_URL"])
     queue = Queue("kerallm-video", connection=connection)
-    worker.expire_stale(Store())
+    store = Store()
+    worker.expire_stale(store)
+    worker.cleanup_orphans(store)
     threading.Thread(target=recover_forever, daemon=True).start()
     SimpleWorker([queue], connection=connection).work(with_scheduler=False)
 

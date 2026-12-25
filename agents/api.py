@@ -26,6 +26,7 @@ from agents.observability import (
     setup_tracing,
 )
 from agents.context import trim_conversation
+from agents.models import capabilities as model_capabilities
 from agents.providers import ProviderUnavailable, SYSTEM, stream_chat, complete, transcribe
 from agents.store import Store
 from agents.tools.schema import Prompt, definitions, dispatch
@@ -97,6 +98,7 @@ def create_app(store=None):
             "text": bool(provider("VLLM").url and provider("VLLM").model),
             "voice": all(provider(x).url and provider(x).model for x in ("VLLM", "STT", "TTS")),
             "tools": [x["function"]["name"] for x in definitions()],
+            "model": model_capabilities(provider("VLLM").model),
             "scope": "configuration only; not a provider readiness probe",
         }
 
@@ -157,7 +159,7 @@ def create_app(store=None):
         rows = await run_in_threadpool(db.messages, user, sid)
         if rows is None:
             raise HTTPException(404, "Session not found")
-        caps = capabilities(provider("VLLM").model)
+        caps = model_capabilities(provider("VLLM").model)
         output_cap = min(caps["max_output"], 1024)
         trimmed = trim_conversation(
             [{"role": "system", "content": SYSTEM}, *[{"role": r["role"], "content": r["content"]} for r in rows]],

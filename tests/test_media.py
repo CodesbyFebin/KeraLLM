@@ -52,6 +52,28 @@ class MediaTests(unittest.TestCase):
         self.assertFalse(path.exists())
         self.assertEqual(self.client.delete(f"/media/{mid}", headers=AUTH).status_code, 404)
 
+    def test_concurrent_media_delete_has_one_winner_and_no_error(self):
+        import threading
+
+        mid = self.store.new_media("alice", "image")
+        results, errors = [], []
+        barrier = threading.Barrier(4)
+
+        def delete():
+            barrier.wait()
+            try:
+                results.append(self.store.delete_media("alice", mid) is not None)
+            except Exception as exc:  # pragma: no cover - failure path
+                errors.append(exc)
+
+        threads = [threading.Thread(target=delete) for _ in range(4)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        self.assertEqual(errors, [])
+        self.assertEqual(sum(results), 1)
+
     def test_other_users_media_is_not_deleted(self):
         mid = self.store.new_media("bob", "image")
         self.assertEqual(self.client.delete(f"/media/{mid}", headers=AUTH).status_code, 404)

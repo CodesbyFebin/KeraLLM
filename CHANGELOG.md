@@ -5,6 +5,18 @@ does not imply a published model checkpoint or a stable API release.
 
 ## Unreleased
 
+### RC8 — concurrency hardening and server-limit sync (26 Dec 2026)
+
+- Media lease tokens (migration 4, `media.lease`): `claim_media`, token-bound
+  `touch_media`, `complete_media`, `fail_media`; attempt-specific output files.
+- Atomic stale-job expiry (`expire_stale` single UPDATE) and orphan cleanup
+  (`cleanup_orphans`) in the worker and its recovery loop.
+- `delete_media` checks the DELETE rowcount (one winner under concurrency).
+- vLLM `--max-model-len ${VLLM_MAX_MODEL_LEN:-8192}` and the registry context
+  capped to that server limit; `/capabilities` exposes the effective model entry.
+- Tests: 83 SQLite / 83 PostgreSQL; providers 91%, context 88%, models 90%,
+  store 87%. Record: `docs/RC8-VERIFICATION.md`.
+
 ### RC7 — production hardening (26 Dec 2026)
 
 - `agents/models.py`: model capability registry (context, max output, tool parser, thinking).
