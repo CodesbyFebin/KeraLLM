@@ -56,6 +56,11 @@ does not imply a published model checkpoint or a stable API release.
 - **RC2 verification:** ONNX model caching across offline reloads and its SHA-256
   integrity, pinned GGUF offline generation, skipped-test inventory and a
   dispatch-only preview artifact workflow (docs/RC2-VERIFICATION.md).
+- **RC3 Malayalam intelligence:** Qwen3-0.6B-Q4_K_M GGUF candidate (pinned
+  revision + SHA-256), `enable_thinking=false` for wllama chat, 200-case authored
+  Malayalam benchmark (9 categories) with a real browser runner, storage quota
+  detection before model downloads, and a persistent-profile Playwright config
+  for live offline tests (docs/RC3-VERIFICATION.md).
 
 ## Earlier work
 

@@ -41,7 +41,8 @@ if (!ggufPath) throw Error('--gguf <path> is required');
 
 const types = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.zip': 'application/zip', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml'};
 const server = http.createServer((req, res) => {
-  const file = path.join(publicRoot, decodeURIComponent(req.url.split('?')[0]));
+  const file = path.resolve(publicRoot, '.' + decodeURIComponent(req.url.split('?')[0]));
+  if (file !== publicRoot && !file.startsWith(publicRoot + path.sep)) { res.writeHead(403); res.end('forbidden'); return; }
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404); res.end('not found'); return; }
     res.writeHead(200, {'content-type': types[path.extname(file)] || 'application/octet-stream'});
