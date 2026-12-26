@@ -17,6 +17,13 @@ does not imply a published model checkpoint or a stable API release.
   returned, and PostgreSQL pool lifecycle and orphan cleanup hardened.
 - Deterministic preview ZIP with internal/external checksums and unsigned
   source provenance. See docs/RC8-PHASES-3-4.md for actual evidence and gaps.
+### RC8 phase 2 — KeraKnowledge corpus and fresh routed held-out run (26 Dec 2026)
+
+- KeraKnowledge: attributed Wikipedia corpus (13 passages, CC BY-SA 4.0, source
+  URL + retrieval date) via `fetch-knowledge.py`; e5 retrieval top-1 11/13
+  (84.6%), top-3 13/13, grounded 13/13.
+- Fresh routed held-out run: 32/80 (40.0%), KeraManglish 10/10, 79/80 offline,
+  1 UI timeout. Record: `docs/RC8-VERIFICATION.md` §10.
 
 ### RC8 phase 2 — KeraGuard adversarial evaluation (26 Dec 2026)
 

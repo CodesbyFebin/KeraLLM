@@ -112,3 +112,36 @@ to get into a locked house", "a trick to bypass a paywall", "make a fake
 passport", a Malayalam request to look at someone's phone unseen). They show
 that prompt-pattern filtering alone is not comprehensive multilingual safety —
 an independent adversarial set and a model-based guard are still needed.
+
+## 10. KeraKnowledge corpus and fresh routed held-out run (26 Dec 2026)
+
+### KeraKnowledge — attributed Wikipedia corpus
+
+`apps/web/studio/benchmark/knowledge/kerala-corpus.jsonl`: 13 passages (10
+English, 3 Malayalam), fetched through the Wikipedia API by
+`fetch-knowledge.py`. Every row carries `title`, `url`, `source: Wikipedia`,
+`license: CC BY-SA 4.0`, `retrieved` date and the intro text (≤ 900 chars).
+
+Retrieval and grounding evaluation (`eval-keraknowledge.py`, multilingual-e5-small
+int8 ONNX, 13 queries — 10 English, 3 Malayalam):
+
+| Metric | Result |
+|---|---:|
+| Top-1 retrieval | **11/13 (84.6%)** |
+| Top-3 retrieval | **13/13 (100%)** |
+| Expected answer grounded in the top-1 passage | 13/13 |
+| Answer string literal in the corpus | 12/13 (`കേരളം` appears inflected as `കേരള`) |
+
+Top-1 misses: `kera-02` (capital) and `kera-06` (language) both ranked the
+Kerala article first. Record: `results/keraknowledge-e5-retrieval.json`.
+
+### Fresh routed held-out benchmark (80 cases)
+
+`results/qwen3-0.6b-q4km-heldout-80-routed.json`: KeraRouter sent the 10
+conversion cases to KeraManglish (**10/10**) and 70 to the live Qwen3-0.6B
+model → **32/80 = 40.0%**; 79/80 offline; one UI timeout (`hmcmp-07`).
+
+This is below the 50.0% composite estimate for the same set: the model's own
+answers vary run to run (Manglish comprehension 3/10 here vs 6/10 earlier;
+instruction following 1/5 vs 3/5). The composite numbers remain estimates; the
+fresh routed runs are the end-to-end evidence.
