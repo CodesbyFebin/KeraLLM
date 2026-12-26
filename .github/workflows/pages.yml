@@ -37,7 +37,7 @@ jobs:
       - run: node apps/web/github-pages/build.mjs
       - run: pnpm --filter @kerallm/web exec playwright install --with-deps chromium
       - run: node apps/web/github-pages/smoke.mjs
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/web/.next/pages-preview/KeraLLM
   deploy:
