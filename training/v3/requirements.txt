@@ -2,6 +2,6 @@ pyarrow>=26.0.1,<27
 tokenizers>=0.21,<1
 PyYAML>=6.0.5,<7
 polars==1.38.1
-safetensors==0.7.0
+safetensors==0.8.0
 numpy>=2.5.5,<3
 indic-shift==1.0.0
