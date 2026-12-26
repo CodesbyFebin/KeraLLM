@@ -1,23 +1,34 @@
 """KeraLLM HTTP API. Authentication, quotas, owner checks, and streaming."""
 
-import hmac
 import json
 import os
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Literal
 from uuid import UUID
 
-from fastapi import FastAPI, Depends, HTTPException, Header, UploadFile, File
+from fastapi import FastAPI, Depends, HTTPException, Header, Request, Response, UploadFile, File
 from fastapi.responses import StreamingResponse, FileResponse
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
+from agents.auth import resolve_user, validate_auth_config
 from agents.config import provider
 from agents.lab import init_lab, register_lab
 from agents.cowork import register_cowork
 from agents.document_ai import register_document_ai
 from agents.community import init_community, register_community
-from agents.providers import ProviderUnavailable, stream_chat, complete, transcribe
-from agents.store import Store, configured_users
+from agents.observability import (
+    configure_logging,
+    metrics_authorized,
+    metrics_payload,
+    observe_request,
+    setup_tracing,
+)
+from agents.context import trim_conversation
+from agents.models import capabilities as model_capabilities, remote_context, server_context
+from agents.providers import ProviderUnavailable, SYSTEM, stream_chat, complete, transcribe
+from agents.store import Store
 from agents.tools.schema import Prompt, definitions, dispatch
 
 log = logging.getLogger("kerallm")
@@ -28,23 +39,32 @@ def create_app(store=None):
 
     @asynccontextmanager
     async def lifespan(app):
+        configure_logging()
         db.init()
         init_lab(db)
         init_community(db)
-        configured_users()
-        yield
+        validate_auth_config()
+        setup_tracing(app)
+        try:
+            yield
+        finally:
+            await run_in_threadpool(db.close)
 
-    app = FastAPI(title="KeraLLM", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="KeraLLM", version="4.0.0", lifespan=lifespan)
+
+    @app.middleware("http")
+    async def request_context(request: Request, call_next):
+        return await observe_request(request, call_next)
 
     def owner(authorization: str = Header(default="")):
         token = authorization.removeprefix("Bearer ")
         if not authorization.startswith("Bearer ") or len(token) > 1024:
             raise HTTPException(401, "Bearer token required")
-        for username, expected in configured_users().items():
-            if hmac.compare_digest(token.encode(), expected.encode()):
-                if not db.rate(username, int(os.getenv("RATE_LIMIT_FREE", "60"))):
-                    raise HTTPException(429, "Rate limit exceeded")
-                return username
+        username = resolve_user(token)
+        if username is not None:
+            if not db.rate(username, int(os.getenv("RATE_LIMIT_FREE", "60"))):
+                raise HTTPException(429, "Rate limit exceeded")
+            return username
         raise HTTPException(401, "Invalid bearer token")
 
     @app.get("/health")
@@ -53,12 +73,49 @@ def create_app(store=None):
             db.run(c, "SELECT 1").fetchone()
         return {"status": "ok", "scope": "gateway and database only"}
 
+    @app.get("/ready")
+    def ready():
+        with db.connection() as c:
+            db.run(c, "SELECT 1").fetchone()
+        return {
+            "status": "ready",
+            "scope": "gateway and database only",
+            "providers": {
+                "text": bool(provider("VLLM").url and provider("VLLM").model),
+                "image": bool(provider("FLUX").url and provider("FLUX").model),
+                "voice": all(provider(x).url and provider(x).model for x in ("VLLM", "STT", "TTS")),
+                "search": bool(provider("SEARCH").url),
+            },
+        }
+
+    @app.get("/metrics")
+    def metrics(authorization: str = Header(default="")):
+        if not metrics_authorized(authorization):
+            raise HTTPException(401, "Metrics token required")
+        payload, content_type = metrics_payload()
+        return Response(payload, media_type=content_type)
+
+    @app.get("/capabilities/vllm")
+    def vllm_capabilities(user=Depends(owner)):
+        p = provider("VLLM")
+        if not p.url:
+            raise HTTPException(503, "VLLM provider not configured")
+        caps = model_capabilities(p.model)
+        remote = remote_context(p.url, p.key)
+        return {
+            "configured_context": server_context(),
+            "remote_max_model_len": remote,
+            "model": caps,
+            "in_sync": remote is None or remote >= caps["context"],
+        }
+
     @app.get("/capabilities")
     def capabilities(user=Depends(owner)):
         return {
             "text": bool(provider("VLLM").url and provider("VLLM").model),
             "voice": all(provider(x).url and provider(x).model for x in ("VLLM", "STT", "TTS")),
             "tools": [x["function"]["name"] for x in definitions()],
+            "model": model_capabilities(provider("VLLM").model),
             "scope": "configuration only; not a provider readiness probe",
         }
 
@@ -92,9 +149,13 @@ def create_app(store=None):
 
     @app.delete("/sessions/{sid}")
     def delete(sid: UUID, user=Depends(owner)):
-        if not db.delete(user, str(sid)):
+        media = db.delete_session_media(user, str(sid))
+        if media is None:
             raise HTTPException(404, "Session not found")
-        return {"deleted": True}
+        for row in media:
+            if row["path"]:
+                Path(row["path"]).unlink(missing_ok=True)
+        return {"deleted": True, "media_deleted": len(media)}
 
     @app.post("/feedback", status_code=201)
     def feedback(body: Feedback, user=Depends(owner)):
@@ -111,25 +172,33 @@ def create_app(store=None):
         except ProviderUnavailable as exc:
             raise HTTPException(503, str(exc)) from exc
         sid = str(body.session_id)
-        rows = db.messages(user, sid)
+        rows = await run_in_threadpool(db.messages, user, sid)
         if rows is None:
             raise HTTPException(404, "Session not found")
-        history = [{"role": r["role"], "content": r["content"]} for r in rows[-20:]]
-        history.append({"role": "user", "content": body.prompt})
+        caps = model_capabilities(provider("VLLM").model)
+        output_cap = min(caps["max_output"], 1024)
+        trimmed = trim_conversation(
+            [{"role": "system", "content": SYSTEM}, *[{"role": r["role"], "content": r["content"]} for r in rows]],
+            context_tokens=caps["context"],
+            output_tokens=output_cap,
+            tools=definitions(),
+        )
+        history = [*trimmed[1:], {"role": "user", "content": body.prompt}]
 
         async def events():
             answer = []
             artifacts = []
             try:
                 async for event in stream_chat(
-                    history, definitions(), lambda name, args: dispatch(db, user, name, args)
+                    history, definitions(), lambda name, args: dispatch(db, user, name, args, session_id=sid),
+                    max_tokens=output_cap, context_tokens=caps["context"],
                 ):
                     if event["type"] == "token":
                         answer.append(event["text"])
                     if event["type"] == "tool":
                         artifacts.append(event)
                     yield json.dumps(event, ensure_ascii=False) + "\n"
-                mid = db.add_exchange(user, sid, body.prompt, "".join(answer), artifacts)
+                mid = await run_in_threadpool(db.add_exchange, user, sid, body.prompt, "".join(answer), artifacts)
                 yield json.dumps({"type": "done", "message_id": mid}) + "\n"
             except Exception:
                 log.exception("Chat failed")
@@ -208,6 +277,15 @@ def create_app(store=None):
             media_type={"image": "image/png", "audio": "audio/wav", "video": "video/mp4"}[row["kind"]],
             headers={"Cache-Control": "private, no-store"},
         )
+
+    @app.delete("/media/{mid}")
+    def delete_media(mid: UUID, user=Depends(owner)):
+        row = db.delete_media(user, str(mid))
+        if not row:
+            raise HTTPException(404, "Media not found")
+        if row["path"]:
+            Path(row["path"]).unlink(missing_ok=True)
+        return {"deleted": True}
 
     register_lab(app, db, owner)
     register_cowork(app, owner)

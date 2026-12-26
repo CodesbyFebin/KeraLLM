@@ -1,7 +1,7 @@
 name: CI
 on:
   push:
-    branches: [main, 'feat/**']
+    branches: [main, 'feat/**', 'upgrade/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -20,13 +20,17 @@ on:
         default: false
 permissions:
   contents: read
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   web:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        node: [22, 24]
+        node: [24, 26]
     steps:
       - name: Configure Git object format
         shell: bash
@@ -34,7 +38,7 @@ jobs:
           if [[ ${#GITHUB_SHA} -eq 64 ]]; then
             echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
@@ -43,8 +47,8 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
           cache: pnpm
@@ -52,6 +56,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test:coverage
       - run: pnpm build
+      - name: Build must leave the tree clean
+        run: git diff --exit-code -- apps/web/tsconfig.json apps/web/next-env.d.ts
       - run: pnpm --filter @kerallm/web exec playwright install --with-deps chromium
       - run: pnpm --filter @kerallm/web test:browser
         env:
@@ -59,14 +65,22 @@ jobs:
           KERALLM_LIVE_BROWSER: ${{ inputs.live_browser && '1' || '0' }}
           KERALLM_LIVE_GGUF_DOWNLOAD: ${{ inputs.live_gguf_download && '1' || '0' }}
           KERALLM_LIVE_WEBGPU: ${{ inputs.live_webgpu && '1' || '0' }}
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.12'
-      - run: pip install -e .
+          enable-cache: true
+      - run: uv sync --frozen --extra dev
+      - name: Put the locked Python environment on PATH for Playwright's gateway
+        run: echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - run: uv run --no-sync python scripts/web_smoke.py
       - run: pnpm --filter @kerallm/web test:lab
-      - run: python scripts/web_smoke.py
   python:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13', '3.14']
     services:
       postgres:
         image: postgres:16-alpine
@@ -89,7 +103,7 @@ jobs:
           if [[ ${#GITHUB_SHA} -eq 64 ]]; then
             echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
@@ -98,52 +112,55 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          python-version: '3.12'
-          cache: pip
+          python-version: ${{ matrix.python }}
+          enable-cache: true
       - run: sudo apt-get update && sudo apt-get install -y fonts-noto-core
-      - run: pip install -e '.[dev]'
-      - run: ruff check agents inference training tests scripts
-      - run: python -m compileall -q agents inference training scripts
+      - run: uv sync --frozen --extra dev
+      - run: uv run --no-sync ruff check agents inference training tests scripts
+      - run: uv run --no-sync python -m compileall -q agents inference training scripts
       - name: Install corpus and tokenizer test dependencies
-        run: pip install -r training/v3/requirements.txt
+        run: uv pip install --python .venv/bin/python -r training/v3/requirements.txt
       - name: Verify real data filters, offline scoring and tokenizer execution
         run: |
           cd training/v3
-          python datasets/validation/validate_fixtures.py
-          python benchmarks/kerabench/harness/eval.py --offline benchmarks/kerabench/results/example_predictions.jsonl
-          python benchmarks/kerabench/harness/metrics.py --self-test
-          python benchmarks/kerabench/harness/metrics.py --pred benchmarks/kerabench/results/example_predictions.jsonl --output benchmarks/kerabench/results/metrics_report.json
-          python test_evaluation.py
-          python export_registry.py
+          uv run --no-sync python datasets/validation/validate_fixtures.py
+          uv run --no-sync python benchmarks/kerabench/harness/eval.py --offline benchmarks/kerabench/results/example_predictions.jsonl
+          uv run --no-sync python benchmarks/kerabench/harness/metrics.py --self-test
+          uv run --no-sync python benchmarks/kerabench/harness/metrics.py --pred benchmarks/kerabench/results/example_predictions.jsonl --output benchmarks/kerabench/results/metrics_report.json
+          uv run --no-sync python test_evaluation.py
+          uv run --no-sync python export_registry.py
           git diff --exit-code -- benchmarks/kerabench/results/offline_results.json benchmarks/kerabench/results/metrics_report.json ../../apps/web/studio/registry.json
-          python test_tokenizer.py
-          python test_corpus.py
-          python test_profiles.py
-          python test_cpt_tokens.py
-          python tokenizer/test_indic_shift.py
-          python ../../scripts/check_upstream_audit.py
+          uv run --no-sync python test_tokenizer.py
+          uv run --no-sync python test_corpus.py
+          uv run --no-sync python test_profiles.py
+          uv run --no-sync python test_cpt_tokens.py
+          uv run --no-sync python tokenizer/test_indic_shift.py
+          uv run --no-sync python ../../scripts/check_upstream_audit.py
 
       - name: SQLite tests and coverage
+        if: matrix.python == '3.12'
         run: |
           mkdir -p reports
-          python -m coverage run -m unittest discover -s tests -v
-          python -m coverage report -m
-          python -m coverage xml
+          uv run --no-sync python -m coverage run -m unittest discover -s tests -v
+          uv run --no-sync python -m coverage report -m
+          uv run --no-sync python -m coverage xml
         env:
           TEST_REDIS_URL: redis://localhost:6379/15
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.python == '3.12'
         with:
           name: python-coverage
           path: reports/coverage.xml
           if-no-files-found: error
-      - run: python -m unittest discover -s tests -v
+      - run: uv run --no-sync python -m unittest discover -s tests -v
         env:
           TEST_DATABASE_URL: postgresql://kerallm_test:test-only@localhost:5432/kerallm_test
           TEST_REDIS_URL: redis://localhost:6379/15
   compose:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Configure Git object format
         shell: bash
@@ -151,7 +168,7 @@ jobs:
           if [[ ${#GITHUB_SHA} -eq 64 ]]; then
             echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
@@ -162,16 +179,16 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
       - run: cp .env.example .env
       - run: POSTGRES_PASSWORD=test-only docker compose --profile '*' config --quiet
-
   docker-smoke:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - name: Configure Git object format
         run: |
           if [[ ${#GITHUB_SHA} -eq 64 ]]; then
             echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}

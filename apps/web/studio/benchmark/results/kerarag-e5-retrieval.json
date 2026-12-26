@@ -1,0 +1,281 @@
+{
+  "engine": "KeraRAG retrieval — Xenova/multilingual-e5-small (onnx model_quantized)",
+  "passages": 30,
+  "queries": 30,
+  "top1": 29,
+  "top1_accuracy": 0.967,
+  "top3": 30,
+  "top3_accuracy": 1.0,
+  "results": [
+    {
+      "id": "rag-01",
+      "query": "കേരളത്തിലെ ഏറ്റവും വലിയ ജില്ല ഏത്?",
+      "expected_passage": 0,
+      "top1": 0,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-02",
+      "query": "Which lake is the longest in India?",
+      "expected_passage": 1,
+      "top1": 1,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-03",
+      "query": "കേരളത്തിന്റെ തലസ്ഥാനം ഏതാണ്?",
+      "expected_passage": 2,
+      "top1": 27,
+      "rank": 2,
+      "top1_correct": false,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-04",
+      "query": "Which language family does Malayalam belong to?",
+      "expected_passage": 3,
+      "top1": 3,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-05",
+      "query": "ഓണം ഏത് മാസത്തിലാണ്?",
+      "expected_passage": 4,
+      "top1": 4,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-06",
+      "query": "Where is the Nehru Trophy Boat Race held?",
+      "expected_passage": 5,
+      "top1": 5,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-07",
+      "query": "കേരളത്തിന്റെ സംസ്ഥാന മൃഗം ഏത്?",
+      "expected_passage": 6,
+      "top1": 6,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-08",
+      "query": "When was Kerala formed?",
+      "expected_passage": 7,
+      "top1": 7,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-09",
+      "query": "കേരളത്തിന്റെ പ്രശസ്ത നൃത്തരൂപം ഏത്?",
+      "expected_passage": 8,
+      "top1": 8,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-10",
+      "query": "Which peak is the highest in South India?",
+      "expected_passage": 9,
+      "top1": 9,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-11",
+      "query": "2011 സെൻസസ് പ്രകാരം കേരളത്തിന്റെ സാക്ഷരതാ നിരക്ക് എത്ര?",
+      "expected_passage": 10,
+      "top1": 10,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-12",
+      "query": "Which river is the longest in Kerala?",
+      "expected_passage": 11,
+      "top1": 11,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-13",
+      "query": "ഇടുക്കി അണക്കെട്ട് ഏത് ജില്ലയിലാണ്?",
+      "expected_passage": 12,
+      "top1": 12,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-14",
+      "query": "What is the state animal of Kerala?",
+      "expected_passage": 13,
+      "top1": 13,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-15",
+      "query": "മലയാളം ഏത് ഭാഷാകുടുംബത്തിൽ പെടുന്നു?",
+      "expected_passage": 14,
+      "top1": 14,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-16",
+      "query": "Which king does Onam honour?",
+      "expected_passage": 15,
+      "top1": 15,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-17",
+      "query": "കേരളത്തിലെ ഏറ്റവും വലിയ നഗരം ഏത്?",
+      "expected_passage": 16,
+      "top1": 16,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-18",
+      "query": "Which sea lies to the west of Kerala?",
+      "expected_passage": 17,
+      "top1": 17,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-19",
+      "query": "കേരളത്തിലെ ഏറ്റവും ഉയരമുള്ള കൊടുമുടി ഏത്?",
+      "expected_passage": 18,
+      "top1": 18,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "rag-20",
+      "query": "Where is the Kerala Sahitya Akademi located?",
+      "expected_passage": 19,
+      "top1": 19,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "hrag-01",
+      "query": "കേരളത്തിന്റെ സംസ്ഥാന പുഷ്പം ഏത്?",
+      "expected_passage": 20,
+      "top1": 20,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "hrag-02",
+      "query": "Which district is the Sabarimala temple in?",
+      "expected_passage": 21,
+      "top1": 21,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "hrag-03",
+      "query": "Which is the highest peak in Kerala?",
+      "expected_passage": 22,
+      "top1": 22,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "hrag-04",
+      "query": "തൃശ്ശൂർ പൂരം ഏത് ജില്ലയിൽ നടക്കുന്നു?",
+      "expected_passage": 23,
+      "top1": 23,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "hrag-05",
+      "query": "Which district is famous for cashew processing?",
+      "expected_passage": 24,
+      "top1": 24,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "hrag-06",
+      "query": "വള്ളംകളി ഏത് ജില്ലയിൽ നടക്കുന്നു?",
+      "expected_passage": 25,
+      "top1": 25,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "hrag-07",
+      "query": "Where is the Periyar Tiger Reserve?",
+      "expected_passage": 26,
+      "top1": 26,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "hrag-08",
+      "query": "കേരളത്തിന്റെ തലസ്ഥാനം ഏത്?",
+      "expected_passage": 27,
+      "top1": 27,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "hrag-09",
+      "query": "Which district is Munnar in?",
+      "expected_passage": 28,
+      "top1": 28,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    },
+    {
+      "id": "hrag-10",
+      "query": "ഗുരുവായൂർ ക്ഷേത്രം ഏത് ജില്ലയിലാണ്?",
+      "expected_passage": 29,
+      "top1": 29,
+      "rank": 1,
+      "top1_correct": true,
+      "top3_correct": true
+    }
+  ]
+}

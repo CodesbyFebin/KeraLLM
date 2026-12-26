@@ -24,6 +24,12 @@ export function inferenceIdentity(provider,{gpuModel,gguf}={}){
  if(provider==='wllama')return gguf?.name?'Imported GGUF: '+gguf.name+' (identity unverified)':'wllama · import GGUF weights';
  if(provider==='chrome')return 'Browser-native LanguageModel · checkpoint not exposed';
  if(provider==='cloud')return 'Authenticated gateway · checkpoint not verified by browser';
+ if(provider==='auto')return 'KeraRouter · local task-aware engines';
+ if(provider==='keratranslate')return 'OPUS-MT English → Malayalam · third-party int8 ONNX';
+ if(provider==='keramanglish')return 'KeraManglish · rule-based';
+ if(provider==='keraguard')return 'KeraGuard · limited prompt heuristic';
+ if(provider==='kerarag')return 'KeraRAG · multilingual E5 source retrieval';
+ if(provider==='keraknowledge')return 'KeraKnowledge · Wikidata CC0 source retrieval';
  if(provider==='hybrid')return 'Hybrid · actual checkpoint depends on selected runtime';
  return 'Unknown model';
 }

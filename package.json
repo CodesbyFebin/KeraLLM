@@ -1,8 +1,11 @@
 {
   "name": "kerallm",
   "private": true,
-  "version": "0.1.0",
+  "version": "4.0.0",
   "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "pnpm --filter @kerallm/web dev",
     "build": "pnpm --filter @kerallm/web build",
@@ -12,7 +15,7 @@
     "test:coverage": "pnpm --filter @kerallm/web test:coverage",
     "test:coverage:python": "python -c \"from pathlib import Path; Path('reports').mkdir(exist_ok=True)\" && python -m coverage run -m unittest discover -s tests -v && python -m coverage report -m && python -m coverage xml"
   },
-  "description": "KeraLLM \u2014 Malayalam-first local and hybrid AI workspace, gateway and tooling",
+  "description": "KeraLLM — Malayalam-first local and hybrid AI workspace, gateway and tooling",
   "keywords": [
     "malayalam",
     "local-ai",

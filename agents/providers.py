@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import httpx
 from agents.config import provider, SYSTEM
+from agents.context import trim_conversation
 
 MAX_MEDIA = 100 * 1024 * 1024
 
@@ -38,15 +39,25 @@ async def complete(messages, *, max_tokens=512):
         return r.json()["choices"][0]["message"]["content"]
 
 
-async def stream_chat(messages, tools, execute):
-    """Stream genuine tokens; aggregate tool-call fragments, execute server-owned tools."""
+async def stream_chat(messages, tools, execute, max_tokens=1024, context_tokens=8192):
+    """Stream genuine tokens; aggregate tool-call fragments, execute server-owned tools.
+
+    The context budget is recalculated before every request, so tool results and
+    tool schemas cannot push the conversation past the model's window.
+    """
     p = require("VLLM")
     history = [{"role": "system", "content": SYSTEM}, *messages]
     async with httpx.AsyncClient(trust_env=False, timeout=httpx.Timeout(120, connect=10)) as c:
         for step in range(5):
-            body = {"model": p.model, "messages": history, "max_tokens": 4096, "stream": True}
-            if tools and step < 4:
-                body["tools"] = tools
+            use_tools = tools if tools and step < 4 else None
+            body = {
+                "model": p.model,
+                "messages": trim_conversation(history, context_tokens=context_tokens, output_tokens=max_tokens, tools=use_tools),
+                "max_tokens": max_tokens,
+                "stream": True,
+            }
+            if use_tools:
+                body["tools"] = use_tools
                 body["tool_choice"] = "auto"
             calls = {}
             words = []

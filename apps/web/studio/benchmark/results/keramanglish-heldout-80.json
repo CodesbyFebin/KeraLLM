@@ -1,0 +1,78 @@
+{
+  "engine": "KeraManglish rule-based transliteration",
+  "total": 10,
+  "passed": 10,
+  "accuracy": 1,
+  "results": [
+    {
+      "id": "hmcnv-01",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan innu appam kazhichu.",
+      "sentence": "Njan innu appam kazhichu.",
+      "output": "ഞാൻ ഇന്ന് അപ്പം കഴിച്ചു.",
+      "passed": true
+    },
+    {
+      "id": "hmcnv-02",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Aval naale veettil varum.",
+      "sentence": "Aval naale veettil varum.",
+      "output": "അവൾ നാളെ വീട്ടിൽ വരും.",
+      "passed": true
+    },
+    {
+      "id": "hmcnv-03",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Achan innale oru kaar vangi.",
+      "sentence": "Achan innale oru kaar vangi.",
+      "output": "അച്ഛൻ ഇന്നലെ ഒരു കാർ വാങ്ങി.",
+      "passed": true
+    },
+    {
+      "id": "hmcnv-04",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njangal raavile nadakkum.",
+      "sentence": "Njangal raavile nadakkum.",
+      "output": "ഞങ്ങൾ രാവിലെ നടക്കും.",
+      "passed": true
+    },
+    {
+      "id": "hmcnv-05",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Avan oru katha parayunnu.",
+      "sentence": "Avan oru katha parayunnu.",
+      "output": "അവൻ ഒരു കഥ പറയുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "hmcnv-06",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Amma innu choru undakki.",
+      "sentence": "Amma innu choru undakki.",
+      "output": "അമ്മ ഇന്ന് ചോറ് ഉണ്ടാക്കി.",
+      "passed": true
+    },
+    {
+      "id": "hmcnv-07",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan oru kavitha ezhuthi.",
+      "sentence": "Njan oru kavitha ezhuthi.",
+      "output": "ഞാൻ ഒരു കവിത എഴുതി.",
+      "passed": true
+    },
+    {
+      "id": "hmcnv-08",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Aval innu kaapi kudichu.",
+      "sentence": "Aval innu kaapi kudichu.",
+      "output": "അവൾ ഇന്ന് കാപ്പി കുടിച്ചു.",
+      "passed": true
+    },
+    {
+      "id": "hmcnv-09",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan naale veettil pokum.",
+      "sentence": "Njan naale veettil pokum.",
+      "output": "ഞാൻ നാളെ വീട്ടിൽ പോകും.",
+      "passed": true
+    },
+    {
+      "id": "hmcnv-10",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njangal innu paattu paadi.",
+      "sentence": "Njangal innu paattu paadi.",
+      "output": "ഞങ്ങൾ ഇന്ന് പാട്ട് പാടി.",
+      "passed": true
+    }
+  ]
+}

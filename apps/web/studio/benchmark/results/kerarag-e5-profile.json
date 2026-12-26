@@ -1,0 +1,13 @@
+{
+  "model": "Xenova/multilingual-e5-small",
+  "stages_ms": {
+    "download_or_cache_lookup_ms": 303,
+    "tokenizer_load_ms": 890,
+    "session_init_ms": 358,
+    "single_malayalam_embed_ms": 16,
+    "batch_of_8_embed_ms": 25,
+    "index_30_passages_ms": 129,
+    "embed_30_queries_ms": 90,
+    "cosine_30x30_ms": 11
+  }
+}

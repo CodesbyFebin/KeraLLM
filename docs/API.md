@@ -1,14 +1,16 @@
 # Gateway API
 
 FastAPI exposes OpenAPI JSON at /openapi.json and interactive docs at /docs.
-Every operation except /health and documentation requires Authorization:
-Bearer <operator-issued-token>. Invalid tokens return 401; quotas return 429;
+Every operation except /health, /ready and documentation requires Authorization:
+Bearer <operator-issued-token or OIDC/JWT access token>. Invalid tokens return 401; quotas return 429;
 unconfigured providers return 503; upstream/tool failures return 502 or a
 stream error event. Web frontend proxies these paths with /api prefix.
 
 | Method | Path | Body or purpose |
 |---|---|---|
 | GET | /health | Gateway DB liveness |
+| GET | /ready | DB check plus configured (not live-probed) providers |
+| GET | /metrics | Prometheus text metrics; optional KERALLM_METRICS_TOKEN bearer |
 | GET | /capabilities | Configured, not live-verified, features |
 | POST/GET | /sessions | Create with title / list owned |
 | GET/DELETE | /sessions/{uuid} | Read messages or delete owned session |
@@ -21,6 +23,8 @@ stream error event. Web frontend proxies these paths with /api prefix.
 | GET | /media/{uuid} | Owned asset state |
 | GET | /media/{uuid}/content | Authenticated PNG/WAV/MP4 |
 
+Every response carries an X-Request-ID header (the caller's value is echoed).
+The kerallm logger writes one JSON object per line with that request ID.
 Chat NDJSON events: token ({text}), tool ({name,result}), done ({message_id}),
 or error ({message}). A successful done identifies the stored assistant
 message. A connection closing without done is incomplete.

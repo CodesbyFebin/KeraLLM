@@ -6,7 +6,7 @@ creating empty files or marking missing integrations as successful.
 
 | Area | Implemented | Outstanding or changed |
 |---|---|---|
-| Web | Next.js 15 chat, settings, voice, proxy, sessions, feedback, media, stop | Direct OpenAI NDJSON instead of AI SDK v7; no NextAuth/Drizzle, PWA offline or separate Node API |
+| Web | Next.js 16 chat, settings, voice, proxy, sessions, feedback, media, stop | Direct OpenAI NDJSON instead of AI SDK v7; no NextAuth/Drizzle, PWA offline or separate Node API |
 | Data | SQLite and PostgreSQL, scoped records, atomic exchange, quotas | Managed tenancy, object store/S3, retention, full migrations |
 | Text | vLLM-compatible APIs, streaming, bounded tools | Train/release 7B or 105B weights; actual model-specific tool parser/live validation |
 | Image | Real FLUX.2 Klein Diffusers text-to-image and adapter | FLUX.3/up-sampler/reference-editing not verified |

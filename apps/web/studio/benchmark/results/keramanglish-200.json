@@ -1,0 +1,183 @@
+{
+  "engine": "KeraManglish rule-based transliteration",
+  "total": 25,
+  "passed": 24,
+  "accuracy": 0.96,
+  "results": [
+    {
+      "id": "mcnv-01",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan innu schoolil poyi.",
+      "sentence": "Njan innu schoolil poyi.",
+      "output": "ഞാൻ ഇന്ന് സ്കൂളിൽ പോയി.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-02",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Ente peru Anu.",
+      "sentence": "Ente peru Anu.",
+      "output": "എന്റെ പേര് അനു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-03",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Avan oru apple thannu.",
+      "sentence": "Avan oru apple thannu.",
+      "output": "അവൻ ഒരു ആപ്പിൾ തന്നു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-04",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njangal naale pokum.",
+      "sentence": "Njangal naale pokum.",
+      "output": "ഞങ്ങൾ നാളെ പോകും.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-05",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan chaya kudikkunnu.",
+      "sentence": "Njan chaya kudikkunnu.",
+      "output": "ഞാൻ ചായ കുടിക്കുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-06",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Aval veettil undu.",
+      "sentence": "Aval veettil undu.",
+      "output": "അവൾ വീട്ടിൽ ഉണ്ട്.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-07",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Achan oru pusthakam vangi.",
+      "sentence": "Achan oru pusthakam vangi.",
+      "output": "അച്ഛൻ ഒരു പുസ്തകം വാങ്ങി.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-08",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Innu mazha peyyunnu.",
+      "sentence": "Innu mazha peyyunnu.",
+      "output": "ഇന്ന് മഴ പെയ്യുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-09",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan Malayalam padikkunnu.",
+      "sentence": "Njan Malayalam padikkunnu.",
+      "output": "ഞാൻ മലയാളം പഠിക്കുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-10",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Aval oru paattu paadi.",
+      "sentence": "Aval oru paattu paadi.",
+      "output": "അവൾ ഒരു പാട്ട് പാടി.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-11",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njangal kadalil poyi.",
+      "sentence": "Njangal kadalil poyi.",
+      "output": "ഞങ്ങൾ കടലിൽ പോയി.",
+      "passed": false
+    },
+    {
+      "id": "mcnv-12",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Avanu randu sahodaranmar undu.",
+      "sentence": "Avanu randu sahodaranmar undu.",
+      "output": "അവന് രണ്ട് സഹോദരന്മാർ ഉണ്ട്.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-13",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan naale Delhi pokum.",
+      "sentence": "Njan naale Delhi pokum.",
+      "output": "ഞാൻ നാളെ ഡൽഹി പോകും.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-14",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Avan football kalikkunnu.",
+      "sentence": "Avan football kalikkunnu.",
+      "output": "അവൻ ഫുട്ബോൾ കളിക്കുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-15",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Amma pal payasam undakki.",
+      "sentence": "Amma pal payasam undakki.",
+      "output": "അമ്മ പാൽ പായസം ഉണ്ടാക്കി.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-16",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan rathri urangunnu.",
+      "sentence": "Njan rathri urangunnu.",
+      "output": "ഞാൻ രാത്രി ഉറങ്ങുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-17",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Aval oru poocha valarthunnu.",
+      "sentence": "Aval oru poocha valarthunnu.",
+      "output": "അവൾ ഒരു പൂച്ച വളർത്തുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-18",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan oru teacher aanu.",
+      "sentence": "Njan oru teacher aanu.",
+      "output": "ഞാൻ ഒരു ടീച്ചർ ആണ്.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-19",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njangal cinema kaanan pokum.",
+      "sentence": "Njangal cinema kaanan pokum.",
+      "output": "ഞങ്ങൾ സിനിമ കാണാൻ പോകും.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-20",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Avan cycle odikkunnu.",
+      "sentence": "Avan cycle odikkunnu.",
+      "output": "അവൻ സൈക്കിൾ ഓടിക്കുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-21",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan vishakkunnu.",
+      "sentence": "Njan vishakkunnu.",
+      "output": "ഞാൻ വിശക്കുന്നു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-22",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Avalkku oru pen venam.",
+      "sentence": "Avalkku oru pen venam.",
+      "output": "അവൾക്ക് ഒരു പേന വേണം.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-23",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan innale Kottayam poyi.",
+      "sentence": "Njan innale Kottayam poyi.",
+      "output": "ഞാൻ ഇന്നലെ കോട്ടയം പോയി.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-24",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njangal kalichu.",
+      "sentence": "Njangal kalichu.",
+      "output": "ഞങ്ങൾ കളിച്ചു.",
+      "passed": true
+    },
+    {
+      "id": "mcnv-25",
+      "prompt": "ഇനിപ്പറയുന്ന മംഗ്ലീഷ് വാക്യം മലയാളം ലിപിയിൽ എഴുതുക: Njan ente veedu snehikkunnu.",
+      "sentence": "Njan ente veedu snehikkunnu.",
+      "output": "ഞാൻ എന്റെ വീട് സ്നേഹിക്കുന്നു.",
+      "passed": true
+    }
+  ]
+}

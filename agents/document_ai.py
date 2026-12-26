@@ -12,6 +12,7 @@ from uuid import UUID, uuid4
 
 from fastapi import Depends, File, Form, HTTPException, UploadFile
 from fastapi.responses import Response
+from starlette.concurrency import run_in_threadpool
 
 from agents.cowork import LIMIT, SARVAM, request_json, sarvam_headers
 
@@ -267,7 +268,7 @@ def register_document_ai(app, owner, db):
         upstream = result.get("job_id") if isinstance(result, dict) else None
         if not isinstance(upstream, str) or not UPSTREAM_ID.fullmatch(upstream):
             raise HTTPException(502, "Document AI returned invalid job ID")
-        job = create_job(db, user, operation, upstream, hashlib.sha256(data).hexdigest(), mime, safe_name)
+        job = await run_in_threadpool(create_job, db, user, operation, upstream, hashlib.sha256(data).hexdigest(), mime, safe_name)
         return {"id": job, "operation": operation, "status": "submitted"}
 
     @app.get("/cowork/sarvam/document")
@@ -299,7 +300,7 @@ def register_document_ai(app, owner, db):
 
     @app.get("/cowork/sarvam/document/{job_id}")
     async def get_job(job_id: UUID, user=Depends(owner)):
-        return await results(lookup_job(db, user, job_id))
+        return await results(await run_in_threadpool(lookup_job, db, user, job_id))
 
     @app.delete("/cowork/sarvam/document/{job_id}")
     def forget(job_id: UUID, user=Depends(owner)):
@@ -310,18 +311,18 @@ def register_document_ai(app, owner, db):
 
     @app.get("/cowork/sarvam/document/{job_id}/xlsx")
     async def xlsx(job_id: UUID, user=Depends(owner)):
-        job = lookup_job(db, user, job_id)
+        job = await run_in_threadpool(lookup_job, db, user, job_id)
         if job["operation"] != "extract":
             raise HTTPException(422, "XLSX requires an extraction job")
         result = await results(job)
         if result["status"] != "completed":
             raise HTTPException(409, "Wait for complete extraction")
-        return Response(spreadsheet(result["result"]), media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        return Response(await run_in_threadpool(spreadsheet, result["result"]), media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                         headers={"Cache-Control": "no-store", "Content-Disposition": 'attachment; filename="kerallm-extracted.xlsx"'})
 
     @app.post("/cowork/sarvam/document/{job_id}/pdf")
     async def pdf(job_id: UUID, file: UploadFile = File(...), user=Depends(owner)):
-        job = lookup_job(db, user, job_id)
+        job = await run_in_threadpool(lookup_job, db, user, job_id)
         if job["operation"] != "parse":
             raise HTTPException(422, "Searchable PDF requires an OCR job")
         data, mime, _ = await document_bytes(file)
@@ -330,5 +331,5 @@ def register_document_ai(app, owner, db):
         result = await results(job)
         if result["status"] != "completed":
             raise HTTPException(409, "Wait for complete OCR")
-        return Response(searchable_pdf(data, mime, result["pages"]), media_type="application/pdf",
+        return Response(await run_in_threadpool(searchable_pdf, data, mime, result["pages"]), media_type="application/pdf",
                         headers={"Cache-Control": "no-store", "Content-Disposition": 'attachment; filename="kerallm-searchable.pdf"'})

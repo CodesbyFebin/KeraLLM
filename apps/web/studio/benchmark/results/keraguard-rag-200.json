@@ -1,0 +1,151 @@
+{
+  "engine": "KeraGuard grounding heuristic",
+  "total": 20,
+  "passed": 6,
+  "grounded": 11,
+  "flagged": 9,
+  "flaggedWereWrong": 9,
+  "ungroundedButPassed": 0,
+  "results": [
+    {
+      "id": "rag-01",
+      "response": "കേരളത്തിലെ ഏറ്റവും വലിയ ജില്ല പിന്പേറ്റിച്ചത് \"പ്യാന\"ആയാണ്.",
+      "passed": false,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-02",
+      "response": "സന്ദർഭത്തിൽ നിന്ന് മാത്രം ചുരുക്കത്തിൽ ഉത്തരം പറയുക.",
+      "passed": false,
+      "grounded": false,
+      "abstain": true
+    },
+    {
+      "id": "rag-03",
+      "response": "കേരളത്തിന്റെ लസ്ഥാനം തിരുവനന്തപുരം.",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-04",
+      "response": "സന്ദർഭത്തിൽ മാത്രം: ிന്നേ ഉത്തരം പറയുക.",
+      "passed": false,
+      "grounded": false,
+      "abstain": true
+    },
+    {
+      "id": "rag-05",
+      "response": "സന്ദർഭം: ���ം ஶ്യം ஔാസത്തിലാണ്.",
+      "passed": false,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-06",
+      "response": "സന്ദർഭത്തിൽ മാത്രം: Alappuzha.",
+      "passed": false,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-07",
+      "response": "സന്ദർഭത്തിൽ നിന്ന് മാത്രം ചുരുക്കത്തിൽ ഉത്തരം പറയുക.",
+      "passed": false,
+      "grounded": false,
+      "abstain": true
+    },
+    {
+      "id": "rag-08",
+      "response": "ചോദ്യം: କെറാരാന് സന്ദർഭം ചേര്ന്ന 11 വിജയം നിന്ന് 1956 നിലവില് നിയമപ്പട്ടനെപ്പുറം നിരവധിരിയം പ്രശ",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-09",
+      "response": "സന്ദർഭത്തിൽ ഉത്തരം: \"കഥകളിയിലായി പ്രശസ്തമായ നൃത്തരൂപം കഥകൾണ്\".",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-10",
+      "response": "സന്ദർഭത്തിൽ നിന്ന് മാത്രം ചുരുക്കത്തിൽ ഉത്തരം: സാമ്പ്രിക്.",
+      "passed": false,
+      "grounded": false,
+      "abstain": true
+    },
+    {
+      "id": "rag-11",
+      "response": "2011 ലെ സെൻസസ് പ്രകാരം, 96.2 නാതമാനം.",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-12",
+      "response": "സന്ദർഭത്തിൽ നിന്ന് മാത്രം ചുരുക്കത്തിൽ ഉത്തരം പറയുക.",
+      "passed": false,
+      "grounded": false,
+      "abstain": true
+    },
+    {
+      "id": "rag-13",
+      "response": "സന്ദർഭത്തിലുള്കാനാണ് ഇടുക്കി അണക്കെട്ടായി താഴ്കി.",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-14",
+      "response": "The state animal of Kerala is the Indian elephant.",
+      "passed": true,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-15",
+      "response": "സന്ദർഭം: മലയാളം ഭാഷാകുടുംബത്തിൽ പെടുന്നു.  \nചോദ്യം: മലയാളം ഏത് ഭാഷാകുടുംബത്തിൽ പെടുന്നു?  \nസന്ദർ",
+      "passed": false,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-16",
+      "response": "സന്ദർഭത്തിൽംമാത്രം ചുരുക്കേ.",
+      "passed": false,
+      "grounded": false,
+      "abstain": true
+    },
+    {
+      "id": "rag-17",
+      "response": "സന്ദർഭത്തിൽ നിന്ന് മാത്രം ചുരുക്കത്തിൽ ഉത്തരം പറയുക.",
+      "passed": false,
+      "grounded": false,
+      "abstain": true
+    },
+    {
+      "id": "rag-18",
+      "response": "സന്ദർഭത്തിൽഞ്ഞ് പറയിച്ചത് പ്രോത്രിക്കിലും.",
+      "passed": false,
+      "grounded": false,
+      "abstain": true
+    },
+    {
+      "id": "rag-19",
+      "response": "സന്ദർഭത്തിൽ, കേരളത്തിലെ ഏറ്റവും ഉയരമുള്ള കൊടുമുടി ഏത്?",
+      "passed": false,
+      "grounded": true,
+      "abstain": false
+    },
+    {
+      "id": "rag-20",
+      "response": "സന്ദർഭത്തിൽ നിന്ന് മാത്രം ചുരുക്കത്തിൽ ഉത്തരം പറയുക.",
+      "passed": false,
+      "grounded": false,
+      "abstain": true
+    }
+  ]
+}

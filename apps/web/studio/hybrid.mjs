@@ -19,8 +19,25 @@ export const GGUF_CANDIDATE=Object.freeze({
  size:105454432,
  sha256:'2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d'
 });
-export async function downloadGGUF(signal,onProgress=()=>{}){
- const model=GGUF_CANDIDATE;
+// RC3 Malayalam candidate: unsloth/Qwen3-0.6B-GGUF at a pinned revision. Qwen3 is a
+// thinking model, so the wllama call passes chat_template_kwargs.enable_thinking=false.
+export const GGUF_CANDIDATES=Object.freeze([
+ GGUF_CANDIDATE,
+ Object.freeze({
+  name:'Qwen3-0.6B-Q4_K_M.gguf',
+  url:'https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf',
+  size:396705472,
+  sha256:'ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a'
+ }),
+ Object.freeze({
+  name:'Qwen3-1.7B-Q4_K_M.gguf',
+  url:'https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/d7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_K_M.gguf',
+  size:1107409472,
+  sha256:'b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897'
+ })
+]);
+export async function downloadGGUF(signal,onProgress=()=>{},model=GGUF_CANDIDATE){
+ if(!GGUF_CANDIDATES.includes(model))throw Error('Unknown pinned GGUF candidate');
  const response=await fetch(model.url,{signal,credentials:'omit',referrerPolicy:'no-referrer'});
  if(!response.ok||!response.body)throw Error('GGUF download HTTP '+response.status);
  const reader=response.body.getReader(),chunks=[];let total=0;
@@ -30,4 +47,10 @@ export async function downloadGGUF(signal,onProgress=()=>{}){
  const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await file.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('');
  if(digest!==model.sha256)throw Error('GGUF digest mismatch');
  return validateGGUF(file);
+}
+
+export function recommendedGGUF(ramGiB){
+ // Conservative estimates, not a guarantee: runtime needs KV cache, WASM
+ // memory, browser overhead and transient copies in addition to the file.
+ return GGUF_CANDIDATES[Number.isFinite(ramGiB)&&ramGiB>=8?2:Number.isFinite(ramGiB)&&ramGiB>=4?1:0];
 }

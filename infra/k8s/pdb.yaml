@@ -1,0 +1,10 @@
+# The gateway runs one replica by default; give it a PDB only after scaling to 2+.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: web
+  namespace: kerallm
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: {app: kerallm-web}

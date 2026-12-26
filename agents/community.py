@@ -95,6 +95,25 @@ def register_community(app, db, owner):
         result["reply_count"] = db.run(conn, "SELECT COUNT(*) AS n FROM lab_replies WHERE publication_id=?", (row["id"],)).fetchone()["n"]
         return result
 
+    def page_details(conn, rows, user):
+        """List view in three grouped queries instead of three per row."""
+        if not rows:
+            return []
+        ids = [row["id"] for row in rows]
+        marks = ",".join("?" * len(ids))
+        votes = {r["publication_id"]: r["n"] for r in db.run(conn, f"SELECT publication_id, COUNT(*) AS n FROM lab_publication_votes WHERE publication_id IN ({marks}) GROUP BY publication_id", ids).fetchall()}
+        mine = {r["publication_id"] for r in db.run(conn, f"SELECT publication_id FROM lab_publication_votes WHERE owner=? AND publication_id IN ({marks})", [user, *ids]).fetchall()}
+        replies = {r["publication_id"]: r["n"] for r in db.run(conn, f"SELECT publication_id, COUNT(*) AS n FROM lab_replies WHERE publication_id IN ({marks}) GROUP BY publication_id", ids).fetchall()}
+        out = []
+        for row in rows:
+            result = {k: v for k, v in row.items() if k != "owner"}
+            result["is_owner"] = row["owner"] == user
+            result["votes"] = votes.get(row["id"], 0)
+            result["voted"] = row["id"] in mine
+            result["reply_count"] = replies.get(row["id"], 0)
+            out.append(result)
+        return out
+
     def create(kind, data, user):
         pid = str(uuid4())
         with db.connection() as c:
@@ -112,8 +131,8 @@ def register_community(app, db, owner):
     @app.get("/lab/community/{kind}")
     def list_publications(kind: Literal["discussions", "models"], user=Depends(owner)):
         with db.connection() as c:
-            rows = db.run(c, "SELECT * FROM lab_publications WHERE kind=? ORDER BY created DESC LIMIT 100", (kind,)).fetchall()
-            return [details(c, dict(row), user) for row in rows]
+            rows = [dict(row) for row in db.run(c, "SELECT * FROM lab_publications WHERE kind=? ORDER BY created DESC LIMIT 100", (kind,)).fetchall()]
+            return page_details(c, rows, user)
 
     @app.post("/lab/community/discussions", status_code=201)
     def create_discussion(data: Discussion, user=Depends(owner)):

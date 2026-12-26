@@ -1,7 +1,7 @@
 name: Dependency audit
 on:
   push:
-    branches: [main, 'feat/**']
+    branches: [main, 'feat/**', 'upgrade/**']
   pull_request:
     branches: [main]
   schedule:
@@ -9,44 +9,55 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   javascript:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Configure Git object format
         run: |
           if [[ ${#GITHUB_SHA} -eq 64 ]]; then
             echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
           persist-credentials: false
-      - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v4
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22'
+          node-version: '24'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node scripts/check_web_dependencies.mjs
-      - run: pnpm audit --audit-level high
+      - run: pnpm audit --audit-level moderate
   python:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Configure Git object format
         run: |
           if [[ ${#GITHUB_SHA} -eq 64 ]]; then
             echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: '3.12'
-      - run: python -m pip install pip-audit==2.9.0
-      - run: python -m pip install -e '.[dev]' -r training/v3/requirements.txt
-      - run: python -m pip_audit --local --skip-editable
+          enable-cache: true
+      - run: uv sync --frozen --extra dev --extra observability
+      - run: uv pip install --python .venv/bin/python -r training/v3/requirements.txt
+      - run: uv pip install --python .venv/bin/python pip-audit==2.10.1
+      # CVE-2026-137940: Pillow <=13.0.0 ImageMath divide/modulo crash on a crafted
+      # mode-I TIFF. Fixed in 13.1.0, not yet on PyPI (2026-12-25). KeraLLM only
+      # calls Image.verify() on PNG/JPEG uploads and never uses ImageMath. Remove
+      # this ignore once uv.lock resolves Pillow >= 13.1.0.
+      - run: uv run --no-sync python -m pip_audit --local --skip-editable --ignore-vuln CVE-2026-137940

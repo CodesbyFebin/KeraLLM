@@ -1,23 +1,45 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "kerallm"
-version = "0.1.0"
+version = "4.0.0"
 description = "Malayalam-first multimodal AI gateway and training toolkit"
-requires-python = ">=3.11"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "CodesbyFebin" }]
+keywords = ["malayalam", "local-ai", "llm", "fastapi", "mcp", "pwa"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
 dependencies = [
   "fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1",
   "httpx>=0.28,<1", "python-multipart>=0.0.20,<1",
-  "mcp>=1.30,<2", "PyJWT[crypto]>=2.15,<3", "redis>=5,<9", "rq>=2,<4",
-  "psycopg[binary]>=3.2,<4", "pypdf>=5,<8", "reportlab>=4,<6", "Pillow>=13,<14", "openpyxl>=3.1,<4"
+  "mcp>=2.4,<3", "PyJWT[crypto]>=2.15,<3", "redis>=5,<9", "rq>=2,<4",
+  "psycopg[binary,pool]>=3.2,<4", "pypdf>=5,<8", "reportlab>=4,<6", "Pillow>=13,<14", "openpyxl>=3.1,<4",
+  "prometheus-client>=0.27,<1"
 ]
 
 [project.optional-dependencies]
 dev = ["ruff>=0.11,<1", "pytest>=8,<10", "coverage>=7.6,<8"]
+observability = [
+  "opentelemetry-api>=1.46,<2", "opentelemetry-sdk>=1.46,<2",
+  "opentelemetry-exporter-otlp-proto-http>=1.46,<2",
+  "opentelemetry-instrumentation-fastapi>=0.67b2,<1"
+]
 gpu = ["torch>=2.5", "transformers>=4.55,<6", "diffusers>=0.36,<1", "accelerate>=1.0", "scipy>=1.14", "sentencepiece", "imageio[ffmpeg]", "soundfile", "protobuf"]
 train = ["torch>=2.5", "transformers>=4.55,<6", "datasets>=3,<6", "tokenizers>=0.21", "accelerate>=1.0", "trl>=0.20,<2"]
+
+[project.urls]
+Homepage = "https://codesbyfebin.github.io/KeraLLM/"
+Repository = "https://github.com/CodesbyFebin/KeraLLM"
+Issues = "https://github.com/CodesbyFebin/KeraLLM/issues"
 
 [tool.setuptools.packages.find]
 include = ["agents*", "inference*", "training*"]

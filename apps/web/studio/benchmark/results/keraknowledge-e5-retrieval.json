@@ -1,0 +1,144 @@
+{
+  "engine": "KeraRAG retrieval — multilingual-e5-small int8 ONNX over the KeraKnowledge corpus",
+  "corpus": "apps/web/studio/benchmark/knowledge/kerala-corpus.jsonl (Wikipedia, CC BY-SA 4.0)",
+  "passages": 13,
+  "queries": 13,
+  "top1": 11,
+  "top1_accuracy": 0.846,
+  "top3": 13,
+  "top3_accuracy": 1.0,
+  "grounded_top1": 13,
+  "answer_in_corpus": 12,
+  "results": [
+    {
+      "query": "Which festival is celebrated in Kerala as a harvest festival?",
+      "expected": "kera-05",
+      "rank": 1,
+      "top1": "kera-05",
+      "top1_title": "Onam",
+      "answer": "Onam",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "What is the longest lake in India?",
+      "expected": "kera-08",
+      "rank": 1,
+      "top1": "kera-08",
+      "top1_title": "Vembanad",
+      "answer": "Vembanad",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "What is the capital of Kerala?",
+      "expected": "kera-02",
+      "rank": 2,
+      "top1": "kera-01",
+      "top1_title": "Kerala",
+      "answer": "Thiruvananthapuram",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "Which port city of Kerala was formerly known as Cochin?",
+      "expected": "kera-03",
+      "rank": 1,
+      "top1": "kera-03",
+      "top1_title": "Kochi",
+      "answer": "Kochi",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "What is Kerala's network of lagoons and canals called?",
+      "expected": "kera-04",
+      "rank": 1,
+      "top1": "kera-04",
+      "top1_title": "Kerala backwaters",
+      "answer": "Kerala backwaters",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "What language is spoken in Kerala?",
+      "expected": "kera-06",
+      "rank": 2,
+      "top1": "kera-01",
+      "top1_title": "Kerala",
+      "answer": "Malayalam",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "Which mountain range runs along the west coast of India?",
+      "expected": "kera-07",
+      "rank": 1,
+      "top1": "kera-07",
+      "top1_title": "Western Ghats",
+      "answer": "Western Ghats",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "What traditional dance-drama form is native to Kerala?",
+      "expected": "kera-09",
+      "rank": 1,
+      "top1": "kera-09",
+      "top1_title": "Kathakali",
+      "answer": "Kathakali",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "Where is the Sabarimala hill located?",
+      "expected": "kera-10",
+      "rank": 1,
+      "top1": "kera-10",
+      "top1_title": "Sabarimala (place)",
+      "answer": "Pathanamthitta",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "Which state of India is Kerala?",
+      "expected": "kera-01",
+      "rank": 1,
+      "top1": "kera-01",
+      "top1_title": "Kerala",
+      "answer": "Kerala",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "മലയാളം എവിടെയാണ് സംസാരിക്കുന്നത്?",
+      "expected": "kera-11",
+      "rank": 1,
+      "top1": "kera-11",
+      "top1_title": "മലയാളം",
+      "answer": "കേരളം",
+      "answer_in_corpus": false,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "കഥകളി ഏത് കലാരൂപമാണ്?",
+      "expected": "kera-12",
+      "rank": 1,
+      "top1": "kera-12",
+      "top1_title": "കഥകളി",
+      "answer": "കഥകളി",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    },
+    {
+      "query": "ഇടുക്കി ജില്ലയുടെ ആസ്ഥാനം എവിടെ?",
+      "expected": "kera-13",
+      "rank": 1,
+      "top1": "kera-13",
+      "top1_title": "ഇടുക്കി ജില്ല",
+      "answer": "പൈനാവ്",
+      "answer_in_corpus": true,
+      "grounded_in_top1": true
+    }
+  ]
+}

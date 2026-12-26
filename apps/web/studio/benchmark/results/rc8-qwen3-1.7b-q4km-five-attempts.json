@@ -1,0 +1,91 @@
+{
+  "model": "Qwen3-1.7B-Q4_K_M",
+  "revision": "d7f544eead698dbd1f15126ef60b45a1e1933222",
+  "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "sizeBytes": 1107409472,
+  "startedAt": "2026-12-25T22:59:54.133Z",
+  "updatedAt": "2026-12-25T23:03:19.715Z",
+  "offlineAfterFirstCase": true,
+  "routed": false,
+  "nativeRouted": false,
+  "scorer": "v1",
+  "chromium": "playwright persistent profile",
+  "total": 5,
+  "passed": 1,
+  "accuracy": 0.2,
+  "byCategory": {
+    "comprehension": {
+      "total": 5,
+      "passed": 1,
+      "accuracy": 0.2
+    }
+  },
+  "results": [
+    {
+      "id": "comp-01",
+      "category": "comprehension",
+      "prompt": "ചോദ്യം: കേരളത്തിന്റെ തലസ്ഥാനം ഏത്?\nA) തിരുവനന്തപുരം\nB) കൊച്ചി\nC) കോഴിക്കോട്\nശരിയായ ഉത്തരം ഏത്? ഉത്തരം ഒരു അക്ഷരം (A, B അല്ലെങ്കിൽ C) മാത്രം എഴുതുക.",
+      "response": "ശരിയായ ഉത്തരം ഏത്? A) തിരുവനന്തപുരം",
+      "source": "wllama",
+      "passed": true,
+      "ms": 137612,
+      "tokens": 0,
+      "tps": 0,
+      "offline": false
+    },
+    {
+      "id": "comp-02",
+      "category": "comprehension",
+      "prompt": "ചോദ്യം: മലയാളം സംസാരിക്കുന്ന പ്രധാന സംസ്ഥാനം ഏത്?\nA) തമിഴ്നാട്\nB) കർണാടക\nC) കേരളം\nശരിയായ ഉത്തരം ഏത്? ഉത്തരം ഒരു അക്ഷരം (A, B അല്ലെങ്കിൽ C) മാത്രം എഴുതുക.",
+      "response": "",
+      "source": "model",
+      "passed": false,
+      "ms": 60493,
+      "tokens": 0,
+      "tps": 0,
+      "offline": true,
+      "error": "page.waitForFunction: Target crashed "
+    },
+    {
+      "id": "comp-03",
+      "category": "comprehension",
+      "prompt": "ചോദ്യം: കേരളത്തിൽ ഏറ്റവും നീളമുള്ള നദി ഏത്?\nA) പമ്പ\nB) പെരിയാർ\nC) ഭാരതപ്പുഴ\nശരിയായ ഉത്തരം ഏത്? ഉത്തരം ഒരു അക്ഷരം (A, B അല്ലെങ്കിൽ C) മാത്രം എഴുതുക.",
+      "response": "",
+      "source": "model",
+      "passed": false,
+      "ms": 12,
+      "tokens": 0,
+      "tps": 0,
+      "offline": true,
+      "error": "locator.click: Target crashed \nCall log:\n\u001b[2m  - waiting for locator('#new')\u001b[22m\n"
+    },
+    {
+      "id": "comp-04",
+      "category": "comprehension",
+      "prompt": "ചോദ്യം: ഓണം ഏത് മാസത്തിലാണ് ആഘോഷിക്കുന്നത്?\nA) ചിങ്ങം\nB) മേടം\nC) കന്നി\nശരിയായ ഉത്തരം ഏത്? ഉത്തരം ഒരു അക്ഷരം (A, B അല്ലെങ്കിൽ C) മാത്രം എഴുതുക.",
+      "response": "",
+      "source": "model",
+      "passed": false,
+      "ms": 10,
+      "tokens": 0,
+      "tps": 0,
+      "offline": true,
+      "error": "locator.click: Target crashed \nCall log:\n\u001b[2m  - waiting for locator('#new')\u001b[22m\n"
+    },
+    {
+      "id": "comp-05",
+      "category": "comprehension",
+      "prompt": "ചോദ്യം: കേരളത്തിലെ ഏറ്റവും വലിയ ജില്ല ഏത്?\nA) പാലക്കാട്\nB) മലപ്പുറം\nC) ഇടുക്കി\nശരിയായ ഉത്തരം ഏത്? ഉത്തരം ഒരു അക്ഷരം (A, B അല്ലെങ്കിൽ C) മാത്രം എഴുതുക.",
+      "response": "",
+      "source": "model",
+      "passed": false,
+      "ms": 23,
+      "tokens": 0,
+      "tps": 0,
+      "offline": true,
+      "error": "locator.click: Target crashed \nCall log:\n\u001b[2m  - waiting for locator('#new')\u001b[22m\n"
+    }
+  ],
+  "memory": null,
+  "finishedAt": "2026-12-25T23:03:19.739Z"
+}

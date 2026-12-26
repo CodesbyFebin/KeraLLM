@@ -7,10 +7,14 @@ on:
         description: 'Previously published immutable image tag (commit SHA)'
 permissions:
   contents: read
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
 jobs:
   deploy:
     environment: production
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       IMAGE_TAG: ${{ inputs.image_tag }}
       KUBE_CONFIG: ${{ secrets.KUBE_CONFIG }}
@@ -21,7 +25,7 @@ jobs:
           if [[ ${#GITHUB_SHA} -eq 64 ]]; then
             echo "GIT_DEFAULT_HASH=sha256" >> "$GITHUB_ENV"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.ref_name }}
           persist-credentials: false
@@ -29,7 +33,7 @@ jobs:
         env:
           EXPECTED_SHA: ${{ github.sha }}
         run: test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
-      - uses: azure/setup-kubectl@v5
+      - uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
       - name: Validate and apply manifests
         shell: bash
         run: |
