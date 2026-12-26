@@ -1,5 +1,5 @@
 pyarrow>=26.0.1,<27
-tokenizers>=0.21,<1
+tokenizers>=1.0.0,<2
 PyYAML>=6.0.5,<7
 polars==1.38.1
 safetensors==0.7.0
